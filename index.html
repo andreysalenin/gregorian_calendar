@@ -38,7 +38,7 @@ figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);m
 #orb .co{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap;font:400 15px/1.25 Saira,sans-serif;color:#eef3ff;background:#000}#orb .co b{display:block;font-weight:300;font-family:"Chakra Petch",Saira,sans-serif}#orb .co .j{color:#ff5f4c}#orb .co .g{color:#62c4ff}
 #orb .ce{transform:translate(-50%,-50%);padding:3px 7px 4px;color:#ffdc5e}#orb .ce b{font-weight:400;font-size:clamp(15px,1.5vw,20px);line-height:1.25}
 #orb .ct{background:none;width:max-content}#orb .ct>div{display:grid;grid-template-columns:1fr 1fr;margin-top:3px}#orb .ct span{display:block;padding:0 15px;text-align:left}#orb .ct .j{text-align:right;border-right:1px solid #eef3ff}#orb .ct b{font-size:clamp(25px,2.5vw,34px);line-height:1.05}
-#orb .co,#ol{transition:opacity .5s}#orb.fly .co,#orb.fly #ol{opacity:0}.capw{display:none}
+#orb .co,#ol{transition:opacity .5s}#orb.fly .co,#orb.fly #ol{opacity:0}
 #gapb{position:absolute;background:linear-gradient(#ff5f4c,#ff5f4c) center/100% 4px no-repeat;transform-origin:100% 50%;will-change:transform}
 ::view-transition-old(root){animation:none}::view-transition-new(root){animation:wipe .55s cubic-bezier(.5,0,.1,1);mix-blend-mode:normal}@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}}
 :root.mo{color-scheme:dark;--bg:#000;--ink:#eef3ff;--soft:#9fadc9;--line:#42506f;--red:#ff5f4c;--blue:#62c4ff;--rose:#0a1120;--leaf:#04070d;--redF:#ff5f4c;--blueF:#62c4ff;--ultra:#04070d;--pomp:#000;--gold:#ffdc5e;--fd:"Chakra Petch",Saira,"Segoe UI",sans-serif;--fs:Saira,"Segoe UI",system-ui,sans-serif;--fb:Saira,"Segoe UI",system-ui,sans-serif;--wl:300;--wd:300;--k1:#7f93bd;--k2:#9fadc9;--k3:#b9dcff;--k4:#ffc4ba;--sun:#ffdc5e;--sun2:#ffe9a0;--moff:#29334e;--eggw:#62c4ff;--egge:#ff5f4c;--eggn:#ffdc5e;--zw:#000;--ze:#000;--zn:#000;--pt:#fff;--cut:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px));--cor:linear-gradient(315deg,currentColor 8px,transparent 8.7px)}
@@ -59,7 +59,11 @@ figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);m
 :root.mo .hero .capw{padding-top:0}
 :root.mo .hero .cap{font-size:16px;line-height:1.5;color:#9fadc9;margin-top:26px;max-width:36ch}
 :root.mo .hero .cap b{font-weight:500}
-@media(max-width:1079px){:root.mo .hero{min-height:max(100svh,940px)}
+:root.mo .hero .cap .ns{color:#62c4ff}
+:root.mo .hero .cap .os{color:#ff5f4c}
+:root.mo .mm{display:inline}
+#luna{display:none;position:absolute;left:0;top:0;border-radius:50%;background:#eef3ff;box-shadow:0 0 0 1.5px #000}:root.mo #luna{display:block}#orb.fly #luna{will-change:transform}
+@media(max-width:1079px){:root.mo .hero{min-height:max(100svh,1030px)}
 :root.mo .hero .capw{margin-top:auto;padding-bottom:22px}
 :root.mo .hero .cap{margin:0;max-width:62ch}
 }
@@ -178,13 +182,15 @@ figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);m
 .hero .in{padding-top:clamp(30px,5.5vw,72px)}
 h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13.5em}
 .hero p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:clamp(16px,2vw,26px);max-width:58ch}
-#wheel{position:relative;display:block;width:100%;flex:1 1 auto;min-height:clamp(330px,58vw,600px);margin-top:clamp(8px,1.5vw,20px);}.hero .in{position:relative;z-index:1}
-/* The month ring is drawn once into a canvas. Only that bitmap and the sun's rays turn, once, on load; then the whole header is a still picture. */
-.whl{position:absolute;top:0;left:50%;--s:.5px;width:calc(1200*var(--s));height:calc(700*var(--s));margin-left:calc(-600*var(--s))}.whl>*{position:absolute;display:block}.whl>.full{inset:0;width:100%;height:100%;overflow:visible}
-#ring{left:calc(8*var(--s));top:calc(98*var(--s));width:calc(1184*var(--s));height:calc(1184*var(--s))}#rays{left:calc(368*var(--s));top:calc(458*var(--s));width:calc(464*var(--s));height:calc(464*var(--s))}
+.hero .in{position:relative;z-index:1}
+#wheel{display:flex;flex-direction:column;align-items:center;width:min(100% - 20px,600px);margin:clamp(20px,3vw,30px) auto 0}
+/* The rings are drawn once into a canvas. Only that bitmap and the sun's rays turn, once, on load; then the whole header is a still picture. */
+.rd{font:400 16px/1.2 var(--fs);text-align:center;width:max-content;margin-bottom:22px}.rd>div{display:grid;grid-template-columns:1fr 1fr;margin-top:2px}.rd span{display:block;padding:0 15px;text-align:left}.rd .j{text-align:right;border-right:2px solid #f2c04a;color:#ffb9ae}.rd b{display:block;font:var(--wd) clamp(29px,2.9vw,40px)/1.02 var(--fd)}
+.whl{position:relative;width:100%;aspect-ratio:1}.whl>*{position:absolute;display:block}.whl>.full,#ring{inset:0;width:100%;height:100%;overflow:visible}#rays{left:25%;top:25%;width:50%;height:50%}
+.le{transform:translate(-50%,-50%);background:#16308f;border:1.5px solid #f2c04a;padding:2px 6px 4px;font:500 14px/1.2 var(--fs);text-align:center;white-space:nowrap;color:#ffe9b0;transition:opacity .5s}.le b{display:block;font-size:clamp(14px,1.25vw,17px);font-weight:700;color:#fff}.le b.j{color:#ffb9ae}.pre .le,.turn .le{opacity:0}
+.hero .capw{padding-top:0;padding-bottom:28px}.hero .cap{font-size:17px;line-height:1.5;color:#d5deff;margin-top:22px;max-width:60ch}.cap .ns{color:#fff}.hero .cap .os{color:#ffb9ae}.mm{display:none}.cap b{white-space:nowrap}
 .pre #ring,.pre #rays,.turn #ring,.turn #rays{will-change:transform,opacity}.pre #ring{transform:rotate(-70deg);opacity:0}.pre #rays{transform:rotate(45deg)}.turn #ring{transition:transform 2.4s cubic-bezier(.16,.75,.2,1),opacity .6s}.turn #rays{transition:transform 2.4s cubic-bezier(.16,.75,.2,1)}
-@media(min-width:1080px){#wheel{position:absolute;bottom:0;left:77%;transform:translateX(-50%);height:min(75svh,750px);min-height:0;width:calc(min(75svh,750px)*12/7)}.hero p{max-width:41ch}h1{font-size:clamp(66px,6.5vw,92px)}}
-@media(max-width:1079px){#wheel .ou{display:none}}@media(max-width:600px){#wheel .lb{font-size:31px}#wheel .lc{font-size:21px}}
+@media(min-width:1080px){.hero{min-height:max(720px,min(100svh,1000px))}#wheel{position:absolute;right:max(4.5vw,calc(50vw - 620px));bottom:26px;width:min(max(720px,min(100svh,1000px)) - 238px,47vw,720px);margin:0}.hero p{max-width:41ch}.hero .cap{max-width:43ch}h1{font-size:clamp(66px,6.5vw,92px)}}
 </style>
 <header class="hero" id="top">
   <div class="in top"><div class="look" role="group" aria-label="Page style"><button type="button" data-l="manuscript" aria-pressed="true">Manuscript</button><button type="button" data-l="space-age" aria-pressed="false">Space age</button></div></div>
@@ -192,9 +198,9 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
     <h1>The day after the 4th of October was the 15th</h1>
     <p>In 1582 Catholic Europe went to bed on a Thursday and woke up on a Friday with ten dates missing in between. This is the story of how two calendars came to be, why Europe took 341 years to agree on one, and why Christians still keep two Easters.</p>
   </div>
-  <div id="wheel" role="img" aria-label="A medieval-style calendar wheel. Two pointers mark today's date in the Gregorian and Julian calendars, thirteen days apart."><div class="whl pre" id="whl"><svg class="full" id="disc" viewBox="0 0 1200 700"></svg><canvas id="ring"></canvas><svg id="rays" viewBox="368 458 464 464"></svg><svg class="full" id="face" viewBox="0 0 1200 700"></svg></div></div>
-  <div class="in capw"><p class="cap">Earth is in one place, and two scales name the day. The outer one, Gregorian, keeps the spring equinox at <b class="ns" id="qg">20 March</b>. The inner one, Julian, has slipped round by 13 days and calls the same moment <b class="os" id="qj">7 March</b>.</p></div>
-  <div id="orb" role="img" aria-label="The year drawn as Earth’s orbit around the sun, between two scales of dates. Earth sits at one point. The outer Gregorian scale reads today’s date there, and the inner Julian scale reads a date thirteen days earlier. The March equinox is marked and reads 20 March on the outer scale and 7 March on the inner one."><canvas id="oc"></canvas><svg id="ol"></svg><div class="co ce"></div><div class="co ct"></div><div id="ea"></div></div>
+  <div id="wheel" role="img" aria-label="A medieval-style calendar wheel around a golden sun with a face. Earth sits under a single pointer. The outer Gregorian ring reads today’s date there, and the inner Julian ring reads a date thirteen days earlier. A long golden ray marks the spring equinox, and small moons show the phases through the year."><div class="rd"></div><div class="whl pre" id="whl"><svg class="full" id="disc" viewBox="0 0 1200 1200"></svg><canvas id="ring"></canvas><svg id="rays" viewBox="300 300 600 600"></svg><svg class="full" id="face" viewBox="0 0 1200 1200"></svg><div class="le"></div></div></div>
+  <div class="in capw"><p class="cap">Earth is in one place, and two scales name the day. The outer one, Gregorian, keeps the spring equinox at <b class="ns" id="qg">20 March</b>. The inner one, Julian, has slipped round by 13 days and calls the same moment <b class="os" id="qj">7 March</b>.<span class="mm"> The moon weaves along Earth’s path. Each dot is a full moon, and the gold one is the first of spring, the one Easter is meant to follow.</span></p></div>
+  <div id="orb" role="img" aria-label="The year drawn as Earth’s orbit around the sun, between two scales of dates. Earth sits at one point. The outer Gregorian scale reads today’s date there, and the inner Julian scale reads a date thirteen days earlier. The moon’s path weaves around the orbit with each full moon marked. The March equinox is marked and reads 20 March on the outer scale and 7 March on the inner one."><canvas id="oc"></canvas><svg id="ol"></svg><div class="co ce"></div><div class="co ct"></div><div id="ea"></div><div id="luna"></div></div>
 </header>
 
 <style>
@@ -494,60 +500,69 @@ const moon=(x,y,r,age,on='#fff',off='var(--moff)')=>{age=((age%1)+1)%1;const wax
 const egg=(c,h='#fff')=>`<path d="M0-15C9-15 13-2 13 4A13 12 0 0 1-13 4C-13-2-9-15 0-15z" fill="${c}"/><path d="M-12 1l6-4 6 4 6-4 6 4" fill="none" stroke="${h}" stroke-width="2"/><path d="M-9-7q3-6 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`;
 const ray=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--sun)"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<path d="M${x+Math.cos(a)*(r+3)} ${y+Math.sin(a)*(r+3)}L${x+Math.cos(a)*(r+7)} ${y+Math.sin(a)*(r+7)}" stroke="var(--sun)" stroke-width="2.500"/>`}).join('');
 
-// ---- hero wheel
-const now=new Date(),T=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),1),ty=un(T,1)[0],J1=jd(ty,1,1,1),len=jd(ty+1,1,1,1)-J1,CX=600,CY=690;
+// ---- hero wheel: one Earth under one pointer, read against two rings of dates
+const now=new Date(),T=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),1),ty=un(T,1)[0],J1=jd(ty,1,1,1),len=jd(ty+1,1,1,1)-J1,CX=600,CY=600;
+// the real March equinox nearest to today (Meeus), as a day number
+const eq=[ty,ty+1].map(y=>{const Q=(y-2000)/1000;return Math.floor(2451623.80984+365242.37404*Q+.05169*Q*Q-.00411*Q**3+.5)}).sort((a,b)=>Math.abs(a-T)-Math.abs(b-T))[0];
+$('qg').textContent=dm(eq);$('qj').textContent=dm(eq,0);
+const reads=`Today<div><span class="j"><b>${dm(T,0)}</b>Julian</span><span class="g"><b>${dm(T)}</b>Gregorian</span></div>`,equi=`Equinox<b class="g">${dm(eq)}</b><b class="j">${dm(eq,0)}</b>`;
 let wheelFit=()=>{};
 const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed(1),(CY+r*Math.sin(a)).toFixed(1)]};
 {
- const deg=d=>d/len*360,g=deg(13)/2,rot=g-deg(T-J1+.5);let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
- const stars=[...Array(190)].map(()=>[mix(205,462,Math.sqrt(rnd())),rnd()*2*Math.PI,.8+rnd()*2]);
- let out='';for(let i=0;i<150;i++){const x=mix(-1000,1500,rnd()),y=mix(-320,700,rnd());if(Math.hypot(x-CX,y-CY)>640&&!(x<330&&y<290)&&!(Math.abs(x-CX)<330&&y<90&&y>-20))out+=`<circle cx="${x.toFixed()}" cy="${y.toFixed()}" r="${(1+rnd()*1.8).toFixed(1)}"/>`}
- let wv='';for(let i=0;i<24;i++){const a=i*15,o=i%2;const[x,y]=P(150,a-5),[u,v]=P(o?206:232,a),[s,t]=P(150,a+5);wv+=o?`M${x} ${y}L${u} ${v}L${s} ${t}z`:`M${x} ${y}Q${P(196,a-7).join(' ')} ${u} ${v}Q${P(188,a+2).join(' ')} ${s} ${t}z`}
- const ptr=(a,c)=>{const[x,y]=P(592,a),[u,v]=P(622,a-1),[s,t]=P(622,a+1);return`<path d="M${x} ${y}L${u} ${v}L${s} ${t}z" fill="${c}"/><path d="M${x} ${y}L${P(478,a).join(' ')}" stroke="${c}" stroke-width="4"/>`};
- $('disc').innerHTML=`<g class="ou" fill="#7f97f2">${out}</g><circle cx="${CX}" cy="${CY}" r="592" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="470" fill="#122676"/><circle cx="${CX}" cy="${CY}" r="352" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="262" fill="#1d3cab"/>`;
+ const deg=d=>d/len*360,rot=-deg(T-J1+.5),R=Math.PI/180;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const stars=[...Array(120)].map(()=>[mix(180,424,Math.sqrt(rnd())),rnd()*2*Math.PI,1+rnd()*2.4]);
+ let wv='';for(let i=0;i<24;i++){const a=i*15,o=i%2;const[x,y]=P(156,a-5.2),[u,v]=P(o?240:284,a),[s,t]=P(156,a+5.2);wv+=o?`M${x} ${y}L${u} ${v}L${s} ${t}z`:`M${x} ${y}Q${P(224,a-7).join(' ')} ${u} ${v}Q${P(212,a+2).join(' ')} ${s} ${t}z`}
+ $('disc').innerHTML=`<circle cx="600" cy="600" r="597" fill="#16308f"/><circle cx="600" cy="600" r="432" fill="#122676"/><circle cx="600" cy="600" r="345" fill="#16308f"/>`;
  $('rays').innerHTML=`<path d="${wv}" fill="#f2c04a"/>`;
- $('face').innerHTML=`<circle cx="${CX}" cy="${CY}" r="592" fill="none" stroke="#f2c04a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="470" fill="none" stroke="#f2c04a" stroke-width="5"/><circle cx="${CX}" cy="${CY}" r="146" fill="#ffd870" stroke="#c98d1d" stroke-width="4"/>
- <g fill="none" stroke="#8a4f0c" stroke-width="4.500" stroke-linecap="round"><path d="M532 640q20-17 44-5M668 640q-20-17-44-5M535 662q19-15 40 0M665 662q-19-15-40 0M588 640q4 30-6 50M540 676q15 7 30 0M660 676q-15 7-30 0"/></g><g fill="#5b2f07"><circle cx="556" cy="664" r="7"/><circle cx="645" cy="664" r="7"/></g>
- ${ptr(g,'#fff')}${ptr(-g,'#ff8f7f')}
- <g class="lb" font-family="Grenze Gotisch,serif" font-size="43"><text x="${+P(622,g)[0]+20}" y="52" fill="#fff">${dm(T)}</text><text x="${P(622,-g)[0]-20}" y="52" fill="#ffb0a4" text-anchor="end">${dm(T,0)}</text></g>
- <g class="lc" font-family="Alegreya Sans,sans-serif" font-size="22"><text x="${+P(622,g)[0]+21}" y="14" fill="#d5deff">Today, Gregorian</text><text x="${P(622,-g)[0]-21}" y="14" fill="#ffd0c8" text-anchor="end">Today, Julian</text></g>`;
- // the ring, drawn already turned to today, so at rest the bitmap sits square on the pixels
- const cv=$('ring'),R=Math.PI/180,w=$('whl'),wh=$('wheel');let drawn=0;
- const fit=()=>w.style.setProperty('--s',Math.max(wh.clientWidth/1200,wh.clientHeight/700)+'px');fit();
- const draw=()=>{const cw=cv.clientWidth,px=Math.round(Math.min(cw*(devicePixelRatio||1),innerWidth<1080?2000:2600));if(!px)return;drawn=cw;cv.width=cv.height=px;const c=cv.getContext('2d'),k=px/1184,tau=2*Math.PI;c.setTransform(k,0,0,k,px/2,px/2);c.rotate(rot*R);
-  const at=(a,f)=>{c.save();c.rotate(a*R);f();c.restore()},dot=(x,y,r,a=0,b=tau)=>{c.beginPath();c.arc(x,y,r,a,b);c.fill()};
+ const both=d=>`<path d="${d}"/><path d="${d}" transform="scale(-1 1)"/>`;
+ $('face').innerHTML=`<g transform="translate(600 600)"><circle r="158" fill="#ffd870" stroke="#c98d1d" stroke-width="5"/><circle r="145" fill="none" stroke="#e0a53a" stroke-width="2.500"/><g fill="#f0a04c" opacity=".45"><circle cx="-82" cy="36" r="24"/><circle cx="82" cy="36" r="24"/></g>
+ <g fill="none" stroke="#8a4f0c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${both('M-84-44q26-24 60-8M-78-14q24-24 52 0q-26 18-52 0M-104 8q-10 34 14 58')}<path d="M-16-48q9 40-9 68q-5 15 12 16M22 36q8-6 3-16M-13 36q13 8 35 0M-44 74q22-13 44-5q22-8 44 5q-44 33-88 0M-44 74q44 9 88 0M-17 108q17 8 34 0"/></g><g fill="#5b2f07"><circle cx="-52" cy="-14" r="8.500"/><circle cx="52" cy="-14" r="8.500"/></g>
+ <path d="M0-600V-424" stroke="#101a4d" stroke-width="3.200"/><path d="M-18-636H18L0-597zM-12-408H12L0-434z" fill="#f2c04a" stroke="#101a4d" stroke-width="3" stroke-linejoin="round"/>
+ <g transform="translate(0 -512)"><circle r="27" fill="#2c4bc4" stroke="#101a4d" stroke-width="3"/><circle r="20" fill="#f9e6ae"/><path d="M-20 0H20M0 0V20" stroke="#2c4bc4" stroke-width="5.500"/></g></g>`;
+ $('wheel').querySelector('.rd').innerHTML=reads;
+ const cv=$('ring'),w=$('whl'),le=w.querySelector('.le');let drawn=0;le.innerHTML=equi;
+ {const a=deg(eq-T),[x,y]=P(269+28*Math.abs(Math.sin(2*a*R)),a);le.style.left=x/12+'%';le.style.top=y/12+'%'}
+ // drawn already turned to today, so at rest the bitmap sits square on the pixels
+ const draw=()=>{const cw=cv.clientWidth,px=Math.round(Math.min(cw*(devicePixelRatio||1),2000));if(!px)return;drawn=cw;cv.width=cv.height=px;const c=cv.getContext('2d'),tau=2*Math.PI;c.setTransform(px/1200,0,0,px/1200,px/2,px/2);c.rotate(rot*R);
+  const at=(a,f)=>{c.save();c.rotate(a*R);f();c.restore()},dot=(x,y,r,a=0,b=tau)=>{c.beginPath();c.arc(x,y,r,a,b);c.fill()},band=(r0,r1,a,b,col)=>{c.fillStyle=col;c.beginPath();c.arc(0,0,r1,(a-90)*R,(b-90)*R);c.arc(0,0,r0,(b-90)*R,(a-90)*R,true);c.fill()},hoop=(r,wd,col='#f2c04a')=>{c.beginPath();c.arc(0,0,r,0,tau);c.strokeStyle=col;c.lineWidth=wd;c.stroke()},spoke=(a,r0,r1)=>{const u=Math.cos((a-90)*R),v=Math.sin((a-90)*R);c.moveTo(r0*u,r0*v);c.lineTo(r1*u,r1*v)};
   c.fillStyle='#ffe9b0';for(const[r,a,q]of stars)dot(r*Math.cos(a),r*Math.sin(a),q);
-  c.textAlign='center';c.font='400 44px "Grenze Gotisch",Georgia,serif';
-  MON.forEach((n,i)=>{const a=deg(jd(ty,i+1,1,1)-J1),b=deg((i<11?jd(ty,i+2,1,1):J1+len)-J1);c.fillStyle=i%2?'#fff':'#f6dcd4';c.beginPath();c.arc(0,0,548,(a-90)*R,(b-90)*R);c.arc(0,0,478,(b-90)*R,(a-90)*R,true);c.fill();c.fillStyle=i%2?'#1f3aa6':'#b4231a';const W=c.measureText(n).width;[...n].forEach((ch,j)=>{const x=c.measureText(n.slice(0,j+1)).width-c.measureText(ch).width/2-W/2;at((a+b)/2+x/498/R,()=>c.fillText(ch,0,-498))})});
-  const tick=(big,col,wd)=>{c.beginPath();for(let i=0;i<len;i++){const d=un(J1+i,1)[2];if((d==1)!=big)continue;const a=(deg(i)-90)*R,r=big?552:d%5?579:572;c.moveTo(588*Math.cos(a),588*Math.sin(a));c.lineTo(r*Math.cos(a),r*Math.sin(a))}c.strokeStyle=col;c.lineWidth=wd;c.stroke()};tick(false,'#c3cfff',1.5);tick(true,'#f2c04a',4);
-  if(innerWidth>600){c.fillStyle='#fff';c.font='400 14px "Alegreya Sans",sans-serif';for(let i=0;i<len;i++){const d=un(J1+i,1)[2];if(d%5==0&&d<30)at(deg(i+.5),()=>c.fillText(d,0,-557))}}
-  const f0=full(J1)-J1;for(let i=0;i*7.383<=len-5;i++)at(deg(f0+i*7.383),()=>{const on='#ffe9b0',p=i%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-418,17);if(p%2){c.fillStyle=on;p==1?dot(0,-418,17,Math.PI/2,Math.PI*1.5):dot(0,-418,17,-Math.PI/2,Math.PI/2)}})};
- const ready=Promise.race([Promise.all([document.fonts?.load('400 44px "Grenze Gotisch"','December'),document.fonts?.load('400 14px "Alegreya Sans"','15')]).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
- let rdy=0;wheelFit=()=>{fit();if(rdy&&Math.abs(cv.clientWidth-drawn)>1)draw()};
- ready.then(()=>{rdy=1;fit();draw();if(calm){w.classList.remove('pre');return}requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('turn');w.classList.remove('pre');setTimeout(()=>w.classList.remove('turn'),2600)}))});
- document.fonts?.ready.then(()=>{if(drawn)draw()});const rw=new ResizeObserver(()=>wheelFit());rw.observe(wh);
+  // a ring of dates: names on the far side, ticks meeting the other ring at 512
+  const dates=(gr,n0,n1,base,o,col,bg)=>{const st=m=>deg(jd(m<12?ty:ty+1,m%12+1,1,gr)-J1);
+   MON.forEach((n,i)=>{const a=st(i),b=st(i+1);band(Math.min(n0,512),Math.max(n1,512),a,b,bg[i%2]);c.fillStyle=col;c.textAlign='center';c.font='400 47px "Grenze Gotisch",Georgia,serif';const W=c.measureText(n).width;[...n].forEach((ch,j)=>{const x=c.measureText(n.slice(0,j+1)).width-c.measureText(ch).width/2-W/2;at((a+b)/2+x/base/R,()=>c.fillText(ch,0,-base))})});
+   const s0=jd(ty,1,1,gr),s1=jd(ty+1,1,1,gr);c.strokeStyle=col;c.beginPath();for(let J=s0;J<s1;J++){const d=un(J,gr)[2];if(d>1)spoke(deg(J-J1),512,512+o*(d%5?9:17))}c.lineWidth=1.8;c.stroke();c.beginPath();for(let m=0;m<12;m++)spoke(st(m),512,o>0?n1:n0);c.lineWidth=4;c.stroke()};
+  dates(1,536,592,550,1,'#1f3aa6',['#fff','#dfe6ff']);dates(0,432,488,445,-1,'#b4231a',['#fbe9e4','#f4d3c9']);hoop(592,4);hoop(512,5);hoop(432,4);
+  // the moon's phases, four to a month, with today's under the pointer; then the long ray to the equinox
+  const ke=eq-T,f=full(T)-T;for(let i=-28;i<=28;i++){const k=f+i*7.3826;if(Math.abs(k)>len/2-4||Math.abs(k-ke)<3.4||Math.abs(k)<1.6)continue;at(deg(T+k-J1),()=>{const on='#ffe9b0',p=((i%4)+4)%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-388,20);if(p%2){c.fillStyle=on;p==1?dot(0,-388,20,Math.PI/2,Math.PI*1.5):dot(0,-388,20,-Math.PI/2,Math.PI/2)}})}
+  at(deg(eq-J1),()=>{c.fillStyle='#f2c04a';c.beginPath();c.moveTo(-17,-150);c.lineTo(0,-440);c.lineTo(17,-150);c.fill();c.strokeStyle='#8a5408';c.lineWidth=4;c.beginPath();c.moveTo(0,-432);c.lineTo(0,-592);c.stroke();c.fillStyle='#f2c04a';c.strokeStyle='#7a4a08';c.lineWidth=3;c.beginPath();for(let i=0;i<16;i++){const r=i%2?10:24,a=i*Math.PI/8;c.lineTo(r*Math.sin(a),-512-r*Math.cos(a))}c.closePath();c.fill();c.stroke()})};
+ const ready=Promise.race([document.fonts?.load('400 44px "Grenze Gotisch"','December')||0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
+ let rdy=0;wheelFit=()=>{if(rdy&&Math.abs(cv.clientWidth-drawn)>1)draw()};
+ ready.then(()=>{rdy=1;draw();if(calm){w.classList.remove('pre');return}requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('turn');w.classList.remove('pre');setTimeout(()=>w.classList.remove('turn'),2600)}))});
+ document.fonts?.ready.then(()=>{if(drawn)draw()});const rw=new ResizeObserver(()=>wheelFit());rw.observe(w);
 }
 
 // ---- space-age hero: the year as Earth's orbit, seen from just above its plane
 const orb=$('orb'),modern=()=>root.classList.contains('mo');let orbDraw=()=>{},orbPlay=()=>{};
 {const ea=$('ea'),S=(t,a)=>`<${t} ${a}/>`;let g=0,run=0;
- // the real March equinox of this year (Meeus), as a day number
- const Q=(ty-2000)/1000,eq=Math.floor(2451623.80984+365242.37404*Q+.05169*Q*Q-.00411*Q**3+.5),ce=orb.querySelector('.ce'),ct=orb.querySelector('.ct');
- ce.innerHTML=`Equinox<b class="g">${dm(eq)}</b><b class="j">${dm(eq,0)}</b>`;ct.innerHTML=`Today<div><span class="j"><b>${dm(T,0)}</b>Julian</span><span class="g"><b>${dm(T)}</b>Gregorian</span></div>`;$('qg').textContent=dm(eq);$('qj').textContent=dm(eq,0);
+ const ce=orb.querySelector('.ce'),ct=orb.querySelector('.ct'),mn=$('luna');ce.innerHTML=equi;ct.innerHTML=reads;
  ea.innerHTML=`<svg viewBox="-50 -50 100 100"><circle r="46" fill="#000"/><path class="lit" d="M0-46A46 46 0 0 1 0 46z" fill="#62c4ff"/><g transform="rotate(23.4)" fill="none" stroke="#b9dcff" stroke-width="2"><ellipse rx="17" ry="46"/><ellipse rx="35" ry="46"/><path d="M0-46V46M-46 0H46M-40-23H40M-40 23H40"/></g><circle r="46" fill="none" stroke="#eef3ff" stroke-width="3"/></svg>`;
  const lit=ea.querySelector('.lit');
  // RO and RI are the two scales, LO and LI the month names along them; Earth rides between, at 1
- const D=3.2,RO=1.09,RI=.91,LO=1.27,LI=.73;
- const geo=()=>{const W=orb.clientWidth,H=orb.clientHeight;if(!W)return 0;const h=orb.parentNode,y0=h.getBoundingClientRect().top,ed=(e,k)=>h.querySelector(e).getBoundingClientRect()[k]-y0,wide=W>=1080,ph=W<700,w=Math.min(W,1400),f=D*(wide?w*.217:Math.min(W*(ph?.345:.36),330)),top=wide?ed('h1','bottom')+40:ed('.top+.in','bottom')+26,bot=(wide?H-18:ed('.capw','top')-14)-(ph?74:84);
+ const D=3.2,RO=1.12,RI=.88,LO=1.3,LI=.7,ke=eq-T;
+ // the moon: full moons from half a year back to half a year on, and its phase on any day between (0 and 1 are full)
+ const FM=[...Array(19)].map((_,i)=>full(T+(i-9)*29.5306)-T),A0=Math.max(-len/2,ke+31-len),spring=FM.findIndex(k=>k>=ke);
+ const phase=k=>{let i=0;while(i<FM.length-2&&FM[i+1]<=k)i++;return(k-FM[i])/(FM[i+1]-FM[i])};
+ const geo=()=>{const W=orb.clientWidth,H=orb.clientHeight;if(!W)return 0;const h=orb.parentNode,y0=h.getBoundingClientRect().top,ed=(e,k)=>h.querySelector(e).getBoundingClientRect()[k]-y0,wide=W>=1080,ph=W<700,w=Math.min(W,1400),f=D*(wide?w*.212:Math.min(W*(ph?.345:.36),330)),top=wide?ed('h1','bottom')+40:ed('.top+.in','bottom')+26,bot=(wide?H-18:ed('.capw','top')-14)-(ph?74:84);
   let t=wide?38:54,s,c,up,dn;for(;t>7;t-=.5){s=Math.sin(t*Math.PI/180);c=Math.cos(t*Math.PI/180);up=f*s*LO/(D+LO*c);dn=f*s*LO/(D-LO*c);if(up+dn+(ph?14:22)<bot-top)break}
-  return{W,H,ph,wide,D,f,s,c,cx:wide?W/2+w*.17:W/2,cy:top+8+up+Math.max(0,bot-top-up-dn-(ph?14:22))/2,t0:-Math.PI/2,re:Math.max(13,f*.0215)}};
+  return{W,H,ph,wide,D,f,s,c,cx:wide?W/2+w*.17:W/2,cy:top+8+up+Math.max(0,bot-top-up-dn-(ph?14:22))/2,t0:-Math.PI/2,re:Math.max(10.5,f*.0185),A:ph?.088:.076}};
  const pt=(r,k)=>{const a=g.t0+k*2*Math.PI/len,x=r*Math.cos(a),z=r*Math.sin(a),d=g.D+z*g.c;return[g.cx+g.f*x/d,g.cy-g.f*z*g.s/d,(g.D-g.c)/d]};
- const place=k=>{const[x,y,q]=pt(1,k);ea.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${q.toFixed(3)})`;lit.setAttribute('transform',`rotate(${(Math.atan2(g.cy-y,g.cx-x)*180/Math.PI).toFixed(1)})`)};
+ // a full moon is on the far side of Earth from the sun, a new moon on the near side; the swing is enlarged to be seen
+ const mp=k=>{const a=g.A*clamp(Math.min(k-A0,A0+len-k)/9),p=phase(k)*2*Math.PI;return pt(1+a*Math.cos(p),k+.42*a*Math.sin(p)*len/2/Math.PI)};
+ const place=k=>{const[u,v,m]=mp(k);mn.style.transform=`translate3d(${u.toFixed(1)}px,${v.toFixed(1)}px,0) scale(${m.toFixed(3)})`;const[x,y,q]=pt(1,k);ea.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${q.toFixed(3)})`;lit.setAttribute('transform',`rotate(${(Math.atan2(g.cy-y,g.cx-x)*180/Math.PI).toFixed(1)})`)};
  orbDraw=()=>{g=geo();if(!g)return;const{W,H,f,cx,cy,re,ph,wide}=g,cv=$('oc'),dp=Math.min(devicePixelRatio||1,3,Math.sqrt(9e6/(W*H)));cv.width=W*dp;cv.height=H*dp;const c=cv.getContext('2d');c.scale(dp,dp);
   let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,top=pt(LO,len/2)[1],line=(p,col,w)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()},ring=(r,col,w)=>{const p=[];for(let k=0;k<=len;k++)p.push(pt(r,k));line(p,col,w)};
   for(let i=0;i<(ph?110:260);i++){const x=rnd()*W,y=rnd()*H,q=rnd();if(wide?x<W*.5:y<top+10||y>pt(LO,0)[1])continue;c.fillStyle=q>.8?'#eef3ff':'#6b7ca3';const z=q>.94?2:1.2;c.fillRect(x,y,z,z);if(q>.975&&wide){c.fillRect(x-6,y+.6,14,.8);c.fillRect(x+.6,y-6,.8,14)}}
-  ring(1,'#7f93bd',1);
-  const ke=eq-T,[lx,ly]=pt(ph?.45:.47,ke),bw=ce.offsetWidth/2,bh=ce.offsetHeight/2;ce.style.cssText=`left:${lx}px;top:${ly}px`;
+  ring(1,'#4d5c80',1);
+  const bw=ce.offsetWidth/2,bh=ce.offsetHeight/2;[qx,qy]=pt(1,ke),lx=cx+(qx<cx-9?-1:1)*(bw+f*(ph?.058:.078)),ly=cy+clamp((qy-cy)*.22,-bh*.55,bh*.55);ce.style.cssText=`left:${lx}px;top:${ly}px`;
   // one scale: its own arc, a tick a day, a long tick at each month and the month's name
   const scale=(gr,R,L,o,col,dim)=>{const st=m=>jd(m<12?ty:ty+1,m%12+1,1,gr)-T;ring(R,col,1.6);const a=st(0),b=st(12);c.beginPath();for(let k=a;k<b;k++){const d=un(T+k,gr)[2];if(d==1||(ph&&d%2))continue;const[x,y]=pt(R,k),[u,v]=pt(R+o*(d%5?.022:.04),k);c.moveTo(x,y);c.lineTo(u,v)}c.strokeStyle=col;c.lineWidth=ph?.7:.9;c.stroke();
    for(let m=0;m<12;m++)line([pt(R,st(m)),pt(R+o*.1,st(m))],col,1.7);
@@ -558,11 +573,14 @@ const orb=$('orb'),modern=()=>root.classList.contains('mo');let orbDraw=()=>{},o
   c.strokeStyle='#ffdc5e';for(let i=0;i<96;i++){const a=i*Math.PI/48,l=R*(i%8?i%2?1.45:1.75:2.3);c.lineWidth=i%8?.9:1.3;c.beginPath();c.moveTo(cx+Math.cos(a)*R*1.18,cy+Math.sin(a)*R*1.18);c.lineTo(cx+Math.cos(a)*l,cy+Math.sin(a)*l);c.stroke()}
   c.fillStyle='#ffdc5e';for(const[a,l]of[[0,5.2],[90,2.9],[180,5.2],[270,2.9]]){c.save();c.translate(cx,cy);c.rotate(a*Math.PI/180);c.beginPath();c.moveTo(0,-R*.16);c.lineTo(R*l,0);c.lineTo(0,R*.16);c.fill();c.restore()}
   c.beginPath();c.arc(cx,cy,R,0,7);c.fill();
-  const[ex,ey]=pt(1,ke),z=ph?7:10;c.beginPath();c.moveTo(ex,ey-z);c.lineTo(ex+z,ey);c.lineTo(ex,ey+z);c.lineTo(ex-z,ey);c.closePath();c.fill();
+  const[ex,ey]=pt(1,ke),z=ph?5.5:9;c.beginPath();c.moveTo(ex,ey-z);c.lineTo(ex+z,ey);c.lineTo(ex,ey+z);c.lineTo(ex-z,ey);c.closePath();c.fill();
+  // the moon's path, with every full moon marked and the first of spring in gold
+  {const p=[];for(let k=A0;k<=A0+len;k+=.5)p.push(mp(k));line(p,'#c8d4ee',ph?.9:1.1);FM.forEach((k,i)=>{if(k<A0+3||k>A0+len-3)return;const[x,y,q]=mp(k),r=Math.max(2.2,f*.0058*q);c.beginPath();c.arc(x,y,i==spring?r*1.35:r,0,7);c.fillStyle=i==spring?'#ffdc5e':'#eef3ff';c.fill();if(i==spring){c.beginPath();c.arc(x,y,r*1.35+3,0,7);c.strokeStyle='#ffdc5e';c.lineWidth=1;c.stroke()}})}
+  const rm=Math.max(3,f*.0068);mn.style.cssText=`width:${rm*2}px;height:${rm*2}px;margin:${-rm}px 0 0 ${-rm}px`;
   // one cursor through Earth, read against both scales
   const ya=pt(RI-.1,0)[1],yb=pt(LO,0)[1]+(ph?0:4);$('ol').setAttribute('viewBox',`0 0 ${W} ${H}`);$('ol').innerHTML=`<path d="M${cx} ${ya}V${yb}" stroke="#eef3ff" stroke-width="1.500"/>`;ct.style.cssText=`left:${cx}px;top:${yb+4}px`;
   const sv=ea.firstChild;sv.style.cssText=`width:${re*2}px;height:${re*2}px;left:${-re}px;top:${-re}px`;if(!run)place(0)};
- orbPlay=()=>{const id=++run;Promise.race([document.fonts?.load('300 30px "Chakra Petch"','December 17')||0,new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>{if(id!=run||!modern())return;orbDraw();if(calm||!g){run=0;orb.classList.remove('fly');g&&place(0);return}orb.classList.add('fly');const t0=performance.now(),from=-len*.7;const step=n=>{if(id!=run)return;const p=clamp((n-t0)/2600),e=1-(1-p)**3.2;place(from*(1-e));if(p<1)requestAnimationFrame(step);else{run=0;orb.classList.remove('fly')}};requestAnimationFrame(step)})};
+ orbPlay=()=>{const id=++run;Promise.race([document.fonts?.load('300 30px "Chakra Petch"','December 17')||0,new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(()=>{if(id!=run||!modern())return;orbDraw();if(calm||!g){run=0;orb.classList.remove('fly');g&&place(0);return}orb.classList.add('fly');const t0=performance.now(),from=A0;const step=n=>{if(id!=run)return;const p=clamp((n-t0)/2600),e=1-(1-p)**3.2;place(from*(1-e));if(p<1)requestAnimationFrame(step);else{run=0;orb.classList.remove('fly')}};requestAnimationFrame(step)})};
  if(modern()&&!calm)orb.classList.add('fly');
  let lw=0,lh=0;const ho=new ResizeObserver(()=>{if((orb.clientWidth!=lw||Math.abs(orb.clientHeight-lh)>2)&&orb.clientWidth){lw=orb.clientWidth;lh=orb.clientHeight;if(!run)orbDraw()}});ho.observe(orb);document.fonts?.ready.then(()=>{if(modern()&&!run)orbDraw()})}
 if(modern())orbPlay();
