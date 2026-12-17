@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The ten missing days</title>
+<meta name="claude:search" content="An illustrated scrolling history of the Julian and Gregorian calendars: Rome, Caesar, the Council of Nicaea, the 1582 reform, who refused it, and why Catholic and Orthodox Easter differ. Scroll to watch the equinox drift and ten days fall out of October 1582, and pick any year to see both Easters worked out. Deep blue, vermilion and gold, like a medieval calendar page. Also: calendar explainer, Easter date calculator, scrollytelling essay.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,400..700;1,400..700&family=Grenze+Gotisch:wght@300..600&display=swap">
+<style>
+/* Medieval calendars were written in alternating red and blue. Here red is always Julian (Old Style), blue is always Gregorian (New Style), gold is the sun. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1330);--ink:light-dark(#1a1c2e,#eceffb);--soft:light-dark(#53566e,#b1b7d6);--line:light-dark(#d5d8e8,#2d3560);--red:light-dark(#b4231a,#ff8b7c);--blue:light-dark(#1f3aa6,#9fb3ff);--rose:light-dark(#f7dbd3,#2c1a2c);--leaf:light-dark(#fff,#171c3f);--redF:#c9382b;--blueF:light-dark(#2c4bc4,#5672e6);--ultra:light-dark(#1f3aa6,#18297a);--pomp:light-dark(#9c2018,#6e1712);--gold:#f2c04a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Grenze Gotisch",Alegreya,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.4vw,60px)}h3{font-size:clamp(25px,2.6vw,31px);line-height:1.12}
+p{margin:0 0 1em;max-width:64ch}p:last-child{margin-bottom:0}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.sans,figcaption,button,label,table{font-family:"Alegreya Sans",system-ui,sans-serif}
+.band{padding-block:clamp(56px,8vw,112px)}.in{width:min(1240px,100% - clamp(32px,9vw,120px));margin-inline:auto}
+.two>p{margin:0}.two{display:grid;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,3vw,36px)}@media(min-width:820px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}}
+.os{color:var(--red);font-variant-numeric:oldstyle-nums}.ns{color:var(--blue);font-variant-numeric:lining-nums}
+figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);max-width:70ch}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--ultra);color:#fff;min-height:min(100svh,1000px);display:flex;flex-direction:column;overflow:hidden}
+.hero .in{padding-top:clamp(30px,5.5vw,72px)}
+h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13.5em}
+.hero p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:clamp(16px,2vw,26px);max-width:58ch}
+#wheel{display:block;width:100%;flex:1 1 auto;min-height:clamp(330px,58vw,600px);margin-top:clamp(8px,1.5vw,20px);overflow:visible}.hero .in{position:relative;z-index:1}
+@media(min-width:1080px){#wheel{position:absolute;bottom:0;left:77%;transform:translateX(-50%);height:min(75svh,750px);min-height:0;width:auto;aspect-ratio:12/7}.hero p{max-width:41ch}h1{font-size:clamp(66px,6.5vw,92px)}}
+@media(max-width:1079px){#wheel .ou{display:none}}@media(max-width:600px){#wheel .nu{display:none}#wheel .lb{font-size:31px}#wheel .lc{font-size:21px}}
+#ring{transform-box:view-box;transform-origin:600px 690px}
+#ring.spin{transition:transform 3.2s cubic-bezier(.16,.75,.2,1)}
+#rays{transform-box:view-box;transform-origin:600px 690px}
+</style>
+<header class="hero" id="top">
+  <div class="in">
+    <h1>The day after the 4th of October was the 15th</h1>
+    <p>In 1582 Catholic Europe went to bed on a Thursday and woke up on a Friday with ten dates missing in between. This is the story of how two calendars came to be, why Europe took 341 years to agree on one, and why Christians still keep two Easters.</p>
+  </div>
+  <svg id="wheel" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A medieval-style calendar wheel. Two pointers mark today's date in the Gregorian and Julian calendars, thirteen days apart."></svg>
+</header>
+
+<style>
+.strip{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.strip .in{display:flex;align-items:center;gap:clamp(12px,2.5vw,32px);height:66px}
+.yr{flex:0 0 auto;width:clamp(116px,17vw,178px);line-height:1.15}.yr b{display:block;font:400 27px/1 "Grenze Gotisch",Georgia,serif}
+.yr span{font:15px/1.2 "Alegreya Sans",sans-serif;color:var(--soft);white-space:nowrap}
+.mer{flex:1;position:relative;height:44px}
+.mer::before{content:"";position:absolute;inset:15px 0 auto;height:3px;background:linear-gradient(#c99632,#e9bd55)}
+.mer i{position:absolute;top:10px;width:1px;height:13px;background:var(--ink);opacity:.35}.mer i.m{opacity:1;width:3px;height:21px;top:6px;margin-left:-1px}
+.mer em{position:absolute;top:27px;font:14px/1 "Alegreya Sans",sans-serif;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+#spot{position:absolute;top:4px;left:0;width:34px;height:25px;margin-left:-17px;border-radius:50%;background:var(--gold);border:2px solid #b67f16;will-change:transform}
+.menu{position:relative;flex:0 0 auto}.menu summary{list-style:none;cursor:pointer;font:500 16px/44px "Alegreya Sans",sans-serif;padding-inline:14px;border:1px solid var(--line);border-radius:22px}.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:0;top:52px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px rgb(10 16 60/.22);padding:8px 0;width:min(320px,84vw)}
+.menu a{display:block;padding:10px 20px;text-decoration:none;font-size:17px;line-height:1.3}.menu a:hover{background:var(--rose)}
+</style>
+<div class="strip"><div class="in">
+  <div class="yr" aria-hidden="true"><b id="yY">753 BC</b><span id="yE">Equinox: adrift</span></div>
+  <div class="mer" id="mer" aria-hidden="true"><div id="spot"></div></div>
+  <details class="menu"><summary>Chapters</summary><nav>
+    <a href="#rome">A year run by politicians</a><a href="#easter">Easter needs a sun, a moon and a Sunday</a><a href="#drift">Eleven minutes a year</a><a href="#gone">Ten days vanish</a><a href="#switch">Half of Europe says no</a><a href="#tales">What went wrong, and what didn’t</a><a href="#two">Same rule, two clocks</a><a href="#next">The next missing days</a><a href="#sources">Sources</a>
+  </nav></details>
+</div></div>
+
+<main>
+<style>
+.rome{background:var(--pomp);color:#fff}.rome figcaption{color:#ffd9d2}
+.yrs{margin-top:clamp(30px,4vw,52px);position:relative}
+.yrow{display:grid;gap:4px 24px;margin-bottom:20px}.yrow>div:first-child{font-size:17px;line-height:1.35}.yrow b{font:400 30px/1 "Grenze Gotisch",serif;display:block}
+.bar{position:relative;z-index:1;display:flex;height:50px;transform-origin:left}.bar span{display:grid;place-items:center;font:500 14px/1 "Alegreya Sans",sans-serif;background:#fff;color:#8c1b14;border-right:2px solid var(--pomp);overflow:hidden}.bar span.x{background:var(--gold);color:#3a2500}
+.track{position:relative;padding-top:0}.track::after{content:"";position:absolute;left:calc(365.24/445*100%);top:-8px;bottom:-8px;border-left:2px dashed #ffd9d2}
+.anim .bar{clip-path:inset(0 100% 0 0)}.anim .go .bar{clip-path:inset(0 0 0 0);transition:clip-path 1.3s cubic-bezier(.3,.6,.2,1) calc(var(--i)*.22s)}
+@media(min-width:820px){.yrow{grid-template-columns:250px 1fr;align-items:center}}
+.solar{display:flex;justify-content:flex-end;font:500 15px/1.2 "Alegreya Sans",sans-serif;margin-bottom:12px;color:#ffd9d2;width:calc(365.24/445*100% + 0px);text-align:right}
+@media(min-width:820px){.solarw{padding-left:274px}}
+.col h3{margin-bottom:10px}
+</style>
+<section class="rome band" id="rome" data-y="-753,8"><div class="in">
+  <h2>First, a year run by politicians</h2>
+  <div class="two">
+    <p>Rome’s first calendar, credited to Romulus, had ten months. It ran from March to December and then simply stopped. Winter had no crops and no campaigns, so nobody numbered it. That is why September to December still mean “seventh” to “tenth” while sitting ninth to twelfth.</p>
+    <p>The next king, Numa, is said to have added January and February and arrived at 355 days. Even numbers were unlucky, so months got 29 or 31. February, the month of purification, was left with the bad luck and 28. To catch up with the sun, priests could slip in an extra month. Those priests were politicians, and the extra month lengthened a friend’s term of office or shortened an enemy’s.</p>
+  </div>
+  <figure class="yrs" id="yrs">
+    <div class="solarw"><div class="solar"><span>One trip round the sun, 365.24 days</span></div></div>
+    <div id="yrows"></div>
+    <figcaption>Each block is a month, drawn to length. Gold blocks are the days Caesar pushed into 46 BC.</figcaption>
+  </figure>
+  <div class="two three" style="margin-top:clamp(34px,5vw,60px)">
+    <div class="col"><h3>The longest year on record</h3><p>By 46 BC the calendar was about three months out, and harvest festivals no longer fell at harvest. Julius Caesar, advised by the Alexandrian astronomer Sosigenes, reset it in one go by stretching that year to 445 days. Romans called it the last year of confusion.</p></div>
+    <div class="col"><h3>One simple rule</h3><p>From 1 January 45 BC: 365 days, and one more every fourth year. No priests, no bargaining. Cicero, no admirer, was told that the constellation Lyra would rise the next day. “Yes,” he said, “by decree.”</p></div>
+    <div class="col"><h3>The first bug</h3><p>Romans counted inclusively, so the priests read “every fourth year” as every third. It took 36 years to notice. Augustus paused leap days until the error washed out, and got Sextilis renamed after him. He did not steal a day from February for it; that tale is medieval.</p></div>
+  </div>
+</div></section>
+
+<style>
+.sky{background:var(--ultra);color:#fff;margin-top:clamp(26px,4vw,48px);padding:clamp(18px,3vw,36px) clamp(12px,2.6vw,34px) 20px}.sky svg{display:block;width:100%;overflow:visible}.sky text{font-family:"Alegreya Sans",sans-serif;fill:#fff}
+.sky figcaption{color:#cfd8ff;margin-top:10px}
+.aside{border-top:1px solid var(--line);margin-top:clamp(30px,4vw,56px);padding-top:clamp(22px,3vw,34px);display:grid;gap:10px 48px}@media(min-width:820px){.aside{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+</style>
+<section class="band" id="easter" data-y="8,325"><div class="in">
+  <h2>Easter needs a sun, a moon and a Sunday</h2>
+  <div class="two">
+    <p>The Gospels set the crucifixion at Passover, which follows the moon. The resurrection was on a Sunday, which follows the week. The seasons follow the sun. Easter tries to honour all three, and the three never line up the same way twice running, so the feast moves.</p>
+    <p>Early Christians disagreed about how. Some kept the 14th day of the Jewish lunar month whatever the weekday, others the Sunday after. In 325 the Council of Nicaea ruled that everyone should keep one date, worked out independently. It left the arithmetic to Alexandria, whose tables became the standard:</p>
+  </div>
+  <p class="disp" style="font-size:clamp(27px,3.6vw,42px);max-width:26em;margin-top:26px">The first Sunday after the first full moon on or after 21 March.</p>
+  <figure class="sky"><svg id="nic" role="img" aria-label="The moon through spring of the year 325. Equinox on 21 March, the table full moon on 13 April, Easter on Sunday 18 April."></svg>
+  <figcaption>Spring 325, the year of Nicaea, by the Alexandrian tables. Neither the sun nor the moon is observed: the equinox is fixed at 21 March and the moon comes from a 19-year cycle. Both shortcuts cause trouble later.</figcaption></figure>
+  <div class="two">
+    <p>The tables reached the Latin West through Dionysius Exiguus, a monk in Rome, in 525. He disliked numbering years from the reign of Diocletian, a persecutor of Christians, so he counted from the birth of Christ instead. AD dating is a by-product of an Easter table.</p>
+    <p>Under this rule Easter can fall as early as 22 March and as late as 25 April. The sum was called <i>computus</i>, from the same Latin verb as “computer”, and for centuries it was the best reason a monastery had to train a mathematician.</p>
+  </div>
+  <div class="aside"><h3>The king feasted while the queen fasted</h3><p>In 7th-century Northumbria, King Oswiu kept Easter the Irish way and Queen Eanflæd the Roman way. Some years he sat down to his Easter dinner while she and her household were still in Lent, marking Palm Sunday. In 664 he called a synod at Whitby to settle it. Told that Saint Peter held the keys of heaven, and that Rome had Saint Peter, he chose Rome.</p></div>
+</div></section>
+<style>
+.rosy{background:var(--rose)}
+.pin{height:260vh;position:relative}.pin>div{position:sticky;top:66px;height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.still .pin{height:auto}.still .pin>div{position:static;height:auto}
+#room{display:block;width:100%;height:clamp(300px,62svh,640px)}#room text{font-family:"Alegreya Sans",sans-serif}
+@media(max-width:600px){#room{height:96vw}}
+.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:18px}.read b{font:350 clamp(46px,8vw,92px)/.95 "Grenze Gotisch",serif;min-width:2.6em}.read span{font-size:clamp(19px,2.2vw,25px);line-height:1.3}
+</style>
+<section class="rosy" id="drift">
+  <div class="band" style="padding-bottom:0"><div class="in">
+    <h2>Eleven minutes a year</h2>
+    <div class="two">
+      <p>Caesar’s year is 365 days and 6 hours. The real one is about 11 minutes shorter. Nobody notices 11 minutes, but they add up to a full day every 128 years, and the calendar has no way to give them back.</p>
+      <p>The spring equinox crept earlier through March while the Church’s tables kept insisting on the 21st. Bede saw it in the 8th century. Roger Bacon complained to the pope in the 13th. Dante has Beatrice remark that January will drift clean out of winter. By the 1500s Easter was being hung on an equinox ten days out of date.</p>
+    </div>
+  </div></div>
+  <div class="pin" data-y="325,1582" id="pDrift"><div>
+    <div class="in"><div class="read"><b id="dY">1582</b><span id="dT">On 21 March the noon sun lands ten days past the equinox mark.</span></div></div>
+    <svg id="room" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A tower room in the Vatican. A beam of noon sunlight falls from a hole in the wall onto a brass line in the floor, missing the equinox mark by more each century.">
+      <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#e2a291"/><stop offset="1" stop-color="#f4cdbf"/></linearGradient><linearGradient id="bw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8604c"/><stop offset="1" stop-color="#de8a74"/></linearGradient><linearGradient id="bm" x1="0" x2=".6" y1="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".45"/></linearGradient></defs>
+      <rect width="1000" height="402" fill="url(#bw)"/>
+      <g fill="#b44b39"><path d="M372 402V214a58 58 0 0 1 116 0v188z"/><path d="M540 402V214a58 58 0 0 1 116 0v188z"/><path d="M708 402V214a58 58 0 0 1 116 0v188z"/><path d="M876 402V214a58 58 0 0 1 116 0v188z"/></g>
+      <g fill="#8fa3e6"><path d="M384 402V216a46 46 0 0 1 92 0v186z"/><path d="M552 402V216a46 46 0 0 1 92 0v186z"/><path d="M720 402V216a46 46 0 0 1 92 0v186z"/><path d="M888 402V216a46 46 0 0 1 92 0v186z"/></g>
+      <g fill="#6f87d8"><path d="M384 402v-58q24-34 46-14t46-8v80z"/><path d="M552 402v-50q30-12 50-34t42 10v74z"/><path d="M720 402v-66q20 8 44-12t48 14v64z"/><path d="M888 402v-40q30-30 52-18t40-6v64z"/></g>
+      <g fill="#f2c04a"><rect x="250" y="118" width="750" height="7"/><rect x="250" y="66" width="750" height="4"/></g>
+      <g id="frz" fill="#f2c04a"></g>
+      <path d="M0 0H268V402L120 560H0z" fill="#7f2a1f"/><path d="M268 0v402l-10 11V0z" fill="#641d14"/>
+      <path d="M268 402H1000V560H120z" fill="url(#fl)"/>
+      <g id="tiles" stroke="#c9796690" stroke-width="1.5"></g>
+      <path d="M216 470H1000" stroke="#8a5a0c" stroke-width="9"/><path d="M216 468.500H1000" stroke="#f2c04a" stroke-width="5"/>
+      <g id="tk" stroke="#5b2118" stroke-width="2"></g>
+      <ellipse cx="640" cy="470" rx="33" ry="13" fill="#fff" stroke="#5b2118" stroke-width="2.500"/><path d="M607 470H673M640 457V483" stroke="#5b2118" stroke-width="2"/>
+      <text x="640" y="516" font-size="21" font-weight="700" text-anchor="middle" fill="#4a160f">True equinox</text>
+      <g id="men"><ellipse cx="724" cy="436" rx="42" ry="8" fill="#b5654f"/><ellipse cx="782" cy="440" rx="46" ry="8" fill="#b5654f"/>
+        <path d="M704 436c0-60 4-98 20-104 18 6 24 44 24 104z" fill="#fff"/><path d="M704 436c-4-62 0-100 20-106-6 34-8 70-8 106zM748 436c4-62-2-98-24-106 8 34 12 72 12 106z" fill="#23202b"/><path d="M712 352c-18 16-32 32-46 42l5 7c20-8 38-20 54-34z" fill="#23202b"/><circle cx="666" cy="398" r="5.500" fill="#eab692"/><circle cx="724" cy="318" r="14.500" fill="#eab692"/><path d="M709.500 316a14.500 14.500 0 0 1 29 0q-5-5-8-5h-13q-4 0-8 5z" fill="#4a2c1b"/><ellipse cx="724" cy="305.500" rx="7" ry="2.600" fill="#eab692"/><path d="M715 323q9 14 18 0-1 14-9 15-8-1-9-15z" fill="#4a2c1b"/>
+        <path d="M756 440c-2-66 6-106 26-112 20 6 30 46 28 112z" fill="#fff"/><path d="M782 440c10-40 12-80 4-110 18 10 26 50 24 110z" fill="#e4dfe6"/><path d="M758 374c0-28 10-44 24-46 14 2 26 18 27 46q-26 12-51 0z" fill="#c9382b"/><path d="M782 328c14 2 26 18 27 46q-9 4-17 5 4-30-10-51z" fill="#a02419"/><circle cx="782" cy="312" r="15" fill="#f0c3a2"/><path d="M782 384v24M775 391h14" stroke="#f2c04a" stroke-width="4"/><path d="M767 311q2-19 15-19t15 19q-15-7-30 0z" fill="#c9382b"/><path d="M768 315q2 30 14 33 12-3 14-33-4 9-14 9t-14-9z" fill="#fff"/></g>
+      <polygon id="beam" fill="url(#bm)"/>
+      <ellipse cx="264" cy="227" rx="7" ry="15" fill="#fff8df"/>
+      <ellipse id="sp" cy="470" rx="38" ry="14" fill="#ffd866" stroke="#fff7d6" stroke-width="3"/>
+      <text id="spT" y="444" font-size="21" font-weight="700" text-anchor="middle" fill="#4a160f">21 March</text>
+    </svg>
+    <div class="in"><figcaption style="padding-top:14px">The friar is Ignazio Danti, who laid this brass line in the Vatican’s Tower of the Winds so that the sun itself could show Pope Gregory XIII the error. Not to scale.</figcaption></div>
+  </div></div>
+</section>
+
+<style>
+#oct{position:relative;margin-inline:auto;width:min(100%,820px)}
+#oct div{position:absolute;left:0;top:0;display:grid;place-items:center;font:350 clamp(28px,6.4vw,60px)/1 "Grenze Gotisch",serif;border:1px solid var(--line);background:var(--bg)}
+#oct div.o{color:var(--red)}#oct div.n{color:#fff;background:var(--blueF);border-color:var(--bg)}#oct div.g{color:var(--red);will-change:transform}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,820px);margin:0 auto 8px;font:500 15px/1 "Alegreya Sans",sans-serif;color:var(--soft);text-align:center}
+.octh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;width:min(100%,820px);margin:0 auto 18px;gap:4px 20px}.octh span{font-size:19px;color:var(--soft)}
+.cent{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.8vw,10px);margin-top:10px}
+.cent span{height:clamp(44px,6vw,66px);display:grid;place-items:center;font:400 clamp(16px,2.6vw,29px)/1 "Grenze Gotisch",serif;border:1.5px solid var(--line);color:var(--soft)}
+.cent.j span{background:var(--redF);border-color:var(--redF);color:#fff}.cent.g .l{background:var(--blueF);border-color:var(--blueF);color:#fff}
+.lab{font:500 17px/1.3 "Alegreya Sans",sans-serif;margin-top:20px}
+</style>
+<section id="gone">
+  <div class="band" style="padding-bottom:0"><div class="in">
+    <h2>Ten days vanish</h2>
+    <div class="two">
+      <p>The fix came from Luigi Lilio, a doctor from Calabria who died before anyone adopted it. His brother carried the manuscript to Rome, the Jesuit mathematician Christopher Clavius defended it, and Pope Gregory XIII signed it into being with the bull <i>Inter gravissimas</i> on 24 February 1582.</p>
+      <p>The aim was not to return to Caesar’s calendar but to Nicaea’s. To put the equinox back on 21 March, where the council’s tables had it, ten dates had to go. October was chosen because it had the fewest feast days to lose. The week was left alone: Thursday was followed, as usual, by Friday.</p>
+    </div>
+  </div></div>
+  <div class="pin" id="pOct"><div><div class="in">
+    <div class="octh"><h3 style="font-size:clamp(32px,5vw,52px)">October 1582</h3><span id="octT">21 days long</span></div>
+    <div class="dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div id="oct" role="img" aria-label="Calendar for October 1582. Thursday the 4th is followed by Friday the 15th."></div>
+  </div></div></div>
+  <div class="band" style="padding-top:clamp(20px,4vw,50px)"><div class="in">
+    <div class="two">
+      <div><h3>Dropping ten days treats the symptom</h3><p style="margin-top:12px">To stop the slide, Lilio trimmed three leap days from every 400 years. A century year now needs to divide by 400 to be a leap year. That makes the average year 365.2425 days, wrong by about 26 seconds. The moon tables got their own correction too.</p></div>
+      <div><p class="lab" style="margin-top:0"><span class="os">Julian:</span> every century year is a leap year</p><div class="cent j" id="cj"></div><p class="lab"><span class="ns">Gregorian:</span> only one in four is</p><div class="cent g" id="cg"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.sw{display:grid;gap:13px}.grp{margin-top:clamp(26px,3.5vw,42px);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:14px}.grp span{color:var(--soft)}
+.ar{display:grid;gap:3px 24px;font:500 17px/1.25 "Alegreya Sans",sans-serif}@media(min-width:820px){.ar{grid-template-columns:290px 1fr;align-items:center}}
+.ab{position:relative;height:38px;background:var(--blueF)}.ab i{position:absolute;inset:0 auto 0 0;background:var(--redF)}.ab b{position:absolute;top:0;font:400 24px/38px "Grenze Gotisch",serif;color:#fff;padding-inline:10px;white-space:nowrap}
+.anim .ab i{transform:scaleX(0);transform-origin:left}.anim .go .ab i{transform:none;transition:transform 1.4s cubic-bezier(.3,.6,.2,1) calc(var(--i)*.09s)}
+</style>
+<section class="band" id="switch" data-y="1582,1923" style="background:var(--rose)"><div class="in">
+  <h2>Half of Europe says no</h2>
+  <div class="two">
+    <p>Catholic rulers switched within months. Protestants saw a papal decree reaching into their daily lives. In England, Elizabeth I was open to it until her bishops objected that the pope was the fourth great beast of the Book of Daniel, and the plan was shelved.</p>
+    <p>So Europe ran on two calendars at once. Merchants dated letters twice, as in 12/22 December. In mixed Swiss districts, Catholics rang in New Year while Protestant neighbours were still waiting for Christmas. Crossing a border could cost you ten days, or give you them back.</p>
+  </div>
+  <figure id="adopt"></figure>
+  <figcaption style="margin-top:18px">How long each place stayed on the <b class="os">Julian</b> calendar after 1582 before moving to the <b class="ns">Gregorian</b>. Japan (1873) and Turkey (1926) also adopted it, but from other calendars.</figcaption>
+  <div class="two">
+    <p>The Orthodox countries came last, and it was governments that moved, not churches. Under Lenin’s decree, Wednesday 31 January 1918 was followed by Thursday 14 February. Greece closed the list on 1 March 1923.</p>
+    <p>The gap kept growing while people argued. It was 10 days in the 1600s, 11 in the 1700s, 12 in the 1800s and 13 from 1900, because Julian leap days kept landing in century years that the Gregorian calendar skipped.</p>
+  </div>
+</div></section>
+<style>
+.tales{background:var(--gold);color:#1a1c2e;--red:#b4231a;--blue:#1f3aa6}
+.lv{display:grid;gap:clamp(14px,1.8vw,24px);margin-top:clamp(28px,4vw,48px);grid-template-columns:repeat(12,minmax(0,1fr))}
+.leaf{grid-column:span 12;background:var(--leaf);color:var(--ink);--red:light-dark(#b4231a,#ff8b7c);--blue:light-dark(#1f3aa6,#9fb3ff);padding:0 clamp(16px,1.7vw,24px) 22px;display:flex;flex-direction:column;transform-origin:50% 0;box-shadow:0 2px 0 #b98716,0 5px 0 var(--leaf),0 7px 0 #b98716}
+@media(min-width:620px){.leaf{grid-column:span 6}.leaf.w{grid-column:span 12}}@media(min-width:980px){.leaf{grid-column:span 4}.leaf.w{grid-column:span 6}}@media(min-width:1240px){.leaf{grid-column:span 3}}
+@media(hover:hover){.leaf{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.leaf:hover{transform:rotate(-.9deg)}.leaf:nth-child(even):hover{transform:rotate(.9deg)}}
+.lt{margin:0 calc(-1*clamp(16px,1.7vw,24px)) 16px;background:#1a1c2e;color:#fff;font:500 15px/1.25 "Alegreya Sans",sans-serif;padding:11px clamp(16px,1.7vw,24px);display:flex;justify-content:space-between;gap:10px}
+.lt::before,.lt::after{content:"";order:-1;width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none;margin-top:4px}.lt::after{order:3}.lt span{flex:1;text-align:center}
+.lv .lt+div{display:flex;gap:18px;align-items:flex-end;margin-bottom:12px}.lv .lt+div p{margin:0;line-height:1;font:500 15.5px/1.2 "Alegreya Sans",sans-serif}.lv .lt+div b{display:block;font:350 clamp(58px,5.4vw,74px)/.86 "Grenze Gotisch",serif;margin-bottom:5px}
+.leaf.w .lt+div b{font-size:clamp(70px,9vw,118px)}
+.leaf h3{margin-bottom:8px}.leaf p{font-size:17px;line-height:1.5}.leaf>p{margin-bottom:14px}
+.vd{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:700 16px/1.35 "Alegreya Sans",sans-serif}.vd a{font-weight:500;color:var(--soft)}
+</style>
+<section class="tales band" id="tales"><div class="in">
+  <h2>What went wrong, and what didn’t</h2>
+  <p style="margin-top:18px;font-size:20px">Two calendars, one continent and no shared diary. Dates in <span class="os">red</span> are Old Style, the Julian calendar. Dates in <span class="ns">blue</span> are New Style, the Gregorian.</p>
+  <div class="lv" id="lv"></div>
+</div></section>
+
+<style>
+.mach{background:var(--ultra);color:#fff;margin-top:clamp(26px,4vw,48px);padding:clamp(18px,3vw,38px) clamp(12px,3vw,40px)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.ctl output{font:350 clamp(56px,8vw,88px)/.85 "Grenze Gotisch",serif;min-width:2.1em}
+.ctl button{height:44px;min-width:44px;border:1.5px solid #8ea4ff;background:none;color:#fff;font-size:17px;font-weight:500;border-radius:22px;padding:0 16px;cursor:pointer}.ctl button:hover,.ctl button[aria-pressed=true]{background:#fff;color:#1f3aa6}
+.ctl div{display:flex;gap:10px;align-items:center}.ctl .g1{flex:1 1 300px}@media(max-width:820px){.ctl .g2{order:-1;margin-left:auto}.ctl output{order:-2}}@media(max-width:400px){.ctl button{padding:0 12px}}
+.ctl input{flex:1 1 100px;height:44px;margin:0;background:none;appearance:none;cursor:pointer}
+.ctl input::-webkit-slider-runnable-track{height:4px;background:#8ea4ff}.ctl input::-moz-range-track{height:4px;background:#8ea4ff}
+.ctl input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:3px solid #fff;margin-top:-13px}.ctl input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:3px solid #fff}
+#mz{display:block;width:100%;height:350px;margin-top:20px;overflow:visible}#mz text{font-family:"Alegreya Sans",sans-serif}#mz .mv{transition:transform .9s cubic-bezier(.35,.9,.3,1)}
+#why{font-size:19px;margin-top:8px;max-width:72ch;min-height:6.4em}#why b{font:400 30px/1.15 "Grenze Gotisch",serif;display:block;margin-bottom:6px}
+.fq{display:flex;gap:3px;margin:14px 0 8px}.fq div{flex:var(--n) 1 0;background:var(--blueF);color:#fff;padding:12px 10px 10px;font:500 15.5px/1.25 "Alegreya Sans",sans-serif;min-width:54px}.fq b{display:block;font:400 clamp(28px,4vw,44px)/1 "Grenze Gotisch",serif}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.35;margin-top:22px}th{text-align:left;font-weight:500;color:var(--soft);padding:8px 14px 8px 0;font-size:16px}td{border-top:1px solid var(--line);padding:13px 14px 13px 0;vertical-align:top}
+td:nth-child(n+2){width:25%}td.r,td.b{font-weight:700}td.r{color:var(--red)}td.b{color:var(--blue)}td small{display:block;font-size:15px;color:var(--soft);font-weight:400}
+@media(max-width:600px){table{font-size:15.5px}td:nth-child(n+2){width:29%}td{padding-right:9px}}
+</style>
+<section class="band" id="two" data-y="1923,2026"><div class="in">
+  <h2>Same rule, two clocks</h2>
+  <div class="two">
+    <p>Catholics, Protestants and Orthodox all follow the rule from Nicaea: the first Sunday after the first full moon of spring. They differ over the instruments. The Orthodox churches still read the rule off Julian tables, and those tables have drifted in two ways.</p>
+    <p><b>The sun.</b> Their 21 March is now everyone else’s 3 April, so their spring starts 13 days later. <b>The moon.</b> Their 19-year cycle has slipped too, so the full moon in the table comes about four days after the one in the sky. Pick a year and watch it play out.</p>
+  </div>
+  <div class="mach">
+    <div class="ctl"><output id="mo" for="my">2027</output><div class="g1"><button id="mp" aria-label="Previous year">−</button><input id="my" type="range" min="1900" max="2099" value="2027" aria-label="Year"><button id="mn" aria-label="Next year">+</button></div><div class="g2"><button data-g="2025">2025</button><button data-g="2026">2026</button><button data-g="2027">2027</button></div></div>
+    <svg id="mz" role="img" aria-label="Timeline from 21 March to 9 May showing real moon phases, the Western and Orthodox equinox, table full moon and Easter Sunday."></svg>
+    <div id="why" aria-live="polite"></div>
+  </div>
+  <div class="two" style="align-items:start">
+    <div><h3>Never two weeks apart, never three</h3><p style="margin:12px 0 0">If both traditions pick the same moon, Easter lands on the same Sunday or the next one. If the West’s moon comes before 3 April, the East has to wait for another, and the gap jumps to four or five weeks. Orthodox Easter is never the earlier one. Between 1900 and 2099:</p>
+    <div class="fq sans"><div style="--n:57"><b>57</b>years together</div><div style="--n:91"><b>91</b>one week</div><div style="--n:20;background:var(--redF)"><b>9</b>four weeks</div><div style="--n:43;background:var(--redF)"><b>43</b>five weeks</div></div></div>
+    <div><h3>The Passover explanation is a side effect</h3><p style="margin:12px 0 1em">You will often hear that Orthodox Easter must wait until after Jewish Passover. The idea goes back to John Zonaras, a 12th-century canon lawyer who noticed that it always did. By then the Julian tables had slipped so far that it could not do otherwise. In the early centuries the two sometimes coincided.</p><p>The West has no such rule either. In 2027 Western Easter comes on 28 March, more than three weeks before Passover begins.</p></div>
+  </div>
+  <div class="aside" style="display:block"><h3 style="max-width:24em">Why the Orthodox said no, and then said half a yes</h3>
+  <div class="two" style="margin-top:16px"><p>Constantinople rejected the reform in 1583. The pope had rewritten a calendar that belonged to the whole Church, on his own authority, and the result let Easter fall before or on Passover, which Orthodox canon law was read as forbidding. For three centuries that was that.</p>
+  <p>In May 1923 a congress in Constantinople adopted a new calendar by the Serbian scientist Milutin Milanković, better known for explaining ice ages. It matches the Gregorian until 2800 and is closer to the sun. Some churches took it for fixed feasts such as Christmas, almost none for Easter, and a few refused it outright. Moscow adopted it and changed its mind 24 days later.</p></div>
+  <p style="margin-top:1em">So no Orthodox church moved Christmas to January. Those who mark it on 7 January are keeping 25 December, on a calendar that is 13 days behind.</p>
+  <table><thead><tr><th>Who</th><th>Christmas</th><th>Easter</th></tr></thead><tbody>
+  <tr><td>Roman Catholics, Anglicans, Protestants</td><td class="b">25 December</td><td class="b">Gregorian</td></tr>
+  <tr><td>Orthodox: Constantinople, Greece, Cyprus, Romania, Bulgaria, Antioch, Alexandria<small>and the Orthodox Church of Ukraine, since 2023</small></td><td class="b">25 December</td><td class="r">Julian</td></tr>
+  <tr><td>Orthodox: Russia, Serbia, Georgia, Jerusalem, Poland, North Macedonia, Mount Athos</td><td class="r">7 January</td><td class="r">Julian</td></tr>
+  <tr><td>Orthodox Church of Finland<small>the only Orthodox church on Western Easter</small></td><td class="b">25 December</td><td class="b">Gregorian</td></tr>
+  <tr><td>Coptic and Ethiopian Orthodox<small>each with its own 13-month calendar</small></td><td class="r">7 January</td><td class="r">Julian</td></tr>
+  <tr><td>Armenian Apostolic<small>Christmas and Epiphany as one feast; Jerusalem’s Armenians stay Julian</small></td><td class="b">6 January</td><td class="b">Gregorian</td></tr>
+  <tr><td>Catholics in Greece<small>on the Orthodox date since the 1970s, for the sake of mixed families</small></td><td class="b">25 December</td><td class="r">Julian</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<style>
+.next{background:var(--ultra);color:#fff}.fut{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0}.fut li{display:grid;gap:4px 40px;border-top:1px solid #6f88ea;padding:20px 0}.fut b{font:350 clamp(44px,6vw,76px)/.95 "Grenze Gotisch",serif}.fut p{font-size:19px;align-self:center}
+@media(min-width:700px){.fut li{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+footer{background:#0e1330;color:#d5dcff}footer a{display:inline-block;padding-block:3px}footer ul{columns:3 260px;column-gap:40px;padding:0;margin:22px 0 0;list-style:none;font:16px/1.4 "Alegreya Sans",sans-serif}footer li{break-inside:avoid;margin-bottom:9px}
+</style>
+<section class="next band" id="next" data-y="2026,2800"><div class="in">
+  <h2>The next missing days</h2>
+  <div class="two">
+    <p>In 2025, the 1,700th anniversary of Nicaea, both Easters fell on 20 April. That November Pope Leo XIV and Patriarch Bartholomew met in Turkey and declared a shared wish for one date every year. On 16 December 2026 the pope asked again. No date, method or timetable has been agreed.</p>
+    <p>The options are old ones. The 1923 congress proposed using the real equinox and full moon, as seen from Jerusalem. A meeting in Aleppo in 1997 revived the idea. The Second Vatican Council said in 1963 that Rome would accept a fixed Sunday if other Christians did. Until someone moves, this is what the arithmetic has in store:</p>
+  </div>
+  <ol class="fut">
+    <li><b>2028</b><p>Both Easters share 16 April. They meet again in 2031, 2034, 2037 and 2038.</p></li>
+    <li><b>2100</b><p>The Julian calendar has a 29 February and the Gregorian does not. The gap widens to 14 days, and from the next winter Russian Christmas falls on 8 January.</p></li>
+    <li><b>2698</b><p>The last shared Easter. After this the tables are too far apart ever to meet.</p></li>
+    <li><b>2800</b><p>The Gregorian calendar takes a leap day that Milanković’s does not. Athens and Rome will disagree about the date again, by one.</p></li>
+    <li><b>About 4900</b><p>The Gregorian calendar itself will be a full day out. Someone will have to write another bull.</p></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="band" id="sources" style="padding-block:clamp(40px,5vw,72px)"><div class="in">
+  <h3>Sources</h3>
+  <p style="margin-top:10px;font-size:17px">Easter dates, gaps and date conversions are calculated by this page or were calculated for it. The moons in the year picker are astronomical approximations, good to the day.</p>
+  <ul id="src"></ul>
+  <p style="margin-top:26px"><a href="#top">Back to 1582</a></p>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t;
+// ---- calendars
+const jd=(y,m,d,g)=>{const a=(14-m)/12|0,Y=y+4800-a,M=m+12*a-3,b=d+((153*M+2)/5|0)+365*Y+(Y/4|0);return g?b-(Y/100|0)+(Y/400|0)-32045:b-32083};
+const un=(J,g)=>{let b=0,c=J+32082;if(g){const a=J+32044;b=(4*a+3)/146097|0;c=a-(146097*b/4|0)}const d=(4*c+3)/1461|0,e=c-(1461*d/4|0),m=(5*e+2)/153|0;return[100*b+d-4800+(m/10|0),m+3-12*(m/10|0),e-((153*m+2)/5|0)+1]};
+const dm=(J,g=1)=>{const[,m,d]=un(J,g);return d+' '+MON[m-1]};
+const sun=p=>p+(p%7==6?7:6-p%7);
+const pmE=y=>jd(y,3,21)+(19*(y%19)+15)%30;
+const pmW=y=>{const a=y%19;let d=(19*a+24)%30;if(d==29)d=28;else if(d==28&&a>10)d=27;return jd(y,3,21,1)+d};
+const full=J=>{let best=0;const k0=Math.round((J-2451550.09766)/29.530588861-.5)+.5,r=Math.PI/180,s=Math.sin;for(const k of[k0-1,k0,k0+1]){const T=k/1236.85,E=1-.002516*T,M=(2.5534+29.1053567*k)*r,P=(201.5643+385.81693528*k)*r,F=(160.7108+390.67050284*k)*r;const t=2451550.09766+29.530588861*k+.00015437*T*T-.40614*s(P)+.17302*E*s(M)+.01614*s(2*P)+.01043*s(2*F)+.00734*E*s(P-M)-.00515*E*s(P+M)+.00209*E*E*s(2*M);if(Math.abs(t-J)<Math.abs(best-J))best=t}return best+.5};
+// moon: age 0..1 with .5 = full, lit from the right while waxing
+const moon=(x,y,r,age,on='#fff',off='#33509f')=>{age=((age%1)+1)%1;const wax=age<.5,k=Math.cos(2*Math.PI*age),rx=Math.abs(k)*r,big=k<0;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${off}"/><path fill="${on}" d="M${x} ${y-r}A${r} ${r} 0 0 ${wax?1:0} ${x} ${y+r}A${rx} ${r} 0 0 ${big==wax?1:0} ${x} ${y-r}z"/>`};
+const egg=(c,h='#fff')=>`<path d="M0-15C9-15 13-2 13 4A13 12 0 0 1-13 4C-13-2-9-15 0-15z" fill="${c}"/><path d="M-12 1l6-4 6 4 6-4 6 4" fill="none" stroke="${h}" stroke-width="2"/><path d="M-9-7q3-6 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`;
+const ray=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f2c04a"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<path d="M${x+Math.cos(a)*(r+3)} ${y+Math.sin(a)*(r+3)}L${x+Math.cos(a)*(r+7)} ${y+Math.sin(a)*(r+7)}" stroke="#f2c04a" stroke-width="2.500"/>`}).join('');
+
+// ---- hero wheel
+const now=new Date(),T=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),1),ty=un(T,1)[0],J1=jd(ty,1,1,1),len=jd(ty+1,1,1,1)-J1,CX=600,CY=690;
+const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed(1),(CY+r*Math.sin(a)).toFixed(1)]};
+const sector=(r0,r1,a,b)=>{const[x,y]=P(r1,a),[u,v]=P(r1,b),[s,t]=P(r0,b),[q,w]=P(r0,a);return`M${x} ${y}A${r1} ${r1} 0 0 1 ${u} ${v}L${s} ${t}A${r0} ${r0} 0 0 0 ${q} ${w}z`};
+{
+ let h='',tick='',big='',nums='',defs='';const deg=d=>d/len*360;
+ for(let i=0;i<len;i++){const[,m,d]=un(J1+i,1),a=deg(i+.5),f=d==1;const[x,y]=P(588,deg(i)),[u,v]=P(f?552:d%5==0?572:579,deg(i));if(f)big+=`M${x} ${y}L${u} ${v}`;else tick+=`M${x} ${y}L${u} ${v}`;if(d%5==0&&d<30){const[p,q]=P(562,a);nums+=`<text x="${p}" y="${q}" transform="rotate(${a.toFixed(2)} ${p} ${q})" text-anchor="middle" dy="5" font-size="14">${d}</text>`}}
+ MON.forEach((n,i)=>{const a=deg(jd(ty,i+1,1,1)-J1),b=deg((i<11?jd(ty,i+2,1,1):J1+len)-J1);const[x,y]=P(498,a),[u,v]=P(498,b);defs+=`<path id="m${i}" d="M${x} ${y}A498 498 0 0 1 ${u} ${v}"/>`;h+=`<path d="${sector(478,548,a,b)}" fill="${i%2?'#fff':'#f6dcd4'}"/><text font-family="Grenze Gotisch,serif" font-size="44" fill="${i%2?'#1f3aa6':'#b4231a'}" text-anchor="middle"><textPath href="#m${i}" startOffset="50%">${n}</textPath></text>`});
+ let st='',sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<190;i++){const r=mix(205,462,Math.sqrt(rnd())),[x,y]=P(r,rnd()*360);st+=`<circle cx="${x}" cy="${y}" r="${(.8+rnd()*2).toFixed(1)}"/>`}
+ let out='';for(let i=0;i<150;i++){const x=mix(-1000,1500,rnd()),y=mix(-320,700,rnd());if(Math.hypot(x-CX,y-CY)>640&&!(x<330&&y<290)&&!(Math.abs(x-CX)<330&&y<90&&y>-20))out+=`<circle cx="${x.toFixed()}" cy="${y.toFixed()}" r="${(1+rnd()*1.8).toFixed(1)}"/>`}
+ let mo='';const f0=full(J1);for(let i=0;i<50;i++){const d=f0-J1+i*7.383;if(i*7.383>len-5)break;const[x,y]=P(418,deg(d));mo+=`<g transform="rotate(${deg(d).toFixed(1)} ${x} ${y})">${moon(+x,+y,17,.5+i*.25,'#ffe9b0','#2f4fc0')}</g>`}
+ let wv='';for(let i=0;i<24;i++){const a=i*15,o=i%2;const[x,y]=P(150,a-5),[u,v]=P(o?206:232,a),[s,t]=P(150,a+5);wv+=o?`M${x} ${y}L${u} ${v}L${s} ${t}z`:`M${x} ${y}Q${P(196,a-7).join(' ')} ${u} ${v}Q${P(188,a+2).join(' ')} ${s} ${t}z`}
+ const g=deg(13)/2,ptr=(a,c)=>{const[x,y]=P(592,a),[u,v]=P(622,a-1),[s,t]=P(622,a+1);return`<path d="M${x} ${y}L${u} ${v}L${s} ${t}z" fill="${c}"/><path d="M${x} ${y}L${P(478,a).join(' ')}" stroke="${c}" stroke-width="4"/>`};
+ const G=dm(T),Jn=dm(T,0),yj=un(T,0)[0],wd=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][T%7];
+ $('wheel').innerHTML=`<defs>${defs}</defs><g class="ou" fill="#7f97f2">${out}</g><circle cx="${CX}" cy="${CY}" r="592" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="470" fill="#122676"/><circle cx="${CX}" cy="${CY}" r="352" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="262" fill="#1d3cab"/>
+ <g id="ring"><g fill="#ffe9b0">${st}</g>${h}<path d="${tick}" stroke="#c3cfff" stroke-width="1.500"/><path d="${big}" stroke="#f2c04a" stroke-width="4"/><g class="nu" fill="#fff" font-family="Alegreya Sans,sans-serif">${nums}</g>${mo}</g>
+ <circle cx="${CX}" cy="${CY}" r="592" fill="none" stroke="#f2c04a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="470" fill="none" stroke="#f2c04a" stroke-width="5"/>
+ <g id="rays"><path d="${wv}" fill="#f2c04a"/></g><circle cx="${CX}" cy="${CY}" r="146" fill="#ffd870" stroke="#c98d1d" stroke-width="4"/>
+ <g fill="none" stroke="#8a4f0c" stroke-width="4.500" stroke-linecap="round"><path d="M532 640q20-17 44-5M668 640q-20-17-44-5M535 662q19-15 40 0M665 662q-19-15-40 0M588 640q4 30-6 50M540 676q15 7 30 0M660 676q-15 7-30 0"/></g><g fill="#5b2f07"><circle cx="556" cy="664" r="7"/><circle cx="645" cy="664" r="7"/></g>
+ ${ptr(g,'#fff')}${ptr(-g,'#ff8f7f')}
+ <g class="lb" font-family="Grenze Gotisch,serif" font-size="43"><text x="${+P(622,g)[0]+20}" y="52" fill="#fff">${G}</text><text x="${P(622,-g)[0]-20}" y="52" fill="#ffb0a4" text-anchor="end">${Jn}</text></g>
+ <g class="lc" font-family="Alegreya Sans,sans-serif" font-size="22"><text x="${+P(622,g)[0]+21}" y="22" fill="#d5deff" style="transform:translateY(-8px)">Today, Gregorian</text><text x="${P(622,-g)[0]-21}" y="14" fill="#ffd0c8" text-anchor="end">Today, Julian</text></g>`;
+ const rot=g-deg(T-J1+.5),R=$('ring');R.style.transform=`rotate(${calm?rot:rot-150}deg)`;
+ if(!calm)requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('spin');R.style.transform=`rotate(${rot}deg)`}));
+}
+
+// ---- year bars
+const I='JFMAMJJASOND',yr=[['Romulus, by tradition','304 days, then winter',[31,30,31,30,31,30,30,31,30,30],'MAMJQSSOND'],['Numa and the Republic','355 days, extra months at the priests’ discretion',[29,28,31,29,31,29,31,29,29,31,29,29],'JFMAMJQSSOND'],['46 BC','445 days, the year of confusion',[29,28,23,31,29,31,29,31,29,29,31,29,33,34,29],'JF+MAMJQSSON++D'],['Caesar, from 45 BC','365 days, 366 every fourth year',[31,28,31,30,31,30,31,31,30,31,30,31],I]];
+$('yrows').innerHTML=yr.map(([a,b,d,l],i)=>`<div class="yrow" style="--i:${i}"><div><b>${a}</b>${b}</div><div class="track"><div class="bar" style="width:${d.reduce((x,y)=>x+y)/445*100}%">${d.map((n,j)=>`<span class="${l[j]=='+'?'x':''}" style="flex:${n} 1 0">${l[j]=='+'?'+'+n:l[j]}</span>`).join('')}</div></div></div>`).join('');
+
+// ---- Nicaea strip
+const nic=$('nic'),drawNic=()=>{const W=nic.clientWidth,s=W<620,H=s?236:250;if(!W)return;nic.setAttribute('viewBox',`0 0 ${W} ${H}`);nic.style.height=H+'px';const n=32,c=(W-24)/n,X=i=>12+c*(i+.5),a=jd(325,3,20),pm=pmE(325),E=sun(pm),st=Math.ceil((s?24:26)/c),r=Math.min(17,c*st*.42),y=92;let h=`<path d="M${X(1)} ${y+62}H${X(E-a)}" stroke="#8ea4ff" stroke-width="3"/><path id="nl" d="M${X(1)} ${y+62}H${X(E-a)}" stroke="#f2c04a" stroke-width="5" pathLength="1" stroke-dasharray="1"/>`;
+ for(let i=0;i<n;i++){const J=a+i,[,m,d]=un(J,0),sd=J%7==6;h+=`<path d="M${X(i)} ${y+(sd?50:56)}v${sd?24:12}" stroke="${sd?'#fff':'#8ea4ff'}" stroke-width="${sd?2.5:1.5}"/>`;if((pm-J)%st==0)h+=J==pm?`<circle cx="${X(i)}" cy="${y}" r="${r+9}" fill="none" stroke="#f2c04a" stroke-width="3"/>`+moon(X(i),y,r+3,.5):moon(X(i),y,r,.5+(J-pm)/29.53)}
+ const L=(i,t1,t2,an='middle',yy=y+100)=>`<text x="${X(i)}" y="${yy}" text-anchor="${an}" font-size="${s?16:18}" font-weight="700">${t1}</text><text x="${X(i)}" y="${yy+20}" text-anchor="${an}" font-size="${s?15:16}" style="fill:#cfd8ff">${t2}</text>`;
+ h+=`<g transform="translate(${X(1)} ${y+62})">${ray(0,0,11)}</g>`+L(0,'21 March','equinox, by decree','start')+`<text x="${X(pm-a)}" y="${s?22:26}" text-anchor="middle" font-size="${s?16:18}" font-weight="700">13 April</text><text x="${X(pm-a)}" y="${s?42:46}" text-anchor="middle" font-size="${s?15:16}" style="fill:#cfd8ff">full moon</text><g id="ne" transform="translate(${X(E-a)} ${y+62}) scale(1.25)">${egg('#e0442f')}</g>`+L(31,'18 April','next Sunday: Easter','end')+`<text x="${X(8)}" y="${y+(s?146:100)}" font-size="15" style="fill:#cfd8ff" text-anchor="${s?'middle':'middle'}">${s?'':'Tall marks are Sundays'}</text>`;nic.innerHTML=h};
+
+// ---- drift room
+$('tk').innerHTML=[...Array(21)].map((_,i)=>`<path d="M${640-18*(i-5)} ${i%5?463:457}V${i%5?477:483}"/>`).join('');
+$('frz').innerHTML=[...Array(22)].map((_,i)=>`<path d="M${268+i*36} 110q16-34 32 0z" opacity=".75"/>`).join('');
+{let t='';for(let i=0;i<9;i++)t+=`<path d="M${268+i*95} 402L${120+i*128} 560"/>`;for(const y of[434,512])t+=`<path d="M${268-(y-402)*148/158} ${y}H1000"/>`;$('tiles').innerHTML=t}
+const room=y=>{const d=(y-325)*.00765,x=640-18*d,k=Math.round(d);$('sp').setAttribute('cx',x);$('spT').setAttribute('x',x);$('beam').setAttribute('points',`264,214 264,240 ${x-38},470 ${x+38},470`);$('dY').textContent=Math.round(y);$('dT').textContent=k<1?'On 21 March the noon sun lands on the equinox mark.':`On 21 March the noon sun lands ${['','one day','two days','three days','four days','five days','six days','seven days','eight days','nine days','ten days'][k]} past the equinox mark.`};
+
+// ---- October
+const oct=$('oct');oct.innerHTML=[...Array(31)].map((_,i)=>`<div class="${i<4?'o':i<14?'g':'n'}">${i+1}</div>`).join('');const cells=[...oct.children];let op=1;
+const october=p=>{op=p;const W=oct.clientWidth/7,H=Math.min(W*.86,(innerHeight-250)/5);oct.style.height=H*(calm?3:5)+'px';cells.forEach((e,i)=>{e.style.width=W+'px';e.style.height=H+'px';const c=i%7,r=i/7|0;if(i<4)e.style.transform=`translate(${c*W}px,${r*H}px)`;else if(i<14){const t=clamp((p-.1-(i-4)*.028)/.3),q=t*t;e.style.transform=`translate(${c*W+Math.sin(i*2.3)*70*q}px,${r*H+innerHeight*q*1.05}px) rotate(${Math.sin(i*5)*70*q}deg)`;e.style.visibility=t>=1?'hidden':'visible';e.style.zIndex=t>0?2:0}else{const t=clamp((p-.56-(i-14)*.008)/.22),s=t*t*(3-2*t),n=i-10;let x=mix(c,n%7,s),y=mix(r,n/7|0,s);e.style.transform=`translate(${x*W}px,${y*H}px)`;e.style.zIndex=1}});$('octT').textContent=p<.12?'31 days, so far':p<.5?`${31-cells.slice(4,14).filter((_,i)=>p>.1+i*.028+.06).length} days and falling`:'21 days long'};
+for(const[id,f]of[['cj',()=>1],['cg',y=>y%400==0]])$(id).innerHTML=[...Array(9)].map((_,i)=>{const y=1600+i*100;return`<span class="${f(y)?'l':''}">${y}</span>`}).join('');
+
+// ---- adoption
+const ad=[['Catholic rulers','within two years',[['Spain, Portugal, Poland, Italy, France',1582],['Catholic Germany and Switzerland',1584]]],['Protestant rulers','a century or two',[['Denmark, Norway, Protestant Germany',1700],['Britain and its colonies',1752],['Sweden',1753],['Schiers and Grüsch, Swiss villages',1812]]],['Orthodox countries','only when the state insisted',[['Alaska, on being sold to the US',1867],['Bulgaria',1916],['Russia',1918],['Romania',1919],['Greece',1923]]]];let ai=0;
+$('adopt').innerHTML=ad.map(([g,s,r])=>`<div class="grp"><h3>${g}</h3><span>${s}</span></div><div class="sw">${r.map(([n,y])=>{const w=(y-1582)/358*100,late=w>60;return`<div class="ar" style="--i:${ai++}"><span>${n}</span><div class="ab"><i style="width:${w}%"></i><b style="${late?`right:${100-w}%`:`left:${w}%`}">${y}</b></div></div>`}).join('')}</div>`).join('');
+
+// ---- tales: [place, old day, old month, new day, new month, title, text, verdict, wide, source]
+const TL=[
+['Athens, 1896',25,'March',6,'April','The Americans who nearly missed the first Olympics','Greece still kept the Julian calendar, and the US team sailed believing they would have twelve days to train in Athens. At Naples they learned the truth. They crossed Italy by train, took a boat and another train, and arrived the day before the opening. The next afternoon James Connolly, who had left Harvard to be there, won the triple jump and became the first Olympic champion in some 1,500 years.</p><p>The usual telling has the sum backwards. To end up twelve days short they must have been given the Western date, 6 April, and then helpfully converted it for Greece.','True, by the athletes’ own account',1,'https://www.americanheritage.com/our-first-olympics'],
+['London, 1908',28,'June',11,'July','The Russians who turned up two weeks late','The story goes that Russia’s shooters arrived in good time for 11 July by their own calendar, which in London was the 24th, and found the event long over.</p><p>It is hard to stand up. The official report lists absent teams and Russia is not among them. Russia had no Olympic committee until 1911, so there was no official team to be late, only six athletes who made their own way. Russians had also been doing business with Gregorian neighbours for centuries. Those six went home with a gold and two silvers. The gold was for figure skating, at a summer Games.','Probably a tall tale',1,'https://www.rbth.com/history/331074-russia-late-for-olympics-1908'],
+['Alba de Tormes, 1582',4,'October',15,'October','The saint with a ten-day night','Teresa of Ávila died in the very night the calendar changed. Whether it was before or after midnight, nobody recorded. Her feast is kept on the 15th.','True',0,'https://aleteia.org/2024/10/14/how-st-teresa-of-avilas-feast-day-instantly-jumped-11-days/'],
+['Flanders, 1582',21,'December',1,'January','The year without a Christmas','The southern Netherlands switched in the last week of Advent. The 21st of December was followed by New Year’s Day, and the 25th never came.','True on paper',0,'https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'],
+['Riga, 1584',15,'December',25,'December','Calendar riots that did happen','When Riga’s council agreed to keep Christmas by the pope’s calendar, Lutheran citizens stormed councillors’ houses. Two were killed, and unrest ran on until 1589.','True',0,'https://en.wikipedia.org/wiki/Calendar_riots_in_Riga'],
+['Torbay, 1688',5,'November',15,'November','The prince who landed before he sailed','William of Orange left the Netherlands on 11 November and invaded England on the 5th. Dutch calendars were ten days ahead of English ones.','True',0,'https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates'],
+['Sweden, 1712',30,'February',11,'March','The only 30 February','Sweden planned to glide across by skipping leap days for 40 years. It skipped one, forgot the rest during a war, and matched nobody. To get back to Julian it added a second leap day.','True',0,'https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'],
+['England, 1752',2,'September',14,'September','“Give us our eleven days!”','The mobs of 1752 come from a Hogarth painting of a rowdy election, where the slogan lies on a placard. The historian Robert Poole went looking for the riots and found none. The British tax year does still carry the scar: old New Year’s Day, 25 March, became 6 April.','Myth',0,'https://www.historytoday.com/archive/making-lost-time'],
+['Virginia, 1732',11,'February',22,'February','A president with two birthdays','George Washington was born on 11 February 1731. When he was 20 it became 22 February 1732. The year moved as well, since the English year had started on 25 March.','True',0,'https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates'],
+['Alaska, 1867',6,'October',18,'October','Two Fridays in a row','Russia sold Alaska to the United States, which moved it to the Gregorian calendar and across the date line at the same time. Friday the 6th was followed by Friday the 18th.','True',0,'https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'],
+['Petrograd, 1917',25,'October',7,'November','The October Revolution, every November','The Bolsheviks took power in October, abolished the calendar that said so three months later, and held the anniversary parade on 7 November ever after.','True',0,'https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates'],
+['Stratford, 1616',23,'April',3,'May','Shakespeare and Cervantes, together at last','Both are said to have died on 23 April 1616, which is why World Book Day falls then. Spain was on the new calendar and England was not, so they died ten days apart. Cervantes probably died on the 22nd anyway.','Half true',0],
+['Foula, Shetland, every year',25,'December',6,'January','An island twelve days behind','About 30 people here still keep old Yule on 6 January and Newerday on the 13th. By strict Julian reckoning it should have slid to the 7th after 1900. Foula did not slide.','True',0,'https://blogs.napier.ac.uk/library/2024/12/17/lost-days-and-old-christmas/'],
+['Urnäsch, Switzerland, every year',31,'December',13,'January','New Year’s Eve, twice','Masked Silvesterchläuse with cowbells on their backs go from farm to farm on 31 December, then do it all again on 13 January for the Julian New Year.','True',0,'https://www.swissinfo.ch/eng/dressing-up/5666808']];
+$('lv').innerHTML=TL.map(([p,a,b,c,d,t,x,v,w,u])=>`<article class="leaf${w?' w':''}"><div class="lt"><span>${p}</span></div><div><p class="os"><b>${a}</b>${b}</p><p class="ns"><b>${c}</b>${d}</p></div><h3>${t}</h3><p>${x}</p><div class="vd"><span>${v}</span>${u?`<a href="${u}">Source</a>`:''}</div></article>`).join('');
+
+// ---- Easter machine
+const mz=$('mz'),my=$('my'),D0=20,ND=51;let cur=2027,nodes=null;
+try{const s=+localStorage.getItem('easterYear');if(s>=1900&&s<=2099)cur=s}catch{}
+const buildM=()=>{const W=mz.clientWidth;if(!W)return;mz.setAttribute('viewBox',`0 0 ${W} 350`);const c=(W-20)/ND,X=i=>10+c*(i+.5),s=W<620;let h='';
+ const lab=(list,y,g,col)=>list.map(i=>{const J=jd(2027,3,D0,1)+i;return`<path d="M${X(i)} ${g?30:312}v8" stroke="${col}" stroke-width="2"/><text x="${X(i)}" y="${y}" text-anchor="${i<3?'start':'middle'}" font-size="15" fill="${col}" dx="${i<3?-c*.5:0}">${s?dm(J,g).replace('March','Mar').replace('April','Apr'):dm(J,g)}</text>`}).join('');
+ h+=lab([1,12,22,32,42],22,1,'#d5deff')+lab([3,14,25,35,45],340,0,'#ffb9af');
+ h+=`<g id="mm"></g>`;
+ for(const[k,y,n,col,e0]of[['w',170,'Western tables','#d5deff',1],['e',272,'Orthodox tables','#ffb9af',14]])h+=`<text x="10" y="${y-45}" font-size="16" font-weight="700" fill="${col}">${n}</text><path d="M${X(0)} ${y}H${X(ND-1)}" stroke="#5f7ae6" stroke-width="2"/>${ray(X(e0),y,9)}<text x="${X(e0)}" y="${y+32}" font-size="15" text-anchor="${e0<4?'start':'middle'}" dx="${e0<4?-c:0}" fill="#f7d584">${s?'spring':'spring starts'}</text><g class="mv" id="${k}m"><circle cy="${y}" r="10" fill="#fff" stroke="#f2c04a" stroke-width="3.500"/></g><g class="mv" id="${k}e"><g transform="translate(0 ${y}) scale(1.15)"><g class="mv" id="${k}r">${egg(k=='w'?'#7f9bff':'#e0442f')}</g></g><text id="${k}t" y="${y-25}" font-size="${s?16:19}" font-weight="700" fill="#fff" text-anchor="middle"></text></g>`;
+ mz.innerHTML=h;nodes={X,c,s};setM(cur)};
+const setM=y=>{cur=clamp(y,1900,2099);my.value=cur;$('mo').textContent=cur;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==cur));try{localStorage.setItem('easterYear',cur)}catch{}
+ const a=jd(cur,3,D0,1),w=pmW(cur),e=pmE(cur),W=sun(w),E=sun(e),gap=(E-W)/7;
+ if(nodes){const{X,c,s}=nodes,st=Math.max(1,Math.ceil((s?20:22)/c)),f=full(a+14),f0=Math.floor(f);let h='';for(let i=0;i<ND;i++){const J=a+i,k=(J+.5-f)/29.5306;if((((J-f0)%st)+st)%st)continue;h+=moon(X(i),72,Math.min(13,c*st*.43),.5+k)}$('mm').innerHTML=h;
+ const put=(id,i)=>$(id).style.transform=`translateX(${X(i)}px)`;put('wm',w-a);put('em',e-a);put('we',W-a);put('ee',E-a);for(const[k,J]of[['w',W],['e',E]]){$(k+'r').style.transform=`rotate(${(J-a)*360/14-(J-a)*360/14%360}deg)`;const t=$(k+'t');t.textContent=dm(J);const x=X(J-a);t.setAttribute('x',Math.min(0,mz.clientWidth-30-x)+Math.max(0,34-x))}}
+ const nm=['Same day','One week apart','','','Four weeks apart','Five weeks apart'][gap],lag=e-w;
+ $('why').innerHTML=`<b>${nm}</b>`+(gap==0?`The Western table has its full moon on ${dm(w)}, the Orthodox one ${lag} days later on ${dm(e)}. No Sunday falls in between, so both roll forward to ${dm(W)}.`:gap==1?`Both use the same moon. The Western table has it on ${dm(w)}, the Orthodox one ${lag} days later on ${dm(e)}. A Sunday falls in between, so the West keeps Easter on ${dm(W)} and the East a week after, on ${dm(E)}.`:`The West counts the full moon of ${dm(w)}. By the Julian calendar spring has not started yet: its 21 March is 3 April. The East waits a whole month for the next moon, which its table puts on ${dm(e)}, and keeps Easter on ${dm(E)}.`)};
+my.oninput=()=>setM(+my.value);$('mp').onclick=()=>setM(cur-1);$('mn').onclick=()=>setM(cur+1);document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>setM(+b.dataset.g));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:cur}));hot?.ready?.(d=>{if(d?.y)setM(+d.y)});
+
+// ---- sources
+$('src').innerHTML=[['University of Chicago: the Roman calendar','https://penelope.uchicago.edu/~grout/encyclopaedia_Romana/calendar/romancalendar.html'],['Live Science: months and the modern calendar','https://www.livescience.com/45650-calendar-history.html'],['Plutarch, Life of Caesar, chapter 59','https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html'],['English Heritage: Easter and the Synod of Whitby','https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/synod-of-whitby/'],['OrthodoxWiki: Paschalion','https://orthodoxwiki.org/Paschalion'],['Ancient Faith: the date is not about Passover','https://blogs.ancientfaith.com/asd/2022/04/17/no-the-paschal-date-difference-is-not-about-passover-and-other-orthodox-urban-legends/'],['Catholic Encyclopedia: the Vatican Observatory','https://www.newadvent.org/cathen/15309a.htm'],['Wikipedia: adoption of the Gregorian calendar','https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'],['Wikipedia: Old Style and New Style dates','https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates'],['Wikipedia: calendar riots in Riga','https://en.wikipedia.org/wiki/Calendar_riots_in_Riga'],['Swissinfo: how the Swiss switched calendars','https://www.swissinfo.ch/eng/culture/calendar-controversy_time-is-money-how-the-swiss-switched-calendars/43048980'],['Robert Poole: Give us our eleven days!','https://insight.cumbria.ac.uk/id/eprint/684/1/Poole_GiveUsOurEleven.pdf'],['American Heritage: our first Olympics','https://www.americanheritage.com/our-first-olympics'],['American Heritage: calendar confusion','https://ftp.americanheritage.com/calendar-confusion'],['Russia Beyond: was Russia late in 1908?','https://www.rbth.com/history/331074-russia-late-for-olympics-1908'],['Aleteia: Saint Teresa’s feast day','https://aleteia.org/2024/10/14/how-st-teresa-of-avilas-feast-day-instantly-jumped-11-days/'],['Edinburgh Napier University: lost days and Old Christmas','https://blogs.napier.ac.uk/library/2024/12/17/lost-days-and-old-christmas/'],['Swissinfo: Urnäsch’s two New Years','https://www.swissinfo.ch/eng/dressing-up/5666808'],['Wikipedia: Revised Julian calendar','https://en.wikipedia.org/wiki/Revised_Julian_calendar'],['National Geographic: Christmas in January','https://www.nationalgeographic.com/history/article/why-celebrate-christmas-january'],['Religion Media Centre: Christmas and Easter dates','https://religionmediacentre.org.uk/?p=30406'],['OrthoChristian: Finland keeps the Gregorian Easter','https://orthochristian.com/157576.html'],['Greek Herald: Catholics in Greece, and Pope Leo’s call','https://greekherald.com.au/community/church/pope-leo-xiv-renews-push-for-common-easter-date/'],['Greek Reporter: the call of 16 December 2026','https://greekreporter.com/2026/12/16/pope-leo-common-easter-orthodox-catholics/']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+
+// ---- the meridian strip and scroll
+const mer=$('mer'),m0=8,m1=26,pos=d=>(d-m0)/(m1-m0);
+mer.insertAdjacentHTML('beforeend',[...Array(17)].map((_,i)=>{const d=9+i;return`<i class="${d==21?'m':''}" style="left:${pos(d)*100}%"></i>`+(d==11||d==21?`<em style="left:${pos(d)*100}%">${d} March</em>`:'')}).join(''));
+const secs=[...document.querySelectorAll('[data-y]')].map(e=>[e,...e.dataset.y.split(',').map(Number)]);
+const strip=(y,g)=>{let t,d;if(y<-45){t='Equinox: adrift';d=17+6*Math.sin(y/23)}else if(g<1){d=10.99+(1582-y)*.0076;d=mix(d,20.7,g*g*(3-2*g));t=`Equinox: ${Math.round(d-(y<300?.3:0))} March`}else{d=20.7;t='Equinox: 20 March'}const r=Math.round(y);$('yY').textContent=r<1?`${Math.max(1,-r)} BC`:r<325?`AD ${r}`:r;$('yE').textContent=t;$('spot').style.transform=`translateX(${pos(d)*mer.clientWidth}px)`};
+const prog=(e,off=66)=>{const b=e.getBoundingClientRect(),s=b.height-(innerHeight-off);return clamp((off-b.top)/s)};
+let q=0;const tick=()=>{q=0;const line=innerHeight*.45;let y=-753;for(const[e,a,b]of secs){const r=e.getBoundingClientRect();if(r.top<line)y=e.id=='pDrift'&&!calm?mix(a,b,clamp(prog(e)*1.12-.04)):mix(a,b,clamp((line-r.top)/r.height))}
+ const go=$('gone').getBoundingClientRect().top<line;if(go&&y<1582)y=1582;strip(y,go?calm?1:clamp((prog($('pOct'))-.56)/.22):0);
+ if(!calm){room(mix(325,1582,clamp(prog($('pDrift'))*1.12-.04)));october(prog($('pOct')));const n=nic.getBoundingClientRect(),p=clamp((innerHeight*.92-n.top)/(innerHeight*.6));$('nl')?.setAttribute('stroke-dashoffset',1-p);$('rays').style.transform=`rotate(${scrollY*.05}deg)`}};
+const ask=()=>{q||=requestAnimationFrame(tick)};addEventListener('scroll',ask,{passive:true});
+const size=()=>{drawNic();buildM();if(calm)october(1);ask()};const ro=new ResizeObserver(size);ro.observe(nic);ro.observe(mz);addEventListener('resize',()=>{calm?october(1):0;ask()});
+if(calm){root.classList.add('still');room(1582);october(1)}else{root.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.yrow,.ar').forEach(e=>{const h=e.parentElement;h.classList.contains('anim');io.observe(e.classList.contains('yrow')?$('yrows'):h)})}
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>{document.querySelector('.menu').open=false});
+document.addEventListener('click',e=>{const m=document.querySelector('.menu');if(m.open&&!m.contains(e.target))m.open=false});
+size();document.fonts?.ready.then(size);
+}
+</script>
+</body>
+</html>
