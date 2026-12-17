@@ -62,8 +62,9 @@ figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);m
 :root.mo .hero .cap .ns{color:#62c4ff}
 :root.mo .hero .cap .os{color:#ff5f4c}
 :root.mo .mm{display:inline}
+:root.mo .ms{display:none}
 #luna{display:none;position:absolute;left:0;top:0;border-radius:50%;background:#eef3ff;box-shadow:0 0 0 1.5px #000}:root.mo #luna{display:block}#orb.fly #luna{will-change:transform}
-@media(max-width:1079px){:root.mo .hero{min-height:max(100svh,1075px)}
+@media(max-width:1079px){:root.mo .hero{min-height:max(100svh,1100px)}
 :root.mo .hero .capw{margin-top:auto;padding-bottom:22px}
 :root.mo .hero .cap{margin:0;max-width:62ch}
 }
@@ -199,7 +200,7 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
     <p>In 1582 Catholic Europe went to bed on a Thursday and woke up on a Friday with ten dates missing in between. This is the story of how two calendars came to be, why Europe took 341 years to agree on one, and why Christians still keep two Easters.</p>
   </div>
   <div id="wheel" role="img" aria-label="A medieval-style calendar wheel around a golden sun with a face. Earth sits under a single pointer. The outer Gregorian ring reads today’s date there, and the inner Julian ring reads a date thirteen days earlier. A long golden ray marks the spring equinox, and small moons show the phases through the year."><div class="rd"></div><div class="whl pre" id="whl"><svg class="full" id="disc" viewBox="0 0 1200 1200"></svg><canvas id="ring"></canvas><svg id="rays" viewBox="300 300 600 600"></svg><svg class="full" id="face" viewBox="0 0 1200 1200"></svg><div class="le"></div></div></div>
-  <div class="in capw"><p class="cap">Earth is in one place, and two scales name the day. The outer one, Gregorian, keeps the spring equinox at <b class="ns" id="qg">20 March</b>. The inner one, Julian, has slipped round by 13 days and calls the same moment <b class="os" id="qj">7 March</b>.<span class="mm"> The moon weaves along Earth’s path. Each dot is a full moon<span id="gm">, and the gold one is the first of spring, the one Easter is meant to follow</span>. The path breaks opposite Earth because twelve moons fall about 11 days short of a year.</span></p></div>
+  <div class="in capw"><p class="cap">Earth is in one place, and two scales name the day. The outer one, Gregorian, keeps the spring equinox at <b class="ns" id="qg">20 March</b>, close to the Church’s fixed 21 March. The inner one, Julian, has slipped round by 13 days and calls the same moment <b class="os" id="qj">7 March</b>.<span class="ms"> The ring of moons breaks opposite Earth because twelve full cycles fall about 11 days short of a year.</span><span class="mm"> The moon weaves along Earth’s path. Each dot is a full moon<span id="gm">, and the gold one is the first of spring, the one Easter is meant to follow</span>. The path breaks opposite Earth because twelve moons fall about 11 days short of a year.</span></p></div>
   <div id="orb" role="img" aria-label="The year drawn as Earth’s orbit around the sun, between two scales of dates. Earth sits at one point. The outer Gregorian scale reads today’s date there, and the inner Julian scale reads a date thirteen days earlier. The moon’s path weaves around the orbit with each full moon marked. The March equinox is marked and reads 20 March on the outer scale and 7 March on the inner one."><canvas id="oc"></canvas><svg id="ol"></svg><div class="co ce"></div><div class="co ct"></div><div id="ea"></div><div id="luna"></div></div>
 </header>
 
@@ -532,7 +533,11 @@ const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed
    const s0=jd(ty,1,1,gr),s1=jd(ty+1,1,1,gr);c.strokeStyle=col;c.beginPath();for(let J=s0;J<s1;J++){const d=un(J,gr)[2];if(d>1)spoke(deg(J-J1),512,512+o*(d%5?9:17))}c.lineWidth=1.8;c.stroke();c.beginPath();for(let m=0;m<12;m++)spoke(st(m),512,o>0?n1:n0);c.lineWidth=4;c.stroke()};
   dates(1,536,592,550,1,'#1f3aa6',['#fff','#dfe6ff']);dates(0,432,488,445,-1,'#b4231a',['#fbe9e4','#f4d3c9']);hoop(592,4);hoop(512,5);hoop(432,4);
   // the moon's phases, four to a month, with today's under the pointer; then the long ray to the equinox
-  const ke=eq-T,f=full(T)-T;for(let i=-28;i<=28;i++){const k=f+i*7.3826;if(Math.abs(k)>len/2-4||Math.abs(k-ke)<3.4||Math.abs(k)<1.6)continue;at(deg(T+k-J1),()=>{const on='#ffe9b0',p=((i%4)+4)%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-388,20);if(p%2){c.fillStyle=on;p==1?dot(0,-388,20,Math.PI/2,Math.PI*1.5):dot(0,-388,20,-Math.PI/2,Math.PI/2)}})}
+  const ke=eq-T,f=full(T)-T;c.save();c.rotate(-rot*R);
+  // each half of the year stops at the cut opposite Earth, so the two ends never overlap
+  for(const sd of[1,-1]){c.save();c.beginPath();c.rect(-600,-600,1200,600);c.rect(sd>0?0:-600,-1,600,601);c.clip();for(let i=-28;i<=28;i++){const k=f+i*7.3826;if(k*sd<0||Math.abs(k)>len/2+4||Math.abs(k-ke)<3.4||Math.abs(k)<1.6)continue;at(deg(k-.5),()=>{const on='#ffe9b0',p=((i%4)+4)%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-388,20);if(p%2){c.fillStyle=on;p==1?dot(0,-388,20,Math.PI/2,Math.PI*1.5):dot(0,-388,20,-Math.PI/2,Math.PI/2)}})}c.restore()}
+  // and fades towards it: gone at 180 degrees, half there at 2.5 either side, solid from 5
+  {const w5=388*Math.sin(5*R),m=c.createLinearGradient(-w5,0,w5,0);m.addColorStop(0,'#0000');m.addColorStop(.5,'#000');m.addColorStop(1,'#0000');c.globalCompositeOperation='destination-out';c.fillStyle=m;c.fillRect(-w5,362,2*w5,53)}c.restore();
   at(deg(eq-J1),()=>{c.fillStyle='#f2c04a';c.beginPath();c.moveTo(-17,-150);c.lineTo(0,-440);c.lineTo(17,-150);c.fill();c.strokeStyle='#8a5408';c.lineWidth=4;c.beginPath();c.moveTo(0,-432);c.lineTo(0,-592);c.stroke();c.fillStyle='#f2c04a';c.strokeStyle='#7a4a08';c.lineWidth=3;c.beginPath();for(let i=0;i<16;i++){const r=i%2?10:24,a=i*Math.PI/8;c.lineTo(r*Math.sin(a),-512-r*Math.cos(a))}c.closePath();c.fill();c.stroke()})};
  const ready=Promise.race([document.fonts?.load('400 44px "Grenze Gotisch"','December')||0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{});
  let rdy=0;wheelFit=()=>{if(rdy&&Math.abs(cv.clientWidth-drawn)>1)draw()};
