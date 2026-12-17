@@ -32,25 +32,26 @@ figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);m
 .hero .in{padding-top:clamp(30px,5.5vw,72px)}
 h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13.5em}
 .hero p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:clamp(16px,2vw,26px);max-width:58ch}
-#wheel{display:block;width:100%;flex:1 1 auto;min-height:clamp(330px,58vw,600px);margin-top:clamp(8px,1.5vw,20px);overflow:visible}.hero .in{position:relative;z-index:1}
-@media(min-width:1080px){#wheel{position:absolute;bottom:0;left:77%;transform:translateX(-50%);height:min(75svh,750px);min-height:0;width:auto;aspect-ratio:12/7}.hero p{max-width:41ch}h1{font-size:clamp(66px,6.5vw,92px)}}
-@media(max-width:1079px){#wheel .ou{display:none}}@media(max-width:600px){#wheel .nu{display:none}#wheel .lb{font-size:31px}#wheel .lc{font-size:21px}}
-#ring{transform-box:view-box;transform-origin:600px 690px}
-#ring.spin{transition:transform 3.2s cubic-bezier(.16,.75,.2,1)}
-#rays{transform-box:view-box;transform-origin:600px 690px}
+#wheel{position:relative;display:block;width:100%;flex:1 1 auto;min-height:clamp(330px,58vw,600px);margin-top:clamp(8px,1.5vw,20px);}.hero .in{position:relative;z-index:1}
+/* The month ring is drawn once into a canvas. Only that bitmap and the sun's rays turn, once, on load; then the whole header is a still picture. */
+.whl{position:absolute;top:0;left:50%;--s:.5px;width:calc(1200*var(--s));height:calc(700*var(--s));margin-left:calc(-600*var(--s))}.whl>*{position:absolute;display:block}.whl>.full{inset:0;width:100%;height:100%;overflow:visible}
+#ring{left:calc(8*var(--s));top:calc(98*var(--s));width:calc(1184*var(--s));height:calc(1184*var(--s))}#rays{left:calc(368*var(--s));top:calc(458*var(--s));width:calc(464*var(--s));height:calc(464*var(--s))}
+.pre #ring,.pre #rays,.turn #ring,.turn #rays{will-change:transform,opacity}.pre #ring{transform:rotate(-70deg);opacity:0}.pre #rays{transform:rotate(45deg)}.turn #ring{transition:transform 2.4s cubic-bezier(.16,.75,.2,1),opacity .6s}.turn #rays{transition:transform 2.4s cubic-bezier(.16,.75,.2,1)}
+@media(min-width:1080px){#wheel{position:absolute;bottom:0;left:77%;transform:translateX(-50%);height:min(75svh,750px);min-height:0;width:calc(min(75svh,750px)*12/7)}.hero p{max-width:41ch}h1{font-size:clamp(66px,6.5vw,92px)}}
+@media(max-width:1079px){#wheel .ou{display:none}}@media(max-width:600px){#wheel .lb{font-size:31px}#wheel .lc{font-size:21px}}
 </style>
 <header class="hero" id="top">
   <div class="in">
     <h1>The day after the 4th of October was the 15th</h1>
     <p>In 1582 Catholic Europe went to bed on a Thursday and woke up on a Friday with ten dates missing in between. This is the story of how two calendars came to be, why Europe took 341 years to agree on one, and why Christians still keep two Easters.</p>
   </div>
-  <svg id="wheel" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A medieval-style calendar wheel. Two pointers mark today's date in the Gregorian and Julian calendars, thirteen days apart."></svg>
+  <div id="wheel" role="img" aria-label="A medieval-style calendar wheel. Two pointers mark today's date in the Gregorian and Julian calendars, thirteen days apart."><div class="whl pre" id="whl"><svg class="full" id="disc" viewBox="0 0 1200 700"></svg><canvas id="ring"></canvas><svg id="rays" viewBox="368 458 464 464"></svg><svg class="full" id="face" viewBox="0 0 1200 700"></svg></div></div>
 </header>
 
 <style>
 .strip{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .strip .in{display:flex;align-items:center;gap:clamp(12px,2.5vw,32px);height:66px}
-.yr{flex:0 0 auto;width:clamp(116px,17vw,178px);line-height:1.15}.yr b{display:block;font:400 27px/1 "Grenze Gotisch",Georgia,serif}
+.yr{flex:0 0 auto;width:clamp(116px,17vw,178px);line-height:1.15;height:48px;contain:strict}.yr b{display:block;font:400 27px/1 "Grenze Gotisch",Georgia,serif}
 .yr span{font:15px/1.2 "Alegreya Sans",sans-serif;color:var(--soft);white-space:nowrap}
 .mer{flex:1;position:relative;height:44px}
 .mer::before{content:"";position:absolute;inset:15px 0 auto;height:3px;background:linear-gradient(#c99632,#e9bd55)}
@@ -124,8 +125,8 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 .rosy{background:var(--rose)}
 .pin{height:260vh;position:relative}.pin>div{position:sticky;top:66px;height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .still .pin{height:auto}.still .pin>div{position:static;height:auto}
-#room{display:block;width:100%;height:clamp(300px,62svh,640px)}#room text{font-family:"Alegreya Sans",sans-serif}
-@media(max-width:600px){#room{height:96vw}}
+.room{position:relative;height:clamp(300px,62svh,640px);overflow:hidden}.room svg{position:absolute;inset:0;display:block;width:100%;height:100%}#light,#pool{will-change:transform}.room text{font-family:"Alegreya Sans",sans-serif}
+@media(max-width:600px){.room{height:96vw}}
 .read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:18px}.read b{font:350 clamp(46px,8vw,92px)/.95 "Grenze Gotisch",serif;min-width:2.6em}.read span{font-size:clamp(19px,2.2vw,25px);line-height:1.3}
 </style>
 <section class="rosy" id="drift">
@@ -138,8 +139,8 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
   </div></div>
   <div class="pin" data-y="325,1582" id="pDrift"><div>
     <div class="in"><div class="read"><b id="dY">1582</b><span id="dT">On 21 March the noon sun lands ten days past the equinox mark.</span></div></div>
-    <svg id="room" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A tower room in the Vatican. A beam of noon sunlight falls from a hole in the wall onto a brass line in the floor, missing the equinox mark by more each century.">
-      <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#e2a291"/><stop offset="1" stop-color="#f4cdbf"/></linearGradient><linearGradient id="bw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8604c"/><stop offset="1" stop-color="#de8a74"/></linearGradient><linearGradient id="bm" x1="0" x2=".6" y1="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".45"/></linearGradient></defs>
+    <div class="room"><svg id="room" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A tower room in the Vatican. A beam of noon sunlight falls from a hole in the wall onto a brass line in the floor, missing the equinox mark by more each century.">
+      <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#e2a291"/><stop offset="1" stop-color="#f4cdbf"/></linearGradient><linearGradient id="bw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c8604c"/><stop offset="1" stop-color="#de8a74"/></linearGradient></defs>
       <rect width="1000" height="402" fill="url(#bw)"/>
       <g fill="#b44b39"><path d="M372 402V214a58 58 0 0 1 116 0v188z"/><path d="M540 402V214a58 58 0 0 1 116 0v188z"/><path d="M708 402V214a58 58 0 0 1 116 0v188z"/><path d="M876 402V214a58 58 0 0 1 116 0v188z"/></g>
       <g fill="#8fa3e6"><path d="M384 402V216a46 46 0 0 1 92 0v186z"/><path d="M552 402V216a46 46 0 0 1 92 0v186z"/><path d="M720 402V216a46 46 0 0 1 92 0v186z"/><path d="M888 402V216a46 46 0 0 1 92 0v186z"/></g>
@@ -156,11 +157,11 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
       <g id="men"><ellipse cx="724" cy="436" rx="42" ry="8" fill="#b5654f"/><ellipse cx="782" cy="440" rx="46" ry="8" fill="#b5654f"/>
         <path d="M704 436c0-60 4-98 20-104 18 6 24 44 24 104z" fill="#fff"/><path d="M704 436c-4-62 0-100 20-106-6 34-8 70-8 106zM748 436c4-62-2-98-24-106 8 34 12 72 12 106z" fill="#23202b"/><path d="M712 352c-18 16-32 32-46 42l5 7c20-8 38-20 54-34z" fill="#23202b"/><circle cx="666" cy="398" r="5.500" fill="#eab692"/><circle cx="724" cy="318" r="14.500" fill="#eab692"/><path d="M709.500 316a14.500 14.500 0 0 1 29 0q-5-5-8-5h-13q-4 0-8 5z" fill="#4a2c1b"/><ellipse cx="724" cy="305.500" rx="7" ry="2.600" fill="#eab692"/><path d="M715 323q9 14 18 0-1 14-9 15-8-1-9-15z" fill="#4a2c1b"/>
         <path d="M756 440c-2-66 6-106 26-112 20 6 30 46 28 112z" fill="#fff"/><path d="M782 440c10-40 12-80 4-110 18 10 26 50 24 110z" fill="#e4dfe6"/><path d="M758 374c0-28 10-44 24-46 14 2 26 18 27 46q-26 12-51 0z" fill="#c9382b"/><path d="M782 328c14 2 26 18 27 46q-9 4-17 5 4-30-10-51z" fill="#a02419"/><circle cx="782" cy="312" r="15" fill="#f0c3a2"/><path d="M782 384v24M775 391h14" stroke="#f2c04a" stroke-width="4"/><path d="M767 311q2-19 15-19t15 19q-15-7-30 0z" fill="#c9382b"/><path d="M768 315q2 30 14 33 12-3 14-33-4 9-14 9t-14-9z" fill="#fff"/></g>
-      <polygon id="beam" fill="url(#bm)"/>
       <ellipse cx="264" cy="227" rx="7" ry="15" fill="#fff8df"/>
-      <ellipse id="sp" cy="470" rx="38" ry="14" fill="#ffd866" stroke="#fff7d6" stroke-width="3"/>
-      <text id="spT" y="444" font-size="21" font-weight="700" text-anchor="middle" fill="#4a160f">21 March</text>
-    </svg>
+    </svg><svg id="light" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="bm" x1="0" x2=".6" y1="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".45"/></linearGradient></defs><polygon points="264,221 264,233 602,470 678,470" fill="url(#bm)"/></svg><svg id="pool" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <ellipse cx="640" cy="470" rx="38" ry="14" fill="#ffd866" stroke="#fff7d6" stroke-width="3"/>
+      <text x="640" y="444" font-size="21" font-weight="700" text-anchor="middle" fill="#4a160f">21 March</text>
+    </svg></div>
     <div class="in"><figcaption style="padding-top:14px">The friar is Ignazio Danti, who laid this brass line in the Vatican’s Tower of the Winds so that the sun itself could show Pope Gregory XIII the error. Not to scale.</figcaption></div>
   </div></div>
 </section>
@@ -168,7 +169,7 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 <style>
 #oct{position:relative;margin-inline:auto;width:min(100%,820px)}
 #oct div{position:absolute;left:0;top:0;display:grid;place-items:center;font:350 clamp(28px,6.4vw,60px)/1 "Grenze Gotisch",serif;border:1px solid var(--line);background:var(--bg)}
-#oct div.o{color:var(--red)}#oct div.n{color:#fff;background:var(--blueF);border-color:var(--bg)}#oct div.g{color:var(--red);will-change:transform}
+#oct div.o{color:var(--red)}#oct div.n{color:#fff;background:var(--blueF);border-color:var(--bg)}#oct div.g{color:var(--red)}#oct.live div.g,#oct.live div.n{will-change:transform}
 .dow{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,820px);margin:0 auto 8px;font:500 15px/1 "Alegreya Sans",sans-serif;color:var(--soft);text-align:center}
 .octh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;width:min(100%,820px);margin:0 auto 18px;gap:4px 20px}.octh span{font-size:19px;color:var(--soft)}
 .cent{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.8vw,10px);margin-top:10px}
@@ -329,27 +330,33 @@ const ray=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f2c04a"/>`+[...A
 // ---- hero wheel
 const now=new Date(),T=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),1),ty=un(T,1)[0],J1=jd(ty,1,1,1),len=jd(ty+1,1,1,1)-J1,CX=600,CY=690;
 const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed(1),(CY+r*Math.sin(a)).toFixed(1)]};
-const sector=(r0,r1,a,b)=>{const[x,y]=P(r1,a),[u,v]=P(r1,b),[s,t]=P(r0,b),[q,w]=P(r0,a);return`M${x} ${y}A${r1} ${r1} 0 0 1 ${u} ${v}L${s} ${t}A${r0} ${r0} 0 0 0 ${q} ${w}z`};
 {
- let h='',tick='',big='',nums='',defs='';const deg=d=>d/len*360;
- for(let i=0;i<len;i++){const[,m,d]=un(J1+i,1),a=deg(i+.5),f=d==1;const[x,y]=P(588,deg(i)),[u,v]=P(f?552:d%5==0?572:579,deg(i));if(f)big+=`M${x} ${y}L${u} ${v}`;else tick+=`M${x} ${y}L${u} ${v}`;if(d%5==0&&d<30){const[p,q]=P(562,a);nums+=`<text x="${p}" y="${q}" transform="rotate(${a.toFixed(2)} ${p} ${q})" text-anchor="middle" dy="5" font-size="14">${d}</text>`}}
- MON.forEach((n,i)=>{const a=deg(jd(ty,i+1,1,1)-J1),b=deg((i<11?jd(ty,i+2,1,1):J1+len)-J1);const[x,y]=P(498,a),[u,v]=P(498,b);defs+=`<path id="m${i}" d="M${x} ${y}A498 498 0 0 1 ${u} ${v}"/>`;h+=`<path d="${sector(478,548,a,b)}" fill="${i%2?'#fff':'#f6dcd4'}"/><text font-family="Grenze Gotisch,serif" font-size="44" fill="${i%2?'#1f3aa6':'#b4231a'}" text-anchor="middle"><textPath href="#m${i}" startOffset="50%">${n}</textPath></text>`});
- let st='',sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;for(let i=0;i<190;i++){const r=mix(205,462,Math.sqrt(rnd())),[x,y]=P(r,rnd()*360);st+=`<circle cx="${x}" cy="${y}" r="${(.8+rnd()*2).toFixed(1)}"/>`}
+ const deg=d=>d/len*360,g=deg(13)/2,rot=g-deg(T-J1+.5);let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const stars=[...Array(190)].map(()=>[mix(205,462,Math.sqrt(rnd())),rnd()*2*Math.PI,.8+rnd()*2]);
  let out='';for(let i=0;i<150;i++){const x=mix(-1000,1500,rnd()),y=mix(-320,700,rnd());if(Math.hypot(x-CX,y-CY)>640&&!(x<330&&y<290)&&!(Math.abs(x-CX)<330&&y<90&&y>-20))out+=`<circle cx="${x.toFixed()}" cy="${y.toFixed()}" r="${(1+rnd()*1.8).toFixed(1)}"/>`}
- let mo='';const f0=full(J1);for(let i=0;i<50;i++){const d=f0-J1+i*7.383;if(i*7.383>len-5)break;const[x,y]=P(418,deg(d));mo+=`<g transform="rotate(${deg(d).toFixed(1)} ${x} ${y})">${moon(+x,+y,17,.5+i*.25,'#ffe9b0','#2f4fc0')}</g>`}
  let wv='';for(let i=0;i<24;i++){const a=i*15,o=i%2;const[x,y]=P(150,a-5),[u,v]=P(o?206:232,a),[s,t]=P(150,a+5);wv+=o?`M${x} ${y}L${u} ${v}L${s} ${t}z`:`M${x} ${y}Q${P(196,a-7).join(' ')} ${u} ${v}Q${P(188,a+2).join(' ')} ${s} ${t}z`}
- const g=deg(13)/2,ptr=(a,c)=>{const[x,y]=P(592,a),[u,v]=P(622,a-1),[s,t]=P(622,a+1);return`<path d="M${x} ${y}L${u} ${v}L${s} ${t}z" fill="${c}"/><path d="M${x} ${y}L${P(478,a).join(' ')}" stroke="${c}" stroke-width="4"/>`};
- const G=dm(T),Jn=dm(T,0),yj=un(T,0)[0],wd=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][T%7];
- $('wheel').innerHTML=`<defs>${defs}</defs><g class="ou" fill="#7f97f2">${out}</g><circle cx="${CX}" cy="${CY}" r="592" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="470" fill="#122676"/><circle cx="${CX}" cy="${CY}" r="352" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="262" fill="#1d3cab"/>
- <g id="ring"><g fill="#ffe9b0">${st}</g>${h}<path d="${tick}" stroke="#c3cfff" stroke-width="1.500"/><path d="${big}" stroke="#f2c04a" stroke-width="4"/><g class="nu" fill="#fff" font-family="Alegreya Sans,sans-serif">${nums}</g>${mo}</g>
- <circle cx="${CX}" cy="${CY}" r="592" fill="none" stroke="#f2c04a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="470" fill="none" stroke="#f2c04a" stroke-width="5"/>
- <g id="rays"><path d="${wv}" fill="#f2c04a"/></g><circle cx="${CX}" cy="${CY}" r="146" fill="#ffd870" stroke="#c98d1d" stroke-width="4"/>
+ const ptr=(a,c)=>{const[x,y]=P(592,a),[u,v]=P(622,a-1),[s,t]=P(622,a+1);return`<path d="M${x} ${y}L${u} ${v}L${s} ${t}z" fill="${c}"/><path d="M${x} ${y}L${P(478,a).join(' ')}" stroke="${c}" stroke-width="4"/>`};
+ $('disc').innerHTML=`<g class="ou" fill="#7f97f2">${out}</g><circle cx="${CX}" cy="${CY}" r="592" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="470" fill="#122676"/><circle cx="${CX}" cy="${CY}" r="352" fill="#16308f"/><circle cx="${CX}" cy="${CY}" r="262" fill="#1d3cab"/>`;
+ $('rays').innerHTML=`<path d="${wv}" fill="#f2c04a"/>`;
+ $('face').innerHTML=`<circle cx="${CX}" cy="${CY}" r="592" fill="none" stroke="#f2c04a" stroke-width="3"/><circle cx="${CX}" cy="${CY}" r="470" fill="none" stroke="#f2c04a" stroke-width="5"/><circle cx="${CX}" cy="${CY}" r="146" fill="#ffd870" stroke="#c98d1d" stroke-width="4"/>
  <g fill="none" stroke="#8a4f0c" stroke-width="4.500" stroke-linecap="round"><path d="M532 640q20-17 44-5M668 640q-20-17-44-5M535 662q19-15 40 0M665 662q-19-15-40 0M588 640q4 30-6 50M540 676q15 7 30 0M660 676q-15 7-30 0"/></g><g fill="#5b2f07"><circle cx="556" cy="664" r="7"/><circle cx="645" cy="664" r="7"/></g>
  ${ptr(g,'#fff')}${ptr(-g,'#ff8f7f')}
- <g class="lb" font-family="Grenze Gotisch,serif" font-size="43"><text x="${+P(622,g)[0]+20}" y="52" fill="#fff">${G}</text><text x="${P(622,-g)[0]-20}" y="52" fill="#ffb0a4" text-anchor="end">${Jn}</text></g>
- <g class="lc" font-family="Alegreya Sans,sans-serif" font-size="22"><text x="${+P(622,g)[0]+21}" y="22" fill="#d5deff" style="transform:translateY(-8px)">Today, Gregorian</text><text x="${P(622,-g)[0]-21}" y="14" fill="#ffd0c8" text-anchor="end">Today, Julian</text></g>`;
- const rot=g-deg(T-J1+.5),R=$('ring');R.style.transform=`rotate(${calm?rot:rot-150}deg)`;
- if(!calm)requestAnimationFrame(()=>requestAnimationFrame(()=>{R.classList.add('spin');R.style.transform=`rotate(${rot}deg)`}));
+ <g class="lb" font-family="Grenze Gotisch,serif" font-size="43"><text x="${+P(622,g)[0]+20}" y="52" fill="#fff">${dm(T)}</text><text x="${P(622,-g)[0]-20}" y="52" fill="#ffb0a4" text-anchor="end">${dm(T,0)}</text></g>
+ <g class="lc" font-family="Alegreya Sans,sans-serif" font-size="22"><text x="${+P(622,g)[0]+21}" y="14" fill="#d5deff">Today, Gregorian</text><text x="${P(622,-g)[0]-21}" y="14" fill="#ffd0c8" text-anchor="end">Today, Julian</text></g>`;
+ // the ring, drawn already turned to today, so at rest the bitmap sits square on the pixels
+ const cv=$('ring'),R=Math.PI/180,w=$('whl'),wh=$('wheel');let drawn=0;
+ const fit=()=>w.style.setProperty('--s',Math.max(wh.clientWidth/1200,wh.clientHeight/700)+'px');fit();
+ const draw=()=>{const cw=cv.clientWidth,px=Math.round(Math.min(cw*(devicePixelRatio||1),innerWidth<1080?2000:2600));if(!px)return;drawn=cw;cv.width=cv.height=px;const c=cv.getContext('2d'),k=px/1184,tau=2*Math.PI;c.setTransform(k,0,0,k,px/2,px/2);c.rotate(rot*R);
+  const at=(a,f)=>{c.save();c.rotate(a*R);f();c.restore()},dot=(x,y,r,a=0,b=tau)=>{c.beginPath();c.arc(x,y,r,a,b);c.fill()};
+  c.fillStyle='#ffe9b0';for(const[r,a,q]of stars)dot(r*Math.cos(a),r*Math.sin(a),q);
+  c.textAlign='center';c.font='400 44px "Grenze Gotisch",Georgia,serif';
+  MON.forEach((n,i)=>{const a=deg(jd(ty,i+1,1,1)-J1),b=deg((i<11?jd(ty,i+2,1,1):J1+len)-J1);c.fillStyle=i%2?'#fff':'#f6dcd4';c.beginPath();c.arc(0,0,548,(a-90)*R,(b-90)*R);c.arc(0,0,478,(b-90)*R,(a-90)*R,true);c.fill();c.fillStyle=i%2?'#1f3aa6':'#b4231a';const W=c.measureText(n).width;[...n].forEach((ch,j)=>{const x=c.measureText(n.slice(0,j+1)).width-c.measureText(ch).width/2-W/2;at((a+b)/2+x/498/R,()=>c.fillText(ch,0,-498))})});
+  const tick=(big,col,wd)=>{c.beginPath();for(let i=0;i<len;i++){const d=un(J1+i,1)[2];if((d==1)!=big)continue;const a=(deg(i)-90)*R,r=big?552:d%5?579:572;c.moveTo(588*Math.cos(a),588*Math.sin(a));c.lineTo(r*Math.cos(a),r*Math.sin(a))}c.strokeStyle=col;c.lineWidth=wd;c.stroke()};tick(false,'#c3cfff',1.5);tick(true,'#f2c04a',4);
+  if(innerWidth>600){c.fillStyle='#fff';c.font='400 14px "Alegreya Sans",sans-serif';for(let i=0;i<len;i++){const d=un(J1+i,1)[2];if(d%5==0&&d<30)at(deg(i+.5),()=>c.fillText(d,0,-557))}}
+  const f0=full(J1)-J1;for(let i=0;i*7.383<=len-5;i++)at(deg(f0+i*7.383),()=>{const on='#ffe9b0',p=i%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-418,17);if(p%2){c.fillStyle=on;p==1?dot(0,-418,17,Math.PI/2,Math.PI*1.5):dot(0,-418,17,-Math.PI/2,Math.PI/2)}})};
+ const ready=Promise.race([Promise.all([document.fonts?.load('400 44px "Grenze Gotisch"','December'),document.fonts?.load('400 14px "Alegreya Sans"','15')]).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+ ready.then(()=>{draw();if(calm){w.classList.remove('pre');return}requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('turn');w.classList.remove('pre');setTimeout(()=>w.classList.remove('turn'),2600)}))});
+ document.fonts?.ready.then(()=>{if(drawn)draw()});const rw=new ResizeObserver(()=>{fit();if(drawn&&Math.abs(cv.clientWidth-drawn)>1)draw()});rw.observe(wh);
 }
 
 // ---- year bars
@@ -363,14 +370,19 @@ const nic=$('nic'),drawNic=()=>{const W=nic.clientWidth,s=W<620,H=s?236:250;if(!
  h+=`<g transform="translate(${X(1)} ${y+62})">${ray(0,0,11)}</g>`+L(0,'21 March','equinox, by decree','start')+`<text x="${X(pm-a)}" y="${s?22:26}" text-anchor="middle" font-size="${s?16:18}" font-weight="700">13 April</text><text x="${X(pm-a)}" y="${s?42:46}" text-anchor="middle" font-size="${s?15:16}" style="fill:#cfd8ff">full moon</text><g id="ne" transform="translate(${X(E-a)} ${y+62}) scale(1.25)">${egg('#e0442f')}</g>`+L(31,'18 April','next Sunday: Easter','end')+`<text x="${X(8)}" y="${y+(s?146:100)}" font-size="15" style="fill:#cfd8ff" text-anchor="${s?'middle':'middle'}">${s?'':'Tall marks are Sundays'}</text>`;nic.innerHTML=h};
 
 // ---- drift room
+const rL=$('light'),rP=$('pool');let rS=1;
+const sizeR=()=>{const w=rL.clientWidth||rL.parentNode.clientWidth,h=rL.parentNode.clientHeight;rS=Math.max(w/1000,h/560);rL.style.transformOrigin=`50% ${h-333*rS}px`};
 $('tk').innerHTML=[...Array(21)].map((_,i)=>`<path d="M${640-18*(i-5)} ${i%5?463:457}V${i%5?477:483}"/>`).join('');
 $('frz').innerHTML=[...Array(22)].map((_,i)=>`<path d="M${268+i*36} 110q16-34 32 0z" opacity=".75"/>`).join('');
 {let t='';for(let i=0;i<9;i++)t+=`<path d="M${268+i*95} 402L${120+i*128} 560"/>`;for(const y of[434,512])t+=`<path d="M${268-(y-402)*148/158} ${y}H1000"/>`;$('tiles').innerHTML=t}
-const room=y=>{const d=(y-325)*.00765,x=640-18*d,k=Math.round(d);$('sp').setAttribute('cx',x);$('spT').setAttribute('x',x);$('beam').setAttribute('points',`264,214 264,240 ${x-38},470 ${x+38},470`);$('dY').textContent=Math.round(y);$('dT').textContent=k<1?'On 21 March the noon sun lands on the equinox mark.':`On 21 March the noon sun lands ${['','one day','two days','three days','four days','five days','six days','seven days','eight days','nine days','ten days'][k]} past the equinox mark.`};
+const room=y=>{const d=(y-325)*.00765,k=Math.round(d);rP.style.transform=`translateX(${(-18*d*rS).toFixed(2)}px)`;rL.style.transform=`skewX(${(-Math.atan(18*d/243)).toFixed(4)}rad)`;say('dY',Math.round(y)+'');say('dT',k<1?'On 21 March the noon sun lands on the equinox mark.':`On 21 March the noon sun lands ${['','one day','two days','three days','four days','five days','six days','seven days','eight days','nine days','ten days'][k]} past the equinox mark.`)};
 
 // ---- October
-const oct=$('oct');oct.innerHTML=[...Array(31)].map((_,i)=>`<div class="${i<4?'o':i<14?'g':'n'}">${i+1}</div>`).join('');const cells=[...oct.children];let op=1;
-const october=p=>{op=p;const W=oct.clientWidth/7,H=Math.min(W*.86,(innerHeight-250)/5);oct.style.height=H*(calm?3:5)+'px';cells.forEach((e,i)=>{e.style.width=W+'px';e.style.height=H+'px';const c=i%7,r=i/7|0;if(i<4)e.style.transform=`translate(${c*W}px,${r*H}px)`;else if(i<14){const t=clamp((p-.1-(i-4)*.028)/.3),q=t*t;e.style.transform=`translate(${c*W+Math.sin(i*2.3)*70*q}px,${r*H+innerHeight*q*1.05}px) rotate(${Math.sin(i*5)*70*q}deg)`;e.style.visibility=t>=1?'hidden':'visible';e.style.zIndex=t>0?2:0}else{const t=clamp((p-.56-(i-14)*.008)/.22),s=t*t*(3-2*t),n=i-10;let x=mix(c,n%7,s),y=mix(r,n/7|0,s);e.style.transform=`translate(${x*W}px,${y*H}px)`;e.style.zIndex=1}});$('octT').textContent=p<.12?'31 days, so far':p<.5?`${31-cells.slice(4,14).filter((_,i)=>p>.1+i*.028+.06).length} days and falling`:'21 days long'};
+const said={},say=(i,t)=>{if(said[i]!==t){said[i]=t;$(i).textContent=t}};
+const oct=$('oct');oct.innerHTML=[...Array(31)].map((_,i)=>`<div class="${i<4?'o':i<14?'g':'n'}">${i+1}</div>`).join('');const cells=[...oct.children];
+let oW=0,oH=0,oV=0;
+const sizeO=()=>{const W=oct.clientWidth/7;oV=root.clientHeight;oH=Math.min(W*.86,(oV-250)/5);oW=W;oct.style.height=oH*(calm?3:5)+'px';for(const e of cells){e.style.width=W+'px';e.style.height=oH+'px'}for(let i=0;i<4;i++)cells[i].style.transform=`translate(${i*W}px,0)`};
+const october=p=>{let left=31;for(let i=4;i<31;i++){const c=i%7,r=i/7|0,st=cells[i].style;if(i<14){const t=clamp((p-.1-(i-4)*.028)/.3),q=t*t;if(p>.16+(i-4)*.028)left--;if(t>=1){st.visibility='hidden';continue}st.visibility='';st.zIndex=t>0?2:0;st.transform=`translate(${(c*oW+Math.sin(i*2.3)*70*q).toFixed(1)}px,${(r*oH+oV*q*1.05).toFixed(1)}px) rotate(${(Math.sin(i*5)*70*q).toFixed(1)}deg)`}else{const t=clamp((p-.56-(i-14)*.008)/.22),s=t*t*(3-2*t),n=i-10;st.zIndex=1;st.transform=`translate(${(mix(c,n%7,s)*oW).toFixed(1)}px,${(mix(r,n/7|0,s)*oH).toFixed(1)}px)`}}say('octT',p<.12?'31 days, so far':left>21?`${left} days and falling`:'21 days long')};
 for(const[id,f]of[['cj',()=>1],['cg',y=>y%400==0]])$(id).innerHTML=[...Array(9)].map((_,i)=>{const y=1600+i*100;return`<span class="${f(y)?'l':''}">${y}</span>`}).join('');
 
 // ---- adoption
@@ -420,17 +432,26 @@ $('src').innerHTML=[['University of Chicago: the Roman calendar','https://penelo
 const mer=$('mer'),m0=8,m1=26,pos=d=>(d-m0)/(m1-m0);
 mer.insertAdjacentHTML('beforeend',[...Array(17)].map((_,i)=>{const d=9+i;return`<i class="${d==21?'m':''}" style="left:${pos(d)*100}%"></i>`+(d==11||d==21?`<em style="left:${pos(d)*100}%">${d} March</em>`:'')}).join(''));
 const secs=[...document.querySelectorAll('[data-y]')].map(e=>[e,...e.dataset.y.split(',').map(Number)]);
-const strip=(y,g)=>{let t,d;if(y<-45){t='Equinox: adrift';d=17+6*Math.sin(y/23)}else if(g<1){d=10.99+(1582-y)*.0076;d=mix(d,20.7,g*g*(3-2*g));t=`Equinox: ${Math.round(d-(y<300?.3:0))} March`}else{d=20.7;t='Equinox: 20 March'}const r=Math.round(y);$('yY').textContent=r<1?`${Math.max(1,-r)} BC`:r<325?`AD ${r}`:r;$('yE').textContent=t;$('spot').style.transform=`translateX(${pos(d)*mer.clientWidth}px)`};
-const prog=(e,off=66)=>{const b=e.getBoundingClientRect(),s=b.height-(innerHeight-off);return clamp((off-b.top)/s)};
-let q=0;const tick=()=>{q=0;const line=innerHeight*.45;let y=-753;for(const[e,a,b]of secs){const r=e.getBoundingClientRect();if(r.top<line)y=e.id=='pDrift'&&!calm?mix(a,b,clamp(prog(e)*1.12-.04)):mix(a,b,clamp((line-r.top)/r.height))}
- const go=$('gone').getBoundingClientRect().top<line;if(go&&y<1582)y=1582;strip(y,go?calm?1:clamp((prog($('pOct'))-.56)/.22):0);
- if(!calm){room(mix(325,1582,clamp(prog($('pDrift'))*1.12-.04)));october(prog($('pOct')));const n=nic.getBoundingClientRect(),p=clamp((innerHeight*.92-n.top)/(innerHeight*.6));$('nl')?.setAttribute('stroke-dashoffset',1-p);$('rays').style.transform=`rotate(${scrollY*.05}deg)`}};
-const ask=()=>{q||=requestAnimationFrame(tick)};addEventListener('scroll',ask,{passive:true});
-const size=()=>{drawNic();buildM();if(calm)october(1);ask()};const ro=new ResizeObserver(size);ro.observe(nic);ro.observe(mz);addEventListener('resize',()=>{calm?october(1):0;ask()});
-if(calm){root.classList.add('still');room(1582);october(1)}else{root.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.yrow,.ar').forEach(e=>{const h=e.parentElement;h.classList.contains('anim');io.observe(e.classList.contains('yrow')?$('yrows'):h)})}
+let mW=0,sX;const spot=$('spot');
+const strip=(y,g)=>{let t,d;if(y<-45){t='Equinox: adrift';d=17+6*Math.sin(y/23)}else if(g<1){d=10.99+(1582-y)*.0076;d=mix(d,20.7,g*g*(3-2*g));t=`Equinox: ${Math.round(d-(y<300?.3:0))} March`}else{d=20.7;t='Equinox: 20 March'}const r=Math.round(y);say('yY',r<1?`${Math.max(1,-r)} BC`:r<325?`AD ${r}`:r+'');say('yE',t);const sx=(pos(d)*mW).toFixed(1);if(sx!==sX)spot.style.transform=`translateX(${sX=sx}px)`};
+// Positions are measured when the layout changes, never while scrolling, and a scene is only redrawn while it can be seen.
+const box={};let vh=innerHeight,pend=0,lastN=-1;
+const measure=()=>{vh=innerHeight;const y=scrollY,f=(k,e)=>{const r=e.getBoundingClientRect();box[k]=[r.top+y,r.height,e.firstElementChild?.offsetHeight||0]};secs.forEach((a,i)=>f(i,a[0]));for(const k of['pDrift','pOct','gone','nic'])f(k,$(k));mW=mer.clientWidth};
+const prog=k=>{const[t,h,c]=box[k];return clamp((scrollY+66-t)/Math.max(1,h-c))},seen=k=>scrollY+vh>box[k][0]-200&&scrollY<box[k][0]+box[k][1]+200;
+let wasD=2,wasO=2;const drift=()=>mix(325,1582,clamp(prog('pDrift')*1.12-.04));
+const tick=()=>{pend=0;const line=scrollY+vh*.45;let y=-753;secs.forEach(([e,a,b],i)=>{const[t,h]=box[i];if(t<line)y=e.id=='pDrift'&&!calm?drift():mix(a,b,clamp((line-t)/h))});
+ const go=box.gone[0]<line;if(go&&y<1582)y=1582;strip(y,go?calm?1:clamp((prog('pOct')-.56)/.22):0);if(calm)return;
+ const p=prog('pDrift');if(p!==wasD&&(seen('pDrift')||wasD==2)){wasD=p;room(drift())}
+ const q=prog('pOct'),on=seen('pOct');if(on!==oct.classList.contains('live'))oct.classList.toggle('live',on);if(q!==wasO&&(on||wasO==2||q==0||q==1)){wasO=q;october(q)}
+ if(seen('nic')){const n=+(1-clamp((scrollY+vh*.92-box.nic[0])/(vh*.6))).toFixed(3);if(n!==lastN){lastN=n;$('nl')?.setAttribute('stroke-dashoffset',n)}}};
+const ask=()=>{pend||=requestAnimationFrame(tick)};addEventListener('scroll',ask,{passive:true});
+const redo=()=>{measure();wasD=wasO=2;lastN=-1;ask()};
+const size=()=>{drawNic();buildM();sizeO();sizeR();if(calm)october(1);redo()};
+let wide=0;const ro=new ResizeObserver(()=>{if(root.clientWidth!==wide){wide=root.clientWidth;size()}else redo()});ro.observe(document.body);addEventListener('resize',()=>{vh=innerHeight;ask()});
+if(calm){root.classList.add('still');sizeO();sizeR();room(1582);october(1)}else{root.classList.add('anim');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.yrow,.ar').forEach(e=>{const h=e.parentElement;h.classList.contains('anim');io.observe(e.classList.contains('yrow')?$('yrows'):h)})}
 document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>{document.querySelector('.menu').open=false});
 document.addEventListener('click',e=>{const m=document.querySelector('.menu');if(m.open&&!m.contains(e.target))m.open=false});
-size();document.fonts?.ready.then(size);
+size();document.fonts?.ready.then(()=>{drawNic();buildM();redo()});
 }
 </script>
 </body>
