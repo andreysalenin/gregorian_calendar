@@ -3,26 +3,164 @@
 <head>
 <meta charset="utf-8">
 <title>The ten missing days</title>
-<meta name="claude:search" content="An illustrated scrolling history of the Julian and Gregorian calendars: Rome, Caesar, the Council of Nicaea, the 1582 reform, who refused it, and why Catholic and Orthodox Easter differ. Scroll to watch the equinox drift and ten days fall out of October 1582, and pick any year from 1700 to 2999 to see both Easters worked out. Deep blue, vermilion and gold, like a medieval calendar page. Also: calendar explainer, Easter date calculator, scrollytelling essay.">
+<meta name="claude:search" content="An illustrated scrolling history of the Julian and Gregorian calendars, in two looks you can switch at the top: Rome, Caesar, the Council of Nicaea, the 1582 reform, who refused it, and why Catholic and Orthodox Easter differ. Scroll to watch the equinox drift and ten days fall out of October 1582, and pick any year from 1700 to 2999 to see both Easters worked out. One look is a medieval calendar page, the other a modern wall calendar. Also: calendar explainer, Easter date calculator, scrollytelling essay.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const h=location.hash.slice(1),l=h=='modern'||h=='manuscript'?h:localStorage.getItem('look');if(l=='modern')document.documentElement.classList.add('mo')}catch{}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,400..700;1,400..700&family=Grenze+Gotisch:wght@300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:ital,wght@0,400..700;1,400..700&family=Archivo:wght@400..800&family=Grenze+Gotisch:wght@300..600&display=swap">
 <style>
 /* Medieval calendars were written in alternating red and blue. Here red is always Julian (Old Style), blue is always Gregorian (New Style), gold is the sun. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1330);--ink:light-dark(#1a1c2e,#eceffb);--soft:light-dark(#53566e,#b1b7d6);--line:light-dark(#d5d8e8,#2d3560);--red:light-dark(#b4231a,#ff8b7c);--blue:light-dark(#1f3aa6,#9fb3ff);--rose:light-dark(#f7dbd3,#2c1a2c);--leaf:light-dark(#fff,#171c3f);--redF:#c9382b;--blueF:light-dark(#2c4bc4,#5672e6);--ultra:light-dark(#1f3aa6,#18297a);--pomp:light-dark(#9c2018,#6e1712);--gold:#f2c04a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1330);--ink:light-dark(#1a1c2e,#eceffb);--soft:light-dark(#53566e,#b1b7d6);--line:light-dark(#d5d8e8,#2d3560);--red:light-dark(#b4231a,#ff8b7c);--blue:light-dark(#1f3aa6,#9fb3ff);--rose:light-dark(#f7dbd3,#2c1a2c);--leaf:light-dark(#fff,#171c3f);--redF:#c9382b;--blueF:light-dark(#2c4bc4,#5672e6);--ultra:light-dark(#1f3aa6,#18297a);--pomp:light-dark(#9c2018,#6e1712);--gold:#f2c04a;
+--fd:"Grenze Gotisch",Alegreya,Georgia,serif;--fs:"Alegreya Sans",system-ui,sans-serif;--fb:Alegreya,Georgia,serif;--wl:350;--wd:400;--k1:#8ea4ff;--k2:#cfd8ff;--k3:#dbe3ff;--k4:#ffc9c0;--sun:#f2c04a;--sun2:#f7d584;--moff:#33509f;--eggw:#8fa6ff;--egge:#f0523c;--eggn:#e0442f;--zw:#fff;--ze:#fff;--zn:#fff;--pt:#4a160f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Alegreya,Georgia,serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:"Grenze Gotisch",Alegreya,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--fb);overflow-x:clip}
+h1,h2,h3,.disp{font-family:var(--fd);font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
 h2{font-size:clamp(36px,5.4vw,60px)}h3{font-size:clamp(25px,2.6vw,31px);line-height:1.12}
 p{margin:0 0 1em;max-width:64ch}p:last-child{margin-bottom:0}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-.sans,figcaption,button,label,table{font-family:"Alegreya Sans",system-ui,sans-serif}
+.sans,figcaption,button,label,table{font-family:var(--fs)}
 .band{padding-block:clamp(56px,8vw,112px)}.in{width:min(1240px,100% - clamp(32px,9vw,120px));margin-inline:auto}
 .two>p{margin:0}.two{display:grid;gap:clamp(20px,4vw,64px);margin-top:clamp(22px,3vw,36px)}@media(min-width:820px){.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}}
 .os{color:var(--red);font-variant-numeric:oldstyle-nums}.ns{color:var(--blue);font-variant-numeric:lining-nums}
 figure{margin:0}figcaption{font-size:15.5px;line-height:1.45;color:var(--soft);max-width:70ch}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* ---- modern look: a wall calendar. Everything below only applies when <html> has the class "mo". ---- */
+.look{display:inline-flex;gap:2px;padding:3px;border:1.5px solid #8ea4ff;border-radius:25px}.look button{height:40px;padding:0 15px;border:0;border-radius:20px;background:none;color:inherit;cursor:pointer;font:400 20px/1 "Grenze Gotisch",Georgia,serif}.look button+button{font:700 15.5px/1 Archivo,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}.look button[aria-pressed=true]{background:#fff;color:#1f3aa6}
+.menu nav{max-height:calc(100svh - 84px);overflow-y:auto}.menu .lk{padding:12px 20px 8px;border-top:1px solid var(--line);margin-top:6px}.menu .look{border-color:var(--ink)}.menu .look button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero .in.top{display:flex;justify-content:flex-end;padding-top:14px;padding-bottom:0}.hero .top+.in{padding-top:clamp(14px,2vw,28px)}
+#slip,#room2,#gapb{display:none}
+#slip{--c:clamp(124px,min(19vw,26svh),280px);position:relative;flex:none;color:#fff;font-family:var(--fs);overflow:hidden}#slip .sl{position:relative;height:calc(var(--c)*.9);overflow:hidden;background:#0f47ff}#slip .sl+.sl{background:#e12a10}
+#slip .sl::before{content:"";position:absolute;inset:0 auto 0 50%;width:var(--c);margin-left:calc(var(--c)/-2);background:#ffd60a}
+#slip .tp{position:absolute;inset:0 auto 0 50%;display:flex;margin-left:calc(-6.5*var(--c))}#slip .tp div{width:var(--c);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--c)*.06) 0 calc(var(--c)*.07);font-size:clamp(14px,1.5vw,19px);line-height:1;font-weight:600;white-space:nowrap}
+#slip b{font-weight:800;font-size:calc(var(--c)*.76);line-height:.74;letter-spacing:-.075em;margin-left:-.07em}#slip .t{color:#000;font-weight:700}
+#slip.pre .sl+.sl .tp{transform:translateX(calc(-13*var(--c)));will-change:transform}#slip.turn .sl+.sl .tp{will-change:transform;transition:transform 2.2s cubic-bezier(.6,0,.1,1)}
+@media(max-width:1000px){#slip{--c:min(26vw,25svh)}#slip .lo{display:none}}@media(min-width:1001px){#slip .sh{display:none}}@media(max-width:600px){#slip{--c:min(39vw,21svh)}}
+#gapb{position:absolute;background:#e12a10;transform-origin:100% 50%;will-change:transform}
+::view-transition-old(root){animation:none}::view-transition-new(root){animation:wipe .55s cubic-bezier(.5,0,.1,1);mix-blend-mode:normal}@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}}
+:root.mo{--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--soft:light-dark(#555,#b4b4b4);--line:light-dark(#000,#fff);--red:light-dark(#e12a10,#ff6247);--blue:light-dark(#0f47ff,#7f9eff);--rose:light-dark(#ffd60a,#5c4c00);--leaf:transparent;--redF:#e12a10;--blueF:#0f47ff;--ultra:light-dark(#000,#1c1c1c);--pomp:var(--bg);--gold:#ffd60a;--fd:Archivo,"Helvetica Neue",Arial,sans-serif;--fs:Archivo,"Helvetica Neue",Arial,sans-serif;--fb:Archivo,"Helvetica Neue",Arial,sans-serif;--wl:800;--wd:750;--k1:#fff;--k2:#d0d0d0;--k3:#dfe6ff;--k4:#ffe0da;--sun:#ffd60a;--sun2:#fff2a8;--moff:#4a4a4a;--eggw:#fff;--egge:#fff;--eggn:#ffd60a;--zw:#0f47ff;--ze:#e12a10;--zn:#000;--pt:#fff}
+:root.mo body{font-size:17px;line-height:1.55}
+:root.mo h1,:root.mo h2{font-weight:800;letter-spacing:-.045em;word-spacing:.07em;line-height:.92}
+:root.mo h2{font-size:clamp(40px,7.4vw,100px);max-width:11.5em}
+:root.mo h3,:root.mo .disp{font-weight:750;letter-spacing:-.025em;line-height:1.08}
+:root.mo h3{font-size:clamp(22px,2.3vw,28px)}
+:root.mo figcaption{font-size:15px}
+:root.mo :focus-visible{outline-color:#0f47ff;border-radius:0}
+:root.mo .mach :focus-visible,:root.mo .next :focus-visible,:root.mo footer :focus-visible{outline-color:#ffd60a}
+@media(min-width:1100px){:root.mo .in>.two:not(.three){margin-left:25%}
+}
+:root.mo .hero{background:var(--bg);color:var(--ink);min-height:min(100svh,980px);justify-content:flex-start}
+:root.mo .hero h1{font-size:clamp(45px,7.7vw,112px);max-width:12.4em}
+:root.mo .hero p{max-width:60ch;font-size:clamp(17px,1.5vw,20px)}
+:root.mo .hero .in{padding-bottom:26px}
+:root.mo #wheel{display:none}
+:root.mo #slip{display:block;margin-top:auto}
+:root.mo .look{border-color:var(--ink);border-radius:0;padding:0}
+:root.mo .look button{border-radius:0}
+:root.mo .look button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(min-width:1100px){:root.mo .hero p{margin-left:25%}
+}
+:root.mo .strip{border-bottom:2px solid var(--ink)}
+:root.mo .yr b{font-size:24px;letter-spacing:-.03em;line-height:1.15}
+:root.mo .yr span{font-size:14px}
+:root.mo .mer::before{background:var(--ink)}
+:root.mo .mer i{opacity:1;width:2px}
+:root.mo .mer i.m{background:var(--ink);width:5px;margin-left:-2px}
+:root.mo .mer em{font-size:13px;color:var(--ink)}
+:root.mo #spot{border:3px solid var(--ink);width:27px;height:27px;margin-left:-13.5px;top:3px}
+:root.mo .menu summary{border:2px solid var(--ink);border-radius:0;line-height:40px;font-weight:650}
+:root.mo .menu nav{border:2px solid var(--ink);box-shadow:none}
+:root.mo .menu a:hover{background:#0f47ff;color:#fff}
+:root.mo .rome{color:var(--ink)}
+:root.mo .rome figcaption,:root.mo .solar{color:var(--soft)}
+:root.mo .bar{height:64px}
+:root.mo .bar span{background:#e12a10;color:#fff;border-right-color:var(--bg);font-weight:700}
+:root.mo .bar span.x{background:#ffd60a;color:#000}
+:root.mo .track::after{border-left:3px solid var(--ink)}
+:root.mo .yrow b{font-size:26px;letter-spacing:-.03em;margin-bottom:3px}
+:root.mo .yrow>div:first-child{font-size:16px}
+:root.mo .aside{border-top:6px solid var(--ink)}
+:root.mo .sky figcaption{color:#d0d0d0}
+:root.mo #easter .disp{font-size:clamp(28px,4.4vw,60px)!important;max-width:17em!important;letter-spacing:-.04em;line-height:1!important;margin-block:clamp(30px,4vw,56px)!important}
+:root.mo #drift{background:#ffd60a;color:#000;--ink:#000;--soft:#3d3500}
+:root.mo .read b{font-size:clamp(64px,12vw,170px);letter-spacing:-.06em;line-height:.8;min-width:2.35em}
+:root.mo .read span{font-size:clamp(18px,2vw,26px);font-weight:600;max-width:17em;line-height:1.2}
+:root.mo #room{display:none}
+:root.mo #room2{display:block}
+:root.mo #light polygon{fill:#ffd60a}
+:root.mo #pool ellipse{fill:#ffd60a;stroke:#fff}
+:root.mo #gapb{display:block}
+:root.mo #pool text{paint-order:stroke;stroke:#000;stroke-width:9px;stroke-linejoin:round}
+:root.mo #oct div{font-size:clamp(30px,7vw,68px);letter-spacing:-.05em;border:2px solid var(--bg)}
+:root.mo #oct div.o,:root.mo #oct div.g{background:#e12a10;color:#fff}
+:root.mo .octh h3{letter-spacing:-.045em;font-weight:800}
+:root.mo .dow{color:var(--ink);font-weight:650}
+:root.mo .cent span{border-width:2px;border-color:light-dark(#bbb,#555);font-weight:750;letter-spacing:-.04em;font-size:clamp(14px,2.2vw,26px)}
+:root.mo #switch{background:var(--bg)!important}
+:root.mo .ab{height:34px}
+:root.mo .ab b{font-size:20px;line-height:34px;letter-spacing:-.03em}
+:root.mo .grp{border-top:6px solid var(--ink);padding-top:12px}
+:root.mo .ar{font-weight:500;font-size:16px}
+:root.mo .tales{background:var(--bg);color:var(--ink);--red:light-dark(#e12a10,#ff6247);--blue:light-dark(#0f47ff,#7f9eff)}
+:root.mo .lv{display:block}
+:root.mo .leaf,:root.mo .leaf:hover,:root.mo .leaf:nth-child(even):hover{transform:none}
+:root.mo .leaf,:root.mo .leaf.w{--red:inherit;--blue:inherit;box-shadow:none;padding:16px 0 clamp(30px,4vw,54px);border-top:6px solid var(--ink)}
+:root.mo .lt{margin:0 0 8px;padding:0;background:none;color:var(--soft);font-size:16px}
+:root.mo .lt::before,:root.mo .lt::after{display:none}
+:root.mo .lt span{text-align:left}
+:root.mo .lv .lt+div{gap:clamp(20px,2.6vw,38px);align-items:flex-start;margin-bottom:18px}
+:root.mo .lv .leaf .lt+div b{font-size:clamp(92px,11vw,156px);letter-spacing:-.07em;line-height:.74;margin:6px 0 14px -.04em}
+:root.mo .lv .lt+div p{font-size:16px;font-weight:650}
+:root.mo .leaf h3{font-size:clamp(25px,2.5vw,34px);letter-spacing:-.035em;line-height:1.02;margin-bottom:14px}
+:root.mo .leaf .tx{display:block}
+:root.mo .vd{border-top:0;padding-top:4px;margin-top:0;justify-content:flex-start;gap:20px}
+@media(min-width:760px){:root.mo .leaf,:root.mo .leaf.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,3vw,48px)}
+:root.mo .lt{grid-area:1/2}
+:root.mo .lv .lt+div{grid-area:1/1/4/2}
+:root.mo .leaf h3{grid-area:2/2}
+:root.mo .leaf .tx{grid-area:3/2}
+}
+@media(min-width:1100px){:root.mo .leaf,:root.mo .leaf.w{grid-template-columns:minmax(0,4.4fr) minmax(0,3.2fr) minmax(0,4.4fr);grid-template-rows:auto 1fr}
+:root.mo .lv .lt+div{grid-area:1/1/3/2}
+:root.mo .leaf .tx{grid-area:1/3/3/4}
+}
+:root.mo .ctl button,:root.mo .ctl .rg{border:2px solid #fff;border-radius:0;font-weight:650}
+:root.mo .ctl button:not(:disabled):hover,:root.mo .ctl button[aria-pressed=true]{color:#000}
+:root.mo #yr{border-radius:0;letter-spacing:-.06em;width:2.72em;font-size:clamp(64px,10vw,120px);padding-right:.4em}
+:root.mo .ctl input::-webkit-slider-runnable-track{background:#fff}
+:root.mo .ctl input::-moz-range-track{background:#fff}
+:root.mo .ctl input::-webkit-slider-thumb{border-radius:0;border:0;width:22px;height:38px;margin-top:-17px}
+:root.mo .ctl input::-moz-range-thumb{border-radius:0;border:0;width:22px;height:38px}
+:root.mo #mz{--pw:#0f47ff;--pm:#000;--pe:#e12a10}
+:root.mo .mach figcaption{color:#d0d0d0}
+:root.mo #why{font-size:18px}
+:root.mo #why b,:root.mo .res h3{font-size:30px;letter-spacing:-.035em}
+:root.mo #hg b{letter-spacing:-.03em;font-size:clamp(20px,2.4vw,28px)}
+:root.mo #hg .tr{border-bottom-color:#fff}
+:root.mo #hg i{background:#4d78ff}
+:root.mo #hg .far i{background:#ff4a2e}
+:root.mo #hg span{color:#fff}
+:root.mo td{border-top-width:2px}
+:root.mo th{color:var(--ink);font-weight:650}
+:root.mo .next{background:#0f47ff}
+:root.mo .fut li{border-top:6px solid #fff;padding:22px 0 34px}
+:root.mo .fut b{font-size:clamp(76px,12.5vw,168px);letter-spacing:-.065em;line-height:.78}
+:root.mo .fut p{align-self:start;font-size:clamp(18px,1.7vw,22px);line-height:1.4}
+:root.mo footer{background:#000;color:#fff}
+@media(min-width:700px){:root.mo .fut li{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+}
+@media(max-width:600px){:root.mo .bar span.x{overflow:visible;font-size:13px;letter-spacing:-.04em}
+:root.mo .bar span.x em{display:none}
+:root.mo #hg span:last-child{font-size:13px;letter-spacing:-.045em;padding-inline:0}
+:root.mo .yr{width:118px}
+:root.mo .yr span{font-size:13px;letter-spacing:-.02em}
+:root.mo .mer em:first-of-type{display:none}
+}
+@media(max-width:480px){:root.mo #yr{font-size:56px;width:2.5em}
+:root.mo .ctl .g2 button{padding:0 6px;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -41,24 +179,26 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 @media(max-width:1079px){#wheel .ou{display:none}}@media(max-width:600px){#wheel .lb{font-size:31px}#wheel .lc{font-size:21px}}
 </style>
 <header class="hero" id="top">
+  <div class="in top"><div class="look" role="group" aria-label="Page style"><button type="button" data-l="manuscript" aria-pressed="true">Manuscript</button><button type="button" data-l="modern" aria-pressed="false">Modern</button></div></div>
   <div class="in">
     <h1>The day after the 4th of October was the 15th</h1>
     <p>In 1582 Catholic Europe went to bed on a Thursday and woke up on a Friday with ten dates missing in between. This is the story of how two calendars came to be, why Europe took 341 years to agree on one, and why Christians still keep two Easters.</p>
   </div>
   <div id="wheel" role="img" aria-label="A medieval-style calendar wheel. Two pointers mark today's date in the Gregorian and Julian calendars, thirteen days apart."><div class="whl pre" id="whl"><svg class="full" id="disc" viewBox="0 0 1200 700"></svg><canvas id="ring"></canvas><svg id="rays" viewBox="368 458 464 464"></svg><svg class="full" id="face" viewBox="0 0 1200 700"></svg></div></div>
+  <div id="slip" class="pre" role="img" aria-label="Two strips of calendar days, one above the other. Today is marked in both. The Julian strip runs thirteen days behind the Gregorian."></div>
 </header>
 
 <style>
 .strip{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .strip .in{display:flex;align-items:center;gap:clamp(12px,2.5vw,32px);height:66px}
-.yr{flex:0 0 auto;width:clamp(116px,17vw,178px);line-height:1.15;height:48px;contain:strict}.yr b{display:block;font:400 27px/1 "Grenze Gotisch",Georgia,serif}
-.yr span{font:15px/1.2 "Alegreya Sans",sans-serif;color:var(--soft);white-space:nowrap}
+.yr{flex:0 0 auto;width:clamp(116px,17vw,178px);line-height:1.15;height:48px;contain:strict}.yr b{display:block;font:var(--wd) 27px/1 var(--fd)}
+.yr span{font:15px/1.2 var(--fs);color:var(--soft);white-space:nowrap}
 .mer{flex:1;position:relative;height:44px}
 .mer::before{content:"";position:absolute;inset:15px 0 auto;height:3px;background:linear-gradient(#c99632,#e9bd55)}
 .mer i{position:absolute;top:10px;width:1px;height:13px;background:var(--ink);opacity:.35}.mer i.m{opacity:1;width:3px;height:21px;top:6px;margin-left:-1px}
-.mer em{position:absolute;top:27px;font:14px/1 "Alegreya Sans",sans-serif;transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
+.mer em{position:absolute;top:27px;font:14px/1 var(--fs);transform:translateX(-50%);white-space:nowrap;color:var(--soft)}
 #spot{position:absolute;top:4px;left:0;width:34px;height:25px;margin-left:-17px;border-radius:50%;background:var(--gold);border:2px solid #b67f16;will-change:transform}
-.menu{position:relative;flex:0 0 auto}.menu summary{list-style:none;cursor:pointer;font:500 16px/44px "Alegreya Sans",sans-serif;padding-inline:14px;border:1px solid var(--line);border-radius:22px}.menu summary::-webkit-details-marker{display:none}
+.menu{position:relative;flex:0 0 auto}.menu summary{list-style:none;cursor:pointer;font:500 16px/44px var(--fs);padding-inline:14px;border:1px solid var(--line);border-radius:22px}.menu summary::-webkit-details-marker{display:none}
 .menu nav{position:absolute;right:0;top:52px;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px rgb(10 16 60/.22);padding:8px 0;width:min(320px,84vw)}
 .menu a{display:block;padding:10px 20px;text-decoration:none;font-size:17px;line-height:1.3}.menu a:hover{background:var(--rose)}
 </style>
@@ -67,6 +207,7 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
   <div class="mer" id="mer" aria-hidden="true"><div id="spot"></div></div>
   <details class="menu"><summary>Chapters</summary><nav>
     <a href="#rome">A year run by politicians</a><a href="#easter">Easter needs a sun, a moon and a Sunday</a><a href="#drift">Eleven minutes a year</a><a href="#gone">Ten days vanish</a><a href="#switch">Half of Europe says no</a><a href="#tales">What went wrong, and what didn’t</a><a href="#two">Same rule, two clocks</a><a href="#next">The next missing days</a><a href="#sources">Sources</a>
+    <div class="lk"><div class="look" role="group" aria-label="Page style"><button type="button" data-l="manuscript" aria-pressed="true">Manuscript</button><button type="button" data-l="modern" aria-pressed="false">Modern</button></div></div>
   </nav></details>
 </div></div>
 
@@ -74,12 +215,12 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 <style>
 .rome{background:var(--pomp);color:#fff}.rome figcaption{color:#ffd9d2}
 .yrs{margin-top:clamp(30px,4vw,52px);position:relative}
-.yrow{display:grid;gap:4px 24px;margin-bottom:20px}.yrow>div:first-child{font-size:17px;line-height:1.35}.yrow b{font:400 30px/1 "Grenze Gotisch",serif;display:block}
-.bar{position:relative;z-index:1;display:flex;height:50px;transform-origin:left}.bar span{display:grid;place-items:center;font:500 14px/1 "Alegreya Sans",sans-serif;background:#fff;color:#8c1b14;border-right:2px solid var(--pomp);overflow:hidden}.bar span.x{background:var(--gold);color:#3a2500}
+.yrow{display:grid;gap:4px 24px;margin-bottom:20px}.yrow>div:first-child{font-size:17px;line-height:1.35}.yrow b{font:var(--wd) 30px/1 var(--fd);display:block}
+.bar{position:relative;z-index:1;display:flex;height:50px;transform-origin:left}.bar span{display:grid;place-items:center;font:500 14px/1 var(--fs);background:#fff;color:#8c1b14;border-right:2px solid var(--pomp);overflow:hidden}.bar span.x{background:var(--gold);color:#3a2500;display:flex;align-items:center;justify-content:center}
 .track{position:relative;padding-top:0}.track::after{content:"";position:absolute;left:calc(365.24/445*100%);top:-8px;bottom:-8px;border-left:2px dashed #ffd9d2}
 .anim .bar{clip-path:inset(0 100% 0 0)}.anim .go .bar{clip-path:inset(0 0 0 0);transition:clip-path 1.3s cubic-bezier(.3,.6,.2,1) calc(var(--i)*.22s)}
 @media(min-width:820px){.yrow{grid-template-columns:250px 1fr;align-items:center}}
-.solar{display:flex;justify-content:flex-end;font:500 15px/1.2 "Alegreya Sans",sans-serif;margin-bottom:12px;color:#ffd9d2;width:calc(365.24/445*100% + 0px);text-align:right}
+.solar{display:flex;justify-content:flex-end;font:500 15px/1.2 var(--fs);margin-bottom:12px;color:#ffd9d2;width:calc(365.24/445*100% + 0px);text-align:right}
 @media(min-width:820px){.solarw{padding-left:274px}}
 .col h3{margin-bottom:10px}
 </style>
@@ -102,7 +243,7 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 </div></section>
 
 <style>
-.sky{background:var(--ultra);color:#fff;margin-top:clamp(26px,4vw,48px);padding:clamp(18px,3vw,36px) clamp(12px,2.6vw,34px) 20px}.sky svg{display:block;width:100%;overflow:visible}.sky text{font-family:"Alegreya Sans",sans-serif;fill:#fff}
+.sky{background:var(--ultra);color:#fff;margin-top:clamp(26px,4vw,48px);padding:clamp(18px,3vw,36px) clamp(12px,2.6vw,34px) 20px}.sky svg{display:block;width:100%;overflow:visible}.sky text{font-family:var(--fs);fill:#fff}
 .sky figcaption{color:#cfd8ff;margin-top:10px}
 .aside{border-top:1px solid var(--line);margin-top:clamp(30px,4vw,56px);padding-top:clamp(22px,3vw,34px);display:grid;gap:10px 48px}@media(min-width:820px){.aside{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 </style>
@@ -125,9 +266,9 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 .rosy{background:var(--rose)}
 .pin{height:260vh;position:relative}.pin>div{position:sticky;top:66px;height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .still .pin{height:auto}.still .pin>div{position:static;height:auto}
-.room{position:relative;height:clamp(300px,62svh,640px);overflow:hidden}.room svg{position:absolute;inset:0;display:block;width:100%;height:100%}#light,#pool{will-change:transform}.room text{font-family:"Alegreya Sans",sans-serif}
+.room{position:relative;height:clamp(300px,62svh,640px);overflow:hidden}.room svg{position:absolute;inset:0;display:block;width:100%;height:100%}#light,#pool{will-change:transform}.room text{font-family:var(--fs)}
 @media(max-width:600px){.room{height:96vw}}
-.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:18px}.read b{font:350 clamp(46px,8vw,92px)/.95 "Grenze Gotisch",serif;min-width:2.6em}.read span{font-size:clamp(19px,2.2vw,25px);line-height:1.3}
+.read{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 22px;margin-bottom:18px}.read b{font:var(--wl) clamp(46px,8vw,92px)/.95 var(--fd);min-width:2.6em}.read span{font-size:clamp(19px,2.2vw,25px);line-height:1.3}
 </style>
 <section class="rosy" id="drift">
   <div class="band" style="padding-bottom:0"><div class="in">
@@ -158,24 +299,27 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
         <path d="M704 436c0-60 4-98 20-104 18 6 24 44 24 104z" fill="#fff"/><path d="M704 436c-4-62 0-100 20-106-6 34-8 70-8 106zM748 436c4-62-2-98-24-106 8 34 12 72 12 106z" fill="#23202b"/><path d="M712 352c-18 16-32 32-46 42l5 7c20-8 38-20 54-34z" fill="#23202b"/><circle cx="666" cy="398" r="5.500" fill="#eab692"/><circle cx="724" cy="318" r="14.500" fill="#eab692"/><path d="M709.500 316a14.500 14.500 0 0 1 29 0q-5-5-8-5h-13q-4 0-8 5z" fill="#4a2c1b"/><ellipse cx="724" cy="305.500" rx="7" ry="2.600" fill="#eab692"/><path d="M715 323q9 14 18 0-1 14-9 15-8-1-9-15z" fill="#4a2c1b"/>
         <path d="M756 440c-2-66 6-106 26-112 20 6 30 46 28 112z" fill="#fff"/><path d="M782 440c10-40 12-80 4-110 18 10 26 50 24 110z" fill="#e4dfe6"/><path d="M758 374c0-28 10-44 24-46 14 2 26 18 27 46q-26 12-51 0z" fill="#c9382b"/><path d="M782 328c14 2 26 18 27 46q-9 4-17 5 4-30-10-51z" fill="#a02419"/><circle cx="782" cy="312" r="15" fill="#f0c3a2"/><path d="M782 384v24M775 391h14" stroke="#f2c04a" stroke-width="4"/><path d="M767 311q2-19 15-19t15 19q-15-7-30 0z" fill="#c9382b"/><path d="M768 315q2 30 14 33 12-3 14-33-4 9-14 9t-14-9z" fill="#fff"/></g>
       <ellipse cx="264" cy="227" rx="7" ry="15" fill="#fff8df"/>
-    </svg><svg id="light" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="bm" x1="0" x2=".6" y1="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".45"/></linearGradient></defs><polygon points="264,221 264,233 602,470 678,470" fill="url(#bm)"/></svg><svg id="pool" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    </svg><svg id="room2" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A diagram of the same room. A beam of noon sunlight falls from a hole in the wall onto a line in the floor, missing the equinox mark by more each century.">
+      <path fill="#0f47ff" d="M-900-900H1900V1460H-900z"/><path d="M-900-900H262V214h-34v26h34V402H1900V1460H-900z"/><path d="M228 214h34v26h-34z" fill="#ffd60a"/><path d="M216 470H1900" stroke="#fff" stroke-width="5"/><g id="tk2" stroke="#fff" stroke-width="3"></g>
+      <path d="M640 440V500" stroke="#fff" stroke-width="9"/><text x="640" y="530" font-size="23" font-weight="750" text-anchor="middle" fill="#fff">True equinox</text>
+    </svg><div id="gapb"></div><svg id="light" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="bm" x1="0" x2=".6" y1="0" y2="1"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffe08a" stop-opacity=".45"/></linearGradient></defs><polygon points="264,221 264,233 602,470 678,470" fill="url(#bm)"/></svg><svg id="pool" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <ellipse cx="640" cy="470" rx="38" ry="14" fill="#ffd866" stroke="#fff7d6" stroke-width="3"/>
-      <text x="640" y="444" font-size="21" font-weight="700" text-anchor="middle" fill="#4a160f">21 March</text>
+      <text x="640" y="444" font-size="21" font-weight="700" text-anchor="middle" fill="var(--pt)">21 March</text>
     </svg></div>
-    <div class="in"><figcaption style="padding-top:14px">The friar is Ignazio Danti, who laid this brass line in the Vatican’s Tower of the Winds so that the sun itself could show Pope Gregory XIII the error. Not to scale.</figcaption></div>
+    <div class="in"><figcaption style="padding-top:14px">The friar Ignazio Danti laid this line in the floor of the Vatican’s Tower of the Winds so that the sun itself could show Pope Gregory XIII the error. Not to scale.</figcaption></div>
   </div></div>
 </section>
 
 <style>
 #oct{position:relative;margin-inline:auto;width:min(100%,820px)}
-#oct div{position:absolute;left:0;top:0;display:grid;place-items:center;font:350 clamp(28px,6.4vw,60px)/1 "Grenze Gotisch",serif;border:1px solid var(--line);background:var(--bg)}
+#oct div{position:absolute;left:0;top:0;display:grid;place-items:center;font:var(--wl) clamp(28px,6.4vw,60px)/1 var(--fd);border:1px solid var(--line);background:var(--bg)}
 #oct div.o{color:var(--red)}#oct div.n{color:#fff;background:var(--blueF);border-color:var(--bg)}#oct div.g{color:var(--red)}#oct.live div.g,#oct.live div.n{will-change:transform}
-.dow{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,820px);margin:0 auto 8px;font:500 15px/1 "Alegreya Sans",sans-serif;color:var(--soft);text-align:center}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,820px);margin:0 auto 8px;font:500 15px/1 var(--fs);color:var(--soft);text-align:center}
 .octh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;width:min(100%,820px);margin:0 auto 18px;gap:4px 20px}.octh span{font-size:19px;color:var(--soft)}
 .cent{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(3px,.8vw,10px);margin-top:10px}
-.cent span{height:clamp(44px,6vw,66px);display:grid;place-items:center;font:400 clamp(16px,2.6vw,29px)/1 "Grenze Gotisch",serif;border:1.5px solid var(--line);color:var(--soft)}
+.cent span{height:clamp(44px,6vw,66px);display:grid;place-items:center;font:var(--wd) clamp(16px,2.6vw,29px)/1 var(--fd);border:1.5px solid var(--line);color:var(--soft)}
 .cent.j span{background:var(--redF);border-color:var(--redF);color:#fff}.cent.g .l{background:var(--blueF);border-color:var(--blueF);color:#fff}
-.lab{font:500 17px/1.3 "Alegreya Sans",sans-serif;margin-top:20px}
+.lab{font:500 17px/1.3 var(--fs);margin-top:20px}
 </style>
 <section id="gone">
   <div class="band" style="padding-bottom:0"><div class="in">
@@ -200,8 +344,8 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 
 <style>
 .sw{display:grid;gap:13px}.grp{margin-top:clamp(26px,3.5vw,42px);display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;margin-bottom:14px}.grp span{color:var(--soft)}
-.ar{display:grid;gap:3px 24px;font:500 17px/1.25 "Alegreya Sans",sans-serif}@media(min-width:820px){.ar{grid-template-columns:290px 1fr;align-items:center}}
-.ab{position:relative;height:38px;background:var(--blueF)}.ab i{position:absolute;inset:0 auto 0 0;background:var(--redF)}.ab b{position:absolute;top:0;font:400 24px/38px "Grenze Gotisch",serif;color:#fff;padding-inline:10px;white-space:nowrap}
+.ar{display:grid;gap:3px 24px;font:500 17px/1.25 var(--fs)}@media(min-width:820px){.ar{grid-template-columns:290px 1fr;align-items:center}}
+.ab{position:relative;height:38px;background:var(--blueF)}.ab i{position:absolute;inset:0 auto 0 0;background:var(--redF)}.ab b{position:absolute;top:0;font:var(--wd) 24px/38px var(--fd);color:#fff;padding-inline:10px;white-space:nowrap}
 .anim .ab i{transform:scaleX(0);transform-origin:left}.anim .go .ab i{transform:none;transition:transform 1.4s cubic-bezier(.3,.6,.2,1) calc(var(--i)*.09s)}
 </style>
 <section class="band" id="switch" data-y="1582,1923" style="background:var(--rose)"><div class="in">
@@ -223,12 +367,12 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 .leaf{grid-column:span 12;background:var(--leaf);color:var(--ink);--red:light-dark(#b4231a,#ff8b7c);--blue:light-dark(#1f3aa6,#9fb3ff);padding:0 clamp(16px,1.7vw,24px) 22px;display:flex;flex-direction:column;transform-origin:50% 0;box-shadow:0 2px 0 #b98716,0 5px 0 var(--leaf),0 7px 0 #b98716}
 @media(min-width:620px){.leaf{grid-column:span 6}.leaf.w{grid-column:span 12}}@media(min-width:980px){.leaf{grid-column:span 4}.leaf.w{grid-column:span 6}}@media(min-width:1240px){.leaf{grid-column:span 3}}
 @media(hover:hover){.leaf{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.leaf:hover{transform:rotate(-.9deg)}.leaf:nth-child(even):hover{transform:rotate(.9deg)}}
-.lt{margin:0 calc(-1*clamp(16px,1.7vw,24px)) 16px;background:#1a1c2e;color:#fff;font:500 15px/1.25 "Alegreya Sans",sans-serif;padding:11px clamp(16px,1.7vw,24px);display:flex;justify-content:space-between;gap:10px}
+.lt{margin:0 calc(-1*clamp(16px,1.7vw,24px)) 16px;background:#1a1c2e;color:#fff;font:500 15px/1.25 var(--fs);padding:11px clamp(16px,1.7vw,24px);display:flex;justify-content:space-between;gap:10px}
 .lt::before,.lt::after{content:"";order:-1;width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none;margin-top:4px}.lt::after{order:3}.lt span{flex:1;text-align:center}
-.lv .lt+div{display:flex;gap:18px;align-items:flex-end;margin-bottom:12px}.lv .lt+div p{margin:0;line-height:1;font:500 15.5px/1.2 "Alegreya Sans",sans-serif}.lv .lt+div b{display:block;font:350 clamp(58px,5.4vw,74px)/.86 "Grenze Gotisch",serif;margin-bottom:5px}
+.lv .lt+div{display:flex;gap:18px;align-items:flex-end;margin-bottom:12px}.lv .lt+div p{margin:0;line-height:1;font:500 15.5px/1.2 var(--fs)}.lv .lt+div b{display:block;font:var(--wl) clamp(58px,5.4vw,74px)/.86 var(--fd);margin-bottom:5px}
 .leaf.w .lt+div b{font-size:clamp(70px,9vw,118px)}
-.leaf h3{margin-bottom:8px}.leaf p{font-size:17px;line-height:1.5}.leaf>p{margin-bottom:14px}
-.vd{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:700 16px/1.35 "Alegreya Sans",sans-serif}.vd a{font-weight:500;color:var(--soft)}
+.leaf h3{margin-bottom:8px}.leaf p{font-size:17px;line-height:1.5}.leaf .tx{display:contents}.leaf .tx p{margin-bottom:14px}
+.vd{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:700 16px/1.35 var(--fs)}.vd a{font-weight:500;color:var(--soft)}
 </style>
 <section class="tales band" id="tales"><div class="in">
   <h2>What went wrong, and what didn’t</h2>
@@ -239,20 +383,20 @@ h1{font-size:clamp(42px,7.6vw,92px);font-weight:350;line-height:.98;max-width:13
 <style>
 .mach{--mp:clamp(14px,3vw,40px);background:var(--ultra);color:#fff;margin-top:clamp(26px,4vw,48px);padding:clamp(18px,3vw,34px) var(--mp);overflow:hidden}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.ctl div{display:flex;gap:10px;align-items:center}.ctl .g2{margin-left:auto}.ctl .g1{flex:1 1 100%}
-.ctl button,.ctl .rg{height:44px;min-width:44px;border:1.5px solid #8ea4ff;background-color:transparent;color:#fff;font:500 17px/1 "Alegreya Sans",sans-serif;border-radius:22px;padding:0 16px;cursor:pointer}.ctl button:disabled{opacity:.4;cursor:default}.ctl button:not(:disabled):hover,.ctl button[aria-pressed=true]{background:#fff;color:#1f3aa6}
-.ctl select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.800'/%3E%3C/svg%3E") no-repeat right 13px center/12px;cursor:pointer;color:#fff}.ctl select option,.ctl select optgroup{font:16px "Alegreya Sans",sans-serif;background:#fff;color:#1a1c2e}
-.ctl .rg{padding:0 34px 0 16px;flex:none}#yr{width:2.36em;border:0;border-radius:8px;font:350 clamp(58px,8vw,88px)/1 "Grenze Gotisch",serif;height:1.08em;padding:0 .46em 0 0;background-size:.22em;background-position:right 4px top 58%}#yr:hover{background-color:#ffffff1f}
+.ctl button,.ctl .rg{height:44px;min-width:44px;border:1.5px solid #8ea4ff;background-color:transparent;color:#fff;font:500 17px/1 var(--fs);border-radius:22px;padding:0 16px;cursor:pointer}.ctl button:disabled{opacity:.4;cursor:default}.ctl button:not(:disabled):hover,.ctl button[aria-pressed=true]{background:#fff;color:#1f3aa6}
+.ctl select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%23fff' stroke-width='1.800'/%3E%3C/svg%3E") no-repeat right 13px center/12px;cursor:pointer;color:#fff}.ctl select option,.ctl select optgroup{font:16px var(--fs);background:#fff;color:#1a1c2e}
+.ctl .rg{padding:0 34px 0 16px;flex:none}#yr{width:2.36em;border:0;border-radius:8px;font:var(--wl) clamp(58px,8vw,88px)/1 var(--fd);height:1.08em;padding:0 .46em 0 0;background-size:.22em;background-position:right 4px top 58%}#yr:hover{background-color:#ffffff1f}
 @media(max-width:480px){.ctl{gap:10px 8px}.ctl .g2{gap:6px}.ctl .g2 button{padding:0 9px;font-size:16px}.ctl .rg{padding:0 27px 0 12px;background-position:right 10px center}#yr{font-size:56px}}
 @media(max-width:560px){.ctl .g1{display:grid;grid-template-columns:44px 1fr 1fr 44px;gap:6px 12px}.ctl .g1 input{grid-area:1/2/2/4;width:100%}#mn{grid-area:1/4}#lo{grid-area:2/1/3/3;justify-self:start}#hi{grid-area:2/3/3/5;justify-self:end}}
 .ctl input{flex:1 1 60px;height:44px;margin:0;background:none;appearance:none;cursor:pointer}
 .ctl input::-webkit-slider-runnable-track{height:4px;background:#8ea4ff}.ctl input::-moz-range-track{height:4px;background:#8ea4ff}
 .ctl input::-webkit-slider-thumb{appearance:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:3px solid #fff;margin-top:-13px}.ctl input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--gold);border:3px solid #fff}
-#mz{--pw:light-dark(#3150c8,#2442ab);--pm:light-dark(#101f66,#0b1645);--pe:light-dark(#7a1d2c,#5c1522);display:block;width:calc(100% + 2*var(--mp));margin:20px calc(-1*var(--mp)) 0;height:456px}#mz text{font-family:"Alegreya Sans",sans-serif}#mz .mv{transition:transform .9s cubic-bezier(.35,.9,.3,1)}#mz .hw{paint-order:stroke;stroke:var(--pw);stroke-width:6px;stroke-linejoin:round}#mz .he{paint-order:stroke;stroke:var(--pe);stroke-width:6px;stroke-linejoin:round}
+#mz{--pw:light-dark(#3150c8,#2442ab);--pm:light-dark(#101f66,#0b1645);--pe:light-dark(#7a1d2c,#5c1522);display:block;width:calc(100% + 2*var(--mp));margin:20px calc(-1*var(--mp)) 0;height:456px}#mz text{font-family:var(--fs)}#mz .mv{transition:transform .9s cubic-bezier(.35,.9,.3,1)}#mz .hw{paint-order:stroke;stroke:var(--pw);stroke-width:6px;stroke-linejoin:round}#mz .he{paint-order:stroke;stroke:var(--pe);stroke-width:6px;stroke-linejoin:round}
 .mach figcaption{color:#cfd8ff;margin-top:14px}
 .res{display:grid;gap:26px clamp(24px,4vw,60px);margin-top:26px}@media(min-width:820px){.res{grid-template-columns:1fr 1fr}}
-#why{font-size:19px;min-height:8.4em}#why b,.res h3{font:400 30px/1.15 "Grenze Gotisch",serif;display:block;margin-bottom:8px}
-#hg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,10px);font:500 15px/1.2 "Alegreya Sans",sans-serif;text-align:center}#hg div{display:flex;flex-direction:column}
-#hg b{font:400 clamp(22px,2.6vw,30px)/1.2 "Grenze Gotisch",serif}#hg .tr{height:112px;display:block;position:relative;overflow:hidden;border-bottom:2px solid #8ea4ff}#hg i{position:absolute;inset:0;background:#8ea4ff;transform-origin:bottom;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#hg .far i{background:#f0604c}
+#why{font-size:19px;min-height:8.4em}#why b,.res h3{font:var(--wd) 30px/1.15 var(--fd);display:block;margin-bottom:8px}
+#hg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,10px);font:500 15px/1.2 var(--fs);text-align:center}#hg div{display:flex;flex-direction:column}
+#hg b{font:var(--wd) clamp(22px,2.6vw,30px)/1.2 var(--fd)}#hg .tr{height:112px;display:block;position:relative;overflow:hidden;border-bottom:2px solid #8ea4ff}#hg i{position:absolute;inset:0;background:#8ea4ff;transform-origin:bottom;transition:transform .7s cubic-bezier(.3,.7,.2,1)}#hg .far i{background:#f0604c}
 #hg span{padding:7px 2px 6px;color:#cfd8ff}#hg .z b,#hg .z span{opacity:.5}#hg .on span:last-child{background:#fff;color:#1a1c2e;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.35;margin-top:22px}th{text-align:left;font-weight:500;color:var(--soft);padding:8px 14px 8px 0;font-size:16px}td{border-top:1px solid var(--line);padding:13px 14px 13px 0;vertical-align:top}
 td:nth-child(n+2){width:25%}td.r,td.b{font-weight:700}td.r{color:var(--red)}td.b{color:var(--blue)}td small{display:block;font-size:15px;color:var(--soft);font-weight:400}
@@ -294,9 +438,9 @@ td:nth-child(n+2){width:25%}td.r,td.b{font-weight:700}td.r{color:var(--red)}td.b
 </div></section>
 
 <style>
-.next{background:var(--ultra);color:#fff}.fut{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0}.fut li{display:grid;gap:4px 40px;border-top:1px solid #6f88ea;padding:20px 0}.fut b{font:350 clamp(44px,6vw,76px)/.95 "Grenze Gotisch",serif}.fut p{font-size:19px;align-self:center}
+.next{background:var(--ultra);color:#fff}.fut{list-style:none;margin:clamp(30px,4vw,52px) 0 0;padding:0}.fut li{display:grid;gap:4px 40px;border-top:1px solid #6f88ea;padding:20px 0}.fut b{font:var(--wl) clamp(44px,6vw,76px)/.95 var(--fd)}.fut p{font-size:19px;align-self:center}
 @media(min-width:700px){.fut li{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
-footer{background:#0e1330;color:#d5dcff}footer a{display:inline-block;padding-block:3px}footer ul{columns:3 260px;column-gap:40px;padding:0;margin:22px 0 0;list-style:none;font:16px/1.4 "Alegreya Sans",sans-serif}footer li{break-inside:avoid;margin-bottom:9px}
+footer{background:#0e1330;color:#d5dcff}footer a{display:inline-block;padding-block:3px}footer ul{columns:3 260px;column-gap:40px;padding:0;margin:22px 0 0;list-style:none;font:16px/1.4 var(--fs)}footer li{break-inside:avoid;margin-bottom:9px}
 </style>
 <section class="next band" id="next" data-y="2026,2800"><div class="in">
   <h2>The next missing days</h2>
@@ -334,12 +478,13 @@ const pmE=y=>jd(y,3,21)+(19*(y%19)+15)%30;
 const pmW=y=>{const a=y%19,b=y/100|0;let d=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30;if(d==29)d=28;else if(d==28&&a>10)d=27;return jd(y,3,21,1)+d};
 const full=J=>{let best=0;const k0=Math.round((J-2451550.09766)/29.530588861-.5)+.5,r=Math.PI/180,s=Math.sin;for(const k of[k0-1,k0,k0+1]){const T=k/1236.85,E=1-.002516*T,M=(2.5534+29.1053567*k)*r,P=(201.5643+385.81693528*k)*r,F=(160.7108+390.67050284*k)*r;const t=2451550.09766+29.530588861*k+.00015437*T*T-.40614*s(P)+.17302*E*s(M)+.01614*s(2*P)+.01043*s(2*F)+.00734*E*s(P-M)-.00515*E*s(P+M)+.00209*E*E*s(2*M);if(Math.abs(t-J)<Math.abs(best-J))best=t}return best+.5};
 // moon: age 0..1 with .5 = full, lit from the right while waxing
-const moon=(x,y,r,age,on='#fff',off='#33509f')=>{age=((age%1)+1)%1;const wax=age<.5,k=Math.cos(2*Math.PI*age),rx=Math.abs(k)*r,big=k<0;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${off}"/><path fill="${on}" d="M${x} ${y-r}A${r} ${r} 0 0 ${wax?1:0} ${x} ${y+r}A${rx} ${r} 0 0 ${big==wax?1:0} ${x} ${y-r}z"/>`};
+const moon=(x,y,r,age,on='#fff',off='var(--moff)')=>{age=((age%1)+1)%1;const wax=age<.5,k=Math.cos(2*Math.PI*age),rx=Math.abs(k)*r,big=k<0;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${off}"/><path fill="${on}" d="M${x} ${y-r}A${r} ${r} 0 0 ${wax?1:0} ${x} ${y+r}A${rx} ${r} 0 0 ${big==wax?1:0} ${x} ${y-r}z"/>`};
 const egg=(c,h='#fff')=>`<path d="M0-15C9-15 13-2 13 4A13 12 0 0 1-13 4C-13-2-9-15 0-15z" fill="${c}"/><path d="M-12 1l6-4 6 4 6-4 6 4" fill="none" stroke="${h}" stroke-width="2"/><path d="M-9-7q3-6 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`;
-const ray=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f2c04a"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<path d="M${x+Math.cos(a)*(r+3)} ${y+Math.sin(a)*(r+3)}L${x+Math.cos(a)*(r+7)} ${y+Math.sin(a)*(r+7)}" stroke="#f2c04a" stroke-width="2.500"/>`}).join('');
+const ray=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--sun)"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return`<path d="M${x+Math.cos(a)*(r+3)} ${y+Math.sin(a)*(r+3)}L${x+Math.cos(a)*(r+7)} ${y+Math.sin(a)*(r+7)}" stroke="var(--sun)" stroke-width="2.500"/>`}).join('');
 
 // ---- hero wheel
 const now=new Date(),T=jd(now.getFullYear(),now.getMonth()+1,now.getDate(),1),ty=un(T,1)[0],J1=jd(ty,1,1,1),len=jd(ty+1,1,1,1)-J1,CX=600,CY=690;
+let wheelFit=()=>{};
 const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed(1),(CY+r*Math.sin(a)).toFixed(1)]};
 {
  const deg=d=>d/len*360,g=deg(13)/2,rot=g-deg(T-J1+.5);let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -366,27 +511,36 @@ const P=(r,deg)=>{const a=(deg-90)*Math.PI/180;return[(CX+r*Math.cos(a)).toFixed
   if(innerWidth>600){c.fillStyle='#fff';c.font='400 14px "Alegreya Sans",sans-serif';for(let i=0;i<len;i++){const d=un(J1+i,1)[2];if(d%5==0&&d<30)at(deg(i+.5),()=>c.fillText(d,0,-557))}}
   const f0=full(J1)-J1;for(let i=0;i*7.383<=len-5;i++)at(deg(f0+i*7.383),()=>{const on='#ffe9b0',p=i%4;c.fillStyle=p?'#2f4fc0':on;dot(0,-418,17);if(p%2){c.fillStyle=on;p==1?dot(0,-418,17,Math.PI/2,Math.PI*1.5):dot(0,-418,17,-Math.PI/2,Math.PI/2)}})};
  const ready=Promise.race([Promise.all([document.fonts?.load('400 44px "Grenze Gotisch"','December'),document.fonts?.load('400 14px "Alegreya Sans"','15')]).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
- ready.then(()=>{draw();if(calm){w.classList.remove('pre');return}requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('turn');w.classList.remove('pre');setTimeout(()=>w.classList.remove('turn'),2600)}))});
- document.fonts?.ready.then(()=>{if(drawn)draw()});const rw=new ResizeObserver(()=>{fit();if(drawn&&Math.abs(cv.clientWidth-drawn)>1)draw()});rw.observe(wh);
+ let rdy=0;wheelFit=()=>{fit();if(rdy&&Math.abs(cv.clientWidth-drawn)>1)draw()};
+ ready.then(()=>{rdy=1;fit();draw();if(calm){w.classList.remove('pre');return}requestAnimationFrame(()=>requestAnimationFrame(()=>{w.classList.add('turn');w.classList.remove('pre');setTimeout(()=>w.classList.remove('turn'),2600)}))});
+ document.fonts?.ready.then(()=>{if(drawn)draw()});const rw=new ResizeObserver(()=>wheelFit());rw.observe(wh);
 }
+
+// ---- modern hero: the Julian strip starts level with the Gregorian one, then slides back 13 days
+const slip=$('slip'),modern=()=>root.classList.contains('mo');
+{const W=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ slip.innerHTML=[1,0].map(g=>`<div class="sl"><div class="tp">${[...Array(g?13:26)].map((_,i)=>{const J=T+i-6,[,m,d]=un(J,g),t=J==T;return`<div class="${t?'t':''}"><span>${t?W[J%7]:W[J%7].slice(0,3)}</span><b>${d}</b><span>${t?`<span class="lo">${MON[m-1]}</span><span class="sh">${MON[m-1].slice(0,3)}</span>, ${g?'Gregorian':'Julian'}`:MON[m-1].slice(0,3)}</span></div>`}).join('')}</div></div>`).join('')}
+const slipPlay=()=>{slip.classList.remove('turn');if(calm){slip.classList.remove('pre');return}slip.classList.add('pre');(document.fonts?.load('800 100px Archivo','17')||Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>{slip.classList.add('turn');slip.classList.remove('pre');setTimeout(()=>slip.classList.remove('turn'),2500)},450))};
+if(modern())slipPlay();
 
 // ---- year bars
 const I='JFMAMJJASOND',yr=[['Romulus, by tradition','304 days, then winter',[31,30,31,30,31,30,30,31,30,30],'MAMJQSSOND'],['Numa and the Republic','355 days, extra months at the priests’ discretion',[29,28,31,29,31,29,31,29,29,31,29,29],'JFMAMJQSSOND'],['46 BC','445 days, the year of confusion',[29,28,23,31,29,31,29,31,29,29,31,29,33,34,29],'JF+MAMJQSSON++D'],['Caesar, from 45 BC','365 days, 366 every fourth year',[31,28,31,30,31,30,31,31,30,31,30,31],I]];
-$('yrows').innerHTML=yr.map(([a,b,d,l],i)=>`<div class="yrow" style="--i:${i}"><div><b>${a}</b>${b}</div><div class="track"><div class="bar" style="width:${d.reduce((x,y)=>x+y)/445*100}%">${d.map((n,j)=>`<span class="${l[j]=='+'?'x':''}" style="flex:${n} 1 0">${l[j]=='+'?'+'+n:l[j]}</span>`).join('')}</div></div></div>`).join('');
+$('yrows').innerHTML=yr.map(([a,b,d,l],i)=>`<div class="yrow" style="--i:${i}"><div><b>${a}</b>${b}</div><div class="track"><div class="bar" style="width:${d.reduce((x,y)=>x+y)/445*100}%">${d.map((n,j)=>`<span class="${l[j]=='+'?'x':''}" style="flex:${n} 1 0">${l[j]=='+'?'<em style="font-style:normal">+</em>'+n:l[j]}</span>`).join('')}</div></div></div>`).join('');
 
 // ---- Nicaea strip
-const nic=$('nic'),drawNic=()=>{const W=nic.clientWidth,s=W<620,H=s?236:250;if(!W)return;nic.setAttribute('viewBox',`0 0 ${W} ${H}`);nic.style.height=H+'px';const n=32,c=(W-24)/n,X=i=>12+c*(i+.5),a=jd(325,3,20),pm=pmE(325),E=sun(pm),st=Math.ceil((s?24:26)/c),r=Math.min(17,c*st*.42),y=92;let h=`<path d="M${X(1)} ${y+62}H${X(E-a)}" stroke="#8ea4ff" stroke-width="3"/><path id="nl" d="M${X(1)} ${y+62}H${X(E-a)}" stroke="#f2c04a" stroke-width="5" pathLength="1" stroke-dasharray="1"/>`;
- for(let i=0;i<n;i++){const J=a+i,[,m,d]=un(J,0),sd=J%7==6;h+=`<path d="M${X(i)} ${y+(sd?50:56)}v${sd?24:12}" stroke="${sd?'#fff':'#8ea4ff'}" stroke-width="${sd?2.5:1.5}"/>`;if((pm-J)%st==0)h+=J==pm?`<circle cx="${X(i)}" cy="${y}" r="${r+9}" fill="none" stroke="#f2c04a" stroke-width="3"/>`+moon(X(i),y,r+3,.5):moon(X(i),y,r,.5+(J-pm)/29.53)}
- const L=(i,t1,t2,an='middle',yy=y+100)=>`<text x="${X(i)}" y="${yy}" text-anchor="${an}" font-size="${s?16:18}" font-weight="700">${t1}</text><text x="${X(i)}" y="${yy+20}" text-anchor="${an}" font-size="${s?15:16}" style="fill:#cfd8ff">${t2}</text>`;
- h+=`<g transform="translate(${X(1)} ${y+62})">${ray(0,0,11)}</g>`+L(0,'21 March','equinox, by decree','start')+`<text x="${X(pm-a)}" y="${s?22:26}" text-anchor="middle" font-size="${s?16:18}" font-weight="700">13 April</text><text x="${X(pm-a)}" y="${s?42:46}" text-anchor="middle" font-size="${s?15:16}" style="fill:#cfd8ff">full moon</text><g id="ne" transform="translate(${X(E-a)} ${y+62}) scale(1.25)">${egg('#e0442f')}</g>`+L(31,'18 April','next Sunday: Easter','end')+`<text x="${X(8)}" y="${y+(s?146:100)}" font-size="15" style="fill:#cfd8ff" text-anchor="${s?'middle':'middle'}">${s?'':'Tall marks are Sundays'}</text>`;nic.innerHTML=h};
+const nic=$('nic'),drawNic=()=>{const W=nic.clientWidth,s=W<620,H=s?236:250;if(!W)return;nic.setAttribute('viewBox',`0 0 ${W} ${H}`);nic.style.height=H+'px';const n=32,c=(W-24)/n,X=i=>12+c*(i+.5),a=jd(325,3,20),pm=pmE(325),E=sun(pm),st=Math.ceil((s?24:26)/c),r=Math.min(17,c*st*.42),y=92;let h=`<path d="M${X(1)} ${y+62}H${X(E-a)}" stroke="var(--k1)" stroke-width="3"/><path id="nl" d="M${X(1)} ${y+62}H${X(E-a)}" stroke="var(--sun)" stroke-width="5" pathLength="1" stroke-dasharray="1"/>`;
+ for(let i=0;i<n;i++){const J=a+i,[,m,d]=un(J,0),sd=J%7==6;h+=`<path d="M${X(i)} ${y+(sd?50:56)}v${sd?24:12}" stroke="${sd?'#fff':'var(--k1)'}" stroke-width="${sd?2.5:1.5}"/>`;if((pm-J)%st==0)h+=J==pm?`<circle cx="${X(i)}" cy="${y}" r="${r+9}" fill="none" stroke="var(--sun)" stroke-width="3"/>`+moon(X(i),y,r+3,.5):moon(X(i),y,r,.5+(J-pm)/29.53)}
+ const L=(i,t1,t2,an='middle',yy=y+100)=>`<text x="${X(i)}" y="${yy}" text-anchor="${an}" font-size="${s?16:18}" font-weight="700">${t1}</text><text x="${X(i)}" y="${yy+20}" text-anchor="${an}" font-size="${s?15:16}" style="fill:var(--k2)">${t2}</text>`;
+ h+=`<g transform="translate(${X(1)} ${y+62})">${ray(0,0,11)}</g>`+L(0,'21 March','equinox, by decree','start')+`<text x="${X(pm-a)}" y="${s?22:26}" text-anchor="middle" font-size="${s?16:18}" font-weight="700">13 April</text><text x="${X(pm-a)}" y="${s?42:46}" text-anchor="middle" font-size="${s?15:16}" style="fill:var(--k2)">full moon</text><g id="ne" transform="translate(${X(E-a)} ${y+62}) scale(1.25)">${egg('var(--eggn)','var(--zn)')}</g>`+L(31,'18 April','next Sunday: Easter','end')+`<text x="${X(8)}" y="${y+(s?146:100)}" font-size="15" style="fill:var(--k2)" text-anchor="${s?'middle':'middle'}">${s?'':'Tall marks are Sundays'}</text>`;nic.innerHTML=h};
 
 // ---- drift room
+$('tk2').innerHTML=[...Array(21)].map((_,i)=>`<path d="M${640-18*(i-5)} 460V480"/>`).join('');const gb=$('gapb');
 const rL=$('light'),rP=$('pool');let rS=1;
-const sizeR=()=>{const w=rL.clientWidth||rL.parentNode.clientWidth,h=rL.parentNode.clientHeight;rS=Math.max(w/1000,h/560);rL.style.transformOrigin=`50% ${h-333*rS}px`};
+const sizeR=()=>{const w=rL.clientWidth||rL.parentNode.clientWidth,h=rL.parentNode.clientHeight;rS=Math.max(w/1000,h/560);rL.style.transformOrigin=`50% ${h-333*rS}px`;gb.style.cssText=`left:${w/2-40*rS}px;top:${h-97*rS}px;width:${180*rS}px;height:${14*rS}px`};
 $('tk').innerHTML=[...Array(21)].map((_,i)=>`<path d="M${640-18*(i-5)} ${i%5?463:457}V${i%5?477:483}"/>`).join('');
 $('frz').innerHTML=[...Array(22)].map((_,i)=>`<path d="M${268+i*36} 110q16-34 32 0z" opacity=".75"/>`).join('');
 {let t='';for(let i=0;i<9;i++)t+=`<path d="M${268+i*95} 402L${120+i*128} 560"/>`;for(const y of[434,512])t+=`<path d="M${268-(y-402)*148/158} ${y}H1000"/>`;$('tiles').innerHTML=t}
-const room=y=>{const d=(y-325)*.00765,k=Math.round(d);rP.style.transform=`translateX(${(-18*d*rS).toFixed(2)}px)`;rL.style.transform=`skewX(${(-Math.atan(18*d/243)).toFixed(4)}rad)`;say('dY',Math.round(y)+'');say('dT',k<1?'On 21 March the noon sun lands on the equinox mark.':`On 21 March the noon sun lands ${['','one day','two days','three days','four days','five days','six days','seven days','eight days','nine days','ten days'][k]} past the equinox mark.`)};
+const room=y=>{const d=(y-325)*.00765,k=Math.round(d);rP.style.transform=`translateX(${(-18*d*rS).toFixed(2)}px)`;gb.style.transform=`scaleX(${(d/10).toFixed(4)})`;rL.style.transform=`skewX(${(-Math.atan(18*d/243)).toFixed(4)}rad)`;say('dY',Math.round(y)+'');say('dT',k<1?'On 21 March the noon sun lands on the equinox mark.':`On 21 March the noon sun lands ${['','one day','two days','three days','four days','five days','six days','seven days','eight days','nine days','ten days'][k]} past the equinox mark.`)};
 
 // ---- October
 const said={},say=(i,t)=>{if(said[i]!==t){said[i]=t;$(i).textContent=t}};
@@ -416,7 +570,7 @@ const TL=[
 ['Stratford, 1616',23,'April',3,'May','Shakespeare and Cervantes, together at last','Both are said to have died on 23 April 1616, which is why World Book Day falls then. Spain was on the new calendar and England was not, so they died ten days apart. Cervantes probably died on the 22nd anyway.','Half true',0],
 ['Foula, Shetland, every year',25,'December',6,'January','An island twelve days behind','About 30 people here still keep old Yule on 6 January and Newerday on the 13th. By strict Julian reckoning it should have slid to the 7th after 1900. Foula did not slide.','True',0,'https://blogs.napier.ac.uk/library/2024/12/17/lost-days-and-old-christmas/'],
 ['Urnäsch, Switzerland, every year',31,'December',13,'January','New Year’s Eve, twice','Masked Silvesterchläuse with cowbells on their backs go from farm to farm on 31 December, then do it all again on 13 January for the Julian New Year.','True',0,'https://www.swissinfo.ch/eng/dressing-up/5666808']];
-$('lv').innerHTML=TL.map(([p,a,b,c,d,t,x,v,w,u])=>`<article class="leaf${w?' w':''}"><div class="lt"><span>${p}</span></div><div><p class="os"><b>${a}</b>${b}</p><p class="ns"><b>${c}</b>${d}</p></div><h3>${t}</h3><p>${x}</p><div class="vd"><span>${v}</span>${u?`<a href="${u}">Source</a>`:''}</div></article>`).join('');
+$('lv').innerHTML=TL.map(([p,a,b,c,d,t,x,v,w,u])=>`<article class="leaf${w?' w':''}"><div class="lt"><span>${p}</span></div><div><p class="os"><b>${a}</b>${b}</p><p class="ns"><b>${c}</b>${d}</p></div><h3>${t}</h3><div class="tx"><p>${x}</p><div class="vd"><span>${v}</span>${u?`<a href="${u}">Source</a>`:''}</div></div></article>`).join('');
 
 // ---- Easter machine: West above, the real moon in the middle, Orthodox mirrored below
 const mz=$('mz'),my=$('my'),D0=20,ND=59,MH=456,LOW=1700,TOP=2999,WK=['Same day','One week apart','Two weeks apart','Three weeks apart','Four weeks apart','Five weeks apart','Six weeks apart'];let cur=2027,lo=1900,hi=2099,nodes=null;
@@ -431,24 +585,32 @@ const setRange=(a,b)=>{lo=a;hi=b;$('lo').value=lo;$('hi').value=hi;my.min=lo;my.
 const buildM=()=>{const W=mz.clientWidth;if(!W)return;mz.setAttribute('viewBox',`0 0 ${W} ${MH}`);const pad=(W-$('why').parentNode.clientWidth)/2,c=(W-2*pad)/ND,X=i=>pad+c*(i+.5),s=W<620,fs=s?15:16;
  let h=`<rect width="${W}" height="180" style="fill:var(--pw)"/><rect y="180" width="${W}" height="96" style="fill:var(--pm)"/><rect y="276" width="${W}" height="180" style="fill:var(--pe)"/><g id="mm"></g>`;
  // v() mirrors a height into the lower band; t() does the same for a text baseline
- for(const[k,n,d,col]of[['w','Western tables','Gregorian dates','#dbe3ff'],['e','Orthodox tables','Julian dates','#ffc9c0']]){const v=y=>k=='w'?y:MH-y,t=y=>k=='w'?y:MH-y+11;
+ for(const[k,n,d,col]of[['w','Western tables','Gregorian dates','var(--k3)'],['e','Orthodox tables','Julian dates','var(--k4)']]){const v=y=>k=='w'?y:MH-y,t=y=>k=='w'?y:MH-y+11;
   h+=`<text x="${pad}" y="${t(30)}" font-size="${s?18:20}" font-weight="700" fill="#fff">${n}</text><text x="${W-pad}" y="${t(30)}" font-size="${fs}" fill="${col}" text-anchor="end">${d}</text><g id="${k}x"></g><path d="M${pad} ${v(134)}H${W-pad}" stroke="${col}" stroke-opacity=".55" stroke-width="2"/>
-  <g class="mv" id="${k}m"><path d="M0 ${v(144)}V${v(211)}" stroke="#f2c04a" stroke-width="2"/></g><g class="mv" id="${k}s">${ray(0,v(134),9)}<text class="h${k}" x="${k=='w'?-11:0}" y="${t(168)}" font-size="${fs}" text-anchor="${k=='w'?'start':'middle'}" fill="#f7d584">${s?'spring':'spring starts'}</text></g><g class="mv" id="${k}d"><circle cy="${v(134)}" r="${s?7.5:9.5}" fill="#fff" stroke="#f2c04a" stroke-width="3.500"/></g>
-  <g class="mv" id="${k}e"><g transform="translate(0 ${v(134)}) scale(1.2)"><g class="mv" id="${k}r">${egg(k=='w'?'#8fa6ff':'#f0523c')}</g></g><text id="${k}t" y="${t(106)}" font-size="${s?18:21}" font-weight="700" fill="#fff" text-anchor="middle"></text><text id="${k}u" y="${t(86)}" font-size="${fs-1}" fill="${col}" text-anchor="middle"></text></g>`}
+  <g class="mv" id="${k}m"><path d="M0 ${v(144)}V${v(211)}" stroke="var(--sun)" stroke-width="2"/></g><g class="mv" id="${k}s">${ray(0,v(134),9)}<text class="h${k}" x="${k=='w'?-11:0}" y="${t(168)}" font-size="${fs}" text-anchor="${k=='w'?'start':'middle'}" fill="var(--sun2)">${s?'spring':'spring starts'}</text></g><g class="mv" id="${k}d"><circle cy="${v(134)}" r="${s?7.5:9.5}" fill="#fff" stroke="var(--sun)" stroke-width="3.500"/></g>
+  <g class="mv" id="${k}e"><g transform="translate(0 ${v(134)}) scale(1.2)"><g class="mv" id="${k}r">${egg(`var(--egg${k})`,`var(--z${k})`)}</g></g><text id="${k}t" y="${t(106)}" font-size="${s?18:21}" font-weight="700" fill="#fff" text-anchor="middle"></text><text id="${k}u" y="${t(86)}" font-size="${fs-1}" fill="${col}" text-anchor="middle"></text></g>`}
  mz.innerHTML=h;nodes={X,c,s,W,pad};setM(cur)};
 const setM=y=>{cur=clamp(y,lo,hi);my.value=cur;$('yr').value=cur;$('mp').disabled=cur==LOW;$('mn').disabled=cur==TOP;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==cur));try{localStorage.setItem('easterYear',cur)}catch{}
  const a=jd(cur,3,D0,1),w=pmW(cur),e=pmE(cur),W=sun(w),E=sun(e),gap=(E-W)/7,js=jd(cur,3,21),lag=e-w;[...$('hg').children].forEach((d,i)=>d.classList.toggle('on',i==gap));
  if(nodes){const{X,c,s,W:w0,pad}=nodes,f=full(a+14),n=2*Math.round(29.5306/Math.max(s?22:25,c)*c/2),r=Math.min(13,29.5306/n*c*.43),at=t=>pad+c*(t-a);let h='';
-  for(let k=-n;k<2*n;k++){const x=at(f+k*29.5306/n);if(x<pad+r-4||x>w0-pad-r+4)continue;h+=moon(x.toFixed(1),228,+r.toFixed(1),.5+k/n)+(k%n?'':`<circle cx="${x.toFixed(1)}" cy="228" r="${(r+3.5).toFixed(1)}" fill="none" stroke="#f2c04a" stroke-width="2.500"/>`)}$('mm').innerHTML=h;
+  for(let k=-n;k<2*n;k++){const x=at(f+k*29.5306/n);if(x<pad+r-4||x>w0-pad-r+4)continue;h+=moon(x.toFixed(1),228,+r.toFixed(1),.5+k/n)+(k%n?'':`<circle cx="${x.toFixed(1)}" cy="228" r="${(r+3.5).toFixed(1)}" fill="none" stroke="var(--sun)" stroke-width="2.500"/>`)}$('mm').innerHTML=h;
   const ax=(k,g,ds,y0,y1,yt,col)=>{$(k+'x').innerHTML=ds.map(([m,d])=>{const x=X(jd(cur,m,d,g)-a);return x>w0-pad-18?'':`<path d="M${x} ${y0}V${y1}" stroke="${col}" stroke-width="2"/><text x="${Math.max(x,pad+(s?20:26))}" y="${yt}" text-anchor="middle" font-size="${s?14:15}" fill="${col}">${d} ${s?MON[m-1].slice(0,3):MON[m-1]}</text>`}).join('')},ds=[[3,21],[4,1],[4,11],[4,21],[5,1],[5,11]];
-  ax('w',1,ds,61,68,55,'#dbe3ff');ax('e',0,[[3,10],...ds],MH-61,MH-68,MH-44,'#ffc9c0');
+  ax('w',1,ds,61,68,55,'var(--k3)');ax('e',0,[[3,10],...ds],MH-61,MH-68,MH-44,'var(--k4)');
   const put=(id,i)=>$(id).style.transform=`translateX(${X(i).toFixed(1)}px)`;put('ws',1);put('es',js-a);for(const[k,m,J]of[['w',w,W],['e',e,E]]){put(k+'m',m-a);put(k+'d',m-a);put(k+'e',J-a);$(k+'r').style.transform=`rotate(${Math.round((J-a)/14)*360}deg)`;const x=X(J-a),hw=s?48:54,dx=Math.max(pad+hw-x,0)+Math.min(w0-pad-hw-x,0);$(k+'t').textContent=dm(J);$(k+'u').textContent=k=='w'?'Easter':dm(J,0)+', Julian';$(k+'t').setAttribute('x',dx);$(k+'u').setAttribute('x',dx)}}
  $('why').innerHTML=`<b>${WK[gap]}</b>`+(lag>15?`The West counts the full moon of ${dm(w)}. By the Julian calendar spring has not started yet: its 21 March is ${dm(js)}. The East waits a whole month for the next moon, which its table puts on ${dm(e)}, and keeps Easter on ${dm(E)}.`:gap==0?`The Western table has its full moon on ${dm(w)}, the Orthodox one ${lag} days later on ${dm(e)}. No Sunday falls in between, so both roll forward to ${dm(W)}.`:`Both use the same moon. The Western table has it on ${dm(w)}, the Orthodox one ${lag} days later on ${dm(e)}. ${gap==1?'A Sunday falls':'Two Sundays fall'} in between, so the West keeps Easter on ${dm(W)} and the East ${gap==1?'a week':'two weeks'} after, on ${dm(E)}.`)};
 // a year outside the range widens it by whole centuries
 const goM=y=>{y=clamp(y,LOW,TOP);const a=Math.min(lo,Math.floor(y/100)*100),b=Math.max(hi,Math.floor(y/100)*100+99);cur=y;a!=lo||b!=hi?setRange(a,b):setM(y)};
 my.oninput=()=>setM(+my.value);$('yr').onchange=()=>setM(+$('yr').value);$('mp').onclick=()=>goM(cur-1);$('mn').onclick=()=>goM(cur+1);document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>goM(+b.dataset.g));
 $('lo').onchange=()=>{const a=+$('lo').value;setRange(a,Math.max(hi,a+99))};$('hi').onchange=()=>{const b=+$('hi').value;setRange(Math.min(lo,b-99),b)};
-setRange(lo,hi);const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:cur,lo,hi}));hot?.ready?.(d=>{if(d?.y){cur=+d.y;setRange(+d.lo||lo,+d.hi||hi)}});
+setRange(lo,hi);const hot=window.claude?.hot;hot?.snapshot?.(()=>({y:cur,lo,hi,look:modern()?'modern':'manuscript'}));hot?.ready?.(d=>{if(d?.look&&(d.look=='modern')!=modern())setTimeout(()=>applyLook(d.look=='modern'));if(d?.y){cur=+d.y;setRange(+d.lo||lo,+d.hi||hi)}});
+
+// ---- switch looks, keeping the reader at the same place in the story
+const looks=()=>document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.l=='modern')==modern()));
+const parts=()=>[$('top'),...document.querySelectorAll('main>section'),$('sources')];
+const applyLook=m=>{const y0=innerHeight*.35,ps=parts(),cur=ps.filter(e=>e.getBoundingClientRect().top<=y0).pop()||ps[0],r=cur.getBoundingClientRect(),f=scrollY<4?-1:(y0-r.top)/r.height;
+ root.classList.toggle('mo',m);looks();wheelFit();size();if(f>=0){const n=cur.getBoundingClientRect();scrollTo({top:n.top+scrollY+f*n.height-y0,behavior:'instant'})}if(m&&scrollY<innerHeight)slipPlay();measure();tick()};
+const setLook=l=>{const m=l=='modern';if(m==modern())return;try{localStorage.setItem('look',l)}catch{}if(document.startViewTransition&&!calm)document.startViewTransition(()=>applyLook(m));else applyLook(m)};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setLook(b.dataset.l));looks();
 
 // ---- sources
 $('src').innerHTML=[['University of Chicago: the Roman calendar','https://penelope.uchicago.edu/~grout/encyclopaedia_Romana/calendar/romancalendar.html'],['Live Science: months and the modern calendar','https://www.livescience.com/45650-calendar-history.html'],['Plutarch, Life of Caesar, chapter 59','https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html'],['English Heritage: Easter and the Synod of Whitby','https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/synod-of-whitby/'],['OrthodoxWiki: Paschalion','https://orthodoxwiki.org/Paschalion'],['Ancient Faith: the date is not about Passover','https://blogs.ancientfaith.com/asd/2022/04/17/no-the-paschal-date-difference-is-not-about-passover-and-other-orthodox-urban-legends/'],['Catholic Encyclopedia: the Vatican Observatory','https://www.newadvent.org/cathen/15309a.htm'],['Wikipedia: adoption of the Gregorian calendar','https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'],['Wikipedia: Old Style and New Style dates','https://en.wikipedia.org/wiki/Old_Style_and_New_Style_dates'],['Wikipedia: calendar riots in Riga','https://en.wikipedia.org/wiki/Calendar_riots_in_Riga'],['Swissinfo: how the Swiss switched calendars','https://www.swissinfo.ch/eng/culture/calendar-controversy_time-is-money-how-the-swiss-switched-calendars/43048980'],['Robert Poole: Give us our eleven days!','https://insight.cumbria.ac.uk/id/eprint/684/1/Poole_GiveUsOurEleven.pdf'],['American Heritage: our first Olympics','https://www.americanheritage.com/our-first-olympics'],['American Heritage: calendar confusion','https://ftp.americanheritage.com/calendar-confusion'],['Russia Beyond: was Russia late in 1908?','https://www.rbth.com/history/331074-russia-late-for-olympics-1908'],['Aleteia: Saint Teresa’s feast day','https://aleteia.org/2024/10/14/how-st-teresa-of-avilas-feast-day-instantly-jumped-11-days/'],['Edinburgh Napier University: lost days and Old Christmas','https://blogs.napier.ac.uk/library/2024/12/17/lost-days-and-old-christmas/'],['Swissinfo: Urnäsch’s two New Years','https://www.swissinfo.ch/eng/dressing-up/5666808'],['Wikipedia: Revised Julian calendar','https://en.wikipedia.org/wiki/Revised_Julian_calendar'],['National Geographic: Christmas in January','https://www.nationalgeographic.com/history/article/why-celebrate-christmas-january'],['Religion Media Centre: Christmas and Easter dates','https://religionmediacentre.org.uk/?p=30406'],['OrthoChristian: Finland keeps the Gregorian Easter','https://orthochristian.com/157576.html'],['Greek Herald: Catholics in Greece, and Pope Leo’s call','https://greekherald.com.au/community/church/pope-leo-xiv-renews-push-for-common-easter-date/'],['Greek Reporter: the call of 16 December 2026','https://greekreporter.com/2026/12/16/pope-leo-common-easter-orthodox-catholics/']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
